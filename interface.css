@@ -226,3 +226,12 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.02em;color:#182
  .sourceRows a:last-child{font-size:12px}
  #firecrawl .proofLinks a{font-size:14px}
 }
+
+/* Source attribution and the saved Alexandria example. */
+.launch .built{background:#fffaf6;border-color:#ffccaa;color:#56341c;gap:5px}
+.launch .built strong{color:#aa3900;font-weight:700}
+.launch .built:hover{background:#fff2e8;border-color:#fc9351}
+#firecrawl .eyelabel{color:#a93e09;letter-spacing:.065em}
+#firecrawl strong{color:var(--ink)}
+#firecrawl .proofLinks{column-gap:18px;row-gap:12px}
+@media(max-width:380px){.launch .built{font-size:11px}}
