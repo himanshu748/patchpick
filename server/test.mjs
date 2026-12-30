@@ -81,3 +81,17 @@ test('no storage means no calls',async()=>{
  const f=setup();f.store.write=async()=>{throw Error('storage unavailable')};
  await assert.rejects(f.go());assert.equal(f.calls(),0);assert.equal(publicFeed(null).status,'unavailable');
 });
+
+test('public example is a separate sanitized fallback',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const data=JSON.parse(readFileSync('daily-sample.json'));
+ assert.equal(data.issues.length,27);
+ assert.equal(data.issues.filter(issue=>issue.prs.length).length,8);
+ assert.equal(data.pullRequestsScanned,33);
+ assert.equal(data.status,undefined);
+ for(const row of data.issues){
+   assert.equal(row.repo,repo);
+   assert.equal(row.source_url,'https://github.com/'+repo+'/issues/'+row.number);
+   assert.equal('body' in row || 'user' in row,false);
+ }
+});

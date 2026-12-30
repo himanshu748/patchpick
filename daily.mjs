@@ -11,7 +11,7 @@ export const readFeed = async () => {
 };
 function draw(feed) {
   const date = new Date(feed.refreshedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'});
-  host.innerHTML = '<div class="feedinfo"><strong>'+(feed.status==='stale'?'Last successful refresh':'Updated')+' · '+esc(date)+' UTC</strong><p>'+feed.issues.length+' issues and '+feed.pullRequestsScanned+' pull requests in the latest sample. Use Check issue to search GitHub more broadly.</p></div>'+
+  host.innerHTML = '<div class="feedinfo"><strong>'+(feed.status==='sample'?'Saved example · Automatic refresh unavailable':feed.status==='stale'?'Last successful refresh':'Updated')+' · '+esc(date)+' UTC</strong><p>'+feed.issues.length+' issues and '+feed.pullRequestsScanned+' pull requests in this sample. Use Check issue to search GitHub more broadly.</p></div>'+
     '<div class="bar"><label class="search"><input type="search" aria-label="Search daily issues" placeholder="Search by title or number"></label><select aria-label="Filter daily issues"><option>All issues</option><option>Unassigned</option><option>PR references</option><option>Assigned</option></select></div><div class="list" id="dailyList"></div>';
   const input = host.querySelector('input'),select = host.querySelector('select');
   function filter() {
@@ -26,6 +26,10 @@ function draw(feed) {
   input.oninput=select.onchange=filter;
   filter();
 }
-if(host)readFeed().then(draw).catch(()=>{
+if(host)readFeed().catch(async()=>{
+  const result = await fetch('daily-sample.json');
+  if(!result.ok)throw Error('No sample');
+  return {...await result.json(),status:'sample'};
+}).then(draw).catch(()=>{
   host.innerHTML='<div class="paper"><h2>Daily feed unavailable</h2><p>There is no recent feed to show. The December study and direct GitHub checks are still available.</p><div class="actions"><a class="btn" href="'+radar+'">View saved example</a><a class="btn primary" href="check.html">Check an issue</a></div></div>';
 });
