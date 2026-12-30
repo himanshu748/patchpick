@@ -1,3 +1,5 @@
+import {resources,guideMatches} from './source-signals.mjs';
+import {workSample} from './work-sample.mjs';
 import {brief,rulesFor} from './contributions.mjs';
 import {normalize,repoPattern} from './core.mjs';
 import {getJSON} from './requests.mjs';
@@ -22,6 +24,13 @@ const list=data=>Array.isArray(data)?data.filter(item=>item&&typeof item==='obje
 const infoCache=new Map();
 export async function discover({login='',language='',mode='all',now=Date.now(),progress=()=>{},load=json,signal}={}){
   signal?.throwIfAborted();
+  const started=performance.now();
+  let githubCalls=0;
+  const fetchData=load;
+  load=(url,opts)=>{
+    if(url.startsWith('https://api.github.com/'))githubCalls++;
+    return fetchData(url,opts);
+  };
   if(login)login=username(login);
   if(!['all','starter','bounty','firecrawl'].includes(mode))throw Error('Unknown search type.');
   if(language&&!languages.includes(language))throw Error('Choose a language in the list.');
@@ -50,12 +59,17 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
   };
   const optional=(path,msg)=>request(path).catch(()=>{notes.add(msg);return null});
   progress('Reading public repositories and contributions…');
-  const [repos,prs,feed,dir,board]=await Promise.all([
+  const bounded=async (url,ms)=>{
+    const timer=AbortSignal.timeout(ms);
+    try{return await load(url,{signal:signal?AbortSignal.any([timer,signal]):timer})}catch{return null}
+  };
+  const [repos,prs,feed,dir,board,context]=await Promise.all([
     login?gh('users/'+login+'/repos?sort=pushed&per_page=60'):[],
     login?gh('search/issues?q='+encodeURIComponent('is:pr author:'+login)+'&sort=created&order=desc&per_page=40'):{items:[]},
     optional('/api/radar','Firecrawl feed unavailable.'),
     focused?null:optional('/api/directory','External directories unavailable.'),
-    mode==='all'?load('/api/board',{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(2400)]):AbortSignal.timeout(2400)}).catch(()=>null):null
+    mode==='all'?bounded('/api/board',2400):null,
+    bounded('/api/context',1800)
   ]);
   signal?.throwIfAborted();
   if(!Array.isArray(repos))throw Error('GitHub could not load public repositories. Try again later or browse the saved example.');
@@ -65,6 +79,12 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
   if(feed?.status==='stale')notes.add('The Firecrawl sample is out of date and was excluded.');
   if(dir&&(!dir.community?.length||!dir.projects?.length||!dir.rewards?.length))notes.add('Some external sources were unavailable.');
   const person=profile(login,repos,list(prs?.items));
+  const sample=await workSample(login,list(prs?.items),async path=>{
+    const timeout=AbortSignal.timeout(3500);
+    return load('https://api.github.com/'+path,{signal:signal?AbortSignal.any([timeout,signal]):timeout});
+  },signal);
+  person.files=sample.files;
+  if(sample.checked<sample.requested)notes.add('Some merged PR files were unavailable. Using the available public history.');
   if(login&&!person.langs.length&&!language&&!person.prior.length)notes.add('No language or project history found. Showing general starter issues.');
   if(language)person.langs=[{lang:language,count:0}];
   const langs=person.langs.map(x=>x.lang), previous=person.prior.map(x=>lower(x.repo));
@@ -206,7 +226,9 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
       proof:match.proof,brief:brief(live),lang:o.lang,source:o.source,via:o.via,starter,reasons:match.reasons,score:match.score,...result};
     const discussion=timeline.filter(c=>c.event==='commented');
     Object.assign(item,rulesFor(live,discussion));
-    const priorStats=load===json&&infoCache.get(path);
+    item.guides=guideMatches(context,r.repo,now);
+    item.links=resources([live.body,...discussion.filter(d=>['OWNER','MEMBER','COLLABORATOR'].includes(d.author_association)).map(d=>d.body)].join('\n'));
+    const priorStats=fetchData===json&&infoCache.get(path);
     const shared=board?.health?.[r.repo];
     if(Number.isFinite(shared?.at)&&now>=shared.at-60000&&now-shared.at<26*3600000&&
       ['closed','merged','teamThreads','threads'].every(k=>Number.isSafeInteger(shared[k])&&shared[k]>=0)&&
@@ -221,7 +243,7 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
       ]);
       item.health=stats(closed,comments,live,discussion);
       if(!Array.isArray(closed)||!Array.isArray(comments)){failed=true;notes.add('Some project statistics were unavailable.')}
-      else if(load===json){
+      else if(fetchData===json){
         if(infoCache.size>=40)infoCache.delete(infoCache.keys().next().value);
         infoCache.set(path,{health:item.health,at:now});
       }
@@ -229,7 +251,14 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
     picks.push(item);
   }
   // Limit network fanout. Never use a failed competition check as positive evidence.
-  const queue=chosen.slice(0,9);
+  // Avoid filling the entire review budget with the same matching topic.
+  const used=new Map(),deferred=[],diverse=[];
+  for(const item of chosen){
+    const name=item.proof?.name;
+    if(name&&used.get(name)>=2)deferred.push(item);
+    else{diverse.push(item);if(name)used.set(name,(used.get(name)||0)+1)}
+  }
+  const queue=[...diverse,...deferred].slice(0,9);
   while(!limited&&queue.length&&picks.length<5){
     progress('Checking pull requests, claims and project activity… '+counts.checked+' of '+Math.min(9,chosen.length));
     await Promise.all(queue.splice(0,Math.min(3,5-picks.length)).map(evaluate));
@@ -238,5 +267,5 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
   if(!picks.length&&failed)throw Error([...notes].join(' ')||'The search could not be completed.');
   picks.sort((a,b)=>finalScore(b)-finalScore(a)||a.key.localeCompare(b.key));
   const scanned={indexed,projects:list(dir?.projects).length,rewards:list(dir?.rewards).length,community:list(dir?.community).length,firecrawl:fresh?feed.issues.length:0};
-  return {version:3,exclusions:exclusions.sort((a,b)=>a.key.localeCompare(b.key)),checkedCurrent:true,partial:failed,person:{login,owned:person.owned,prCount:person.prCount,langs:person.langs},mode,counts,scanned,notes:[...notes],picks:picks.slice(0,5),at:new Date(now).toISOString()};
+  return {version:4,metrics:{githubCalls,elapsedMs:Math.round(performance.now()-started)},exclusions:exclusions.sort((a,b)=>a.key.localeCompare(b.key)),checkedCurrent:true,partial:failed,person:{login,mergedChecked:sample.checked,fileCount:sample.files.length,skills:[...new Set(sample.files.flatMap(f=>[f.lang,...f.topics]).filter(Boolean))].slice(0,10),owned:person.owned,prCount:person.prCount,langs:person.langs},mode,counts,scanned,notes:[...notes],picks:picks.slice(0,5),at:new Date(now).toISOString()};
 }

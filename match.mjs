@@ -1,3 +1,4 @@
+import {fileMatch} from './work-sample.mjs';
 import {historyOf,evidence} from './contributions.mjs';
 import {visibleText,activeClaims,held} from './signals.mjs';
 import {repoPattern,references} from './core.mjs';
@@ -104,8 +105,12 @@ export function fit(row,profile,lang,now){
   const reasons=[];
   let score=0;
   if(prior){score+=32+(prior.merged?8:0);reasons.push('You opened '+prior.count+' recent '+(prior.count===1?'PR':'PRs')+' here'+(prior.merged?' ('+prior.merged+' merged)':'')+'.')}
-  const proof=evidence(row,profile);
-  if(proof){
+  const term=evidence(row,profile),file=fileMatch(row,profile,lang);
+  const proof=file&&((file.topic&&(file.name!=='documentation'||term?.name==='documentation'))||!term)?file:term;
+  if(proof?.file){
+    score+=proof.strength;
+    reasons.unshift('Your merged PR '+proof.repo+'#'+proof.number+' changed '+proof.file+' ('+proof.name+').');
+  }else if(proof){
     score+=proof.name==='documentation'?9:proof.merged?28:proof.number?21:14;
     reasons.unshift('This issue shares a topic with '+(proof.number?(proof.merged?'your merged PR ':'your PR ')+proof.repo+'#'+proof.number:'your project '+proof.repo)+' ('+proof.name+').');
   }

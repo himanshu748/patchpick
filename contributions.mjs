@@ -7,7 +7,7 @@ const domains=[
   ['MCP',/\b(?:mcp|fastmcp|model context protocol)\b/i],
   ['Django',/\bdjango\b/i],['FastAPI',/\bfastapi\b/i],['React',/\breact(?:js)?\b/i],
   ['Next.js',/\bnext[.-]?js\b/i],['Vue',/\bvue(?:js)?\b/i],['Svelte',/\bsvelte(kit)?\b/i],
-  ['SQL',/\b(?:sql|postgres(?:ql)?|sqlite|mysql|prisma|sequelize)\b/i],
+  ['SQL',/\b(?:sql|sqlalchemy|postgres(?:ql)?|sqlite|mysql|prisma|sequelize)\b/i],
   ['Docker',/\b(?:docker|dockerfile|compose\.ya?ml)\b/i],
   ['CI',/\b(?:ci|github[ -]actions|gitlab[ -]ci|workflows?\.ya?ml)\b/i],
   ['accessibility',/\b(?:accessibility|a11y|aria|keyboard focus|screen reader)\b/i],

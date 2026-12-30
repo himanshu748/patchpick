@@ -221,3 +221,5 @@ button:disabled{cursor:progress;opacity:.58}
 .workspace.onlyPick{grid-template-columns:1fr}
 .funnel [data-skips]{padding:3px 6px;background:transparent;border:none;color:#1845a7;font-size:13px;font-weight:700}
 .excluded{scroll-margin-top:20px}
+@media(min-width:791px) and (max-width:990px){.navlinks{gap:10px}}
+.summaryBox .workline{margin-top:6px;font-size:13px;color:#16539b}

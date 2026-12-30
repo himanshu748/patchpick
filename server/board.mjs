@@ -1,3 +1,5 @@
+import {sourceHints} from '../source-signals.mjs';
+import {tags} from '../contributions.mjs';
 import {normalize} from '../core.mjs';
 import {eligible,fit,stats} from '../match.mjs';
 import {queue} from '../requests.mjs';
@@ -10,7 +12,7 @@ export function compact(raw){
   try{
     const row=normalize(repo,raw);
     if(raw.html_url!==row.source_url||!eligible(row,'')||!Number.isInteger(row.comments))return null;
-    return {...row,html_url:row.source_url,repository_url:raw.repository_url,title:row.title.slice(0,300)};
+    return {...row,hints:sourceHints(raw.body),skills:tags(row.title+' '+String(raw.body||'').slice(0,1000)),html_url:row.source_url,repository_url:raw.repository_url,title:row.title.slice(0,300)};
   }catch{return null}
 }
 // Fixed, public lookups only. A failed shard keeps its own original timestamp.
@@ -29,6 +31,13 @@ export async function buildBoard({send=fetch,now=Date.now(),previous={}}={}){
       if(data.incomplete_results||!Array.isArray(data.items))throw Error();
       const rows=data.items.slice(0,40).map(compact).filter(Boolean);
       if(!rows.length)throw Error();
+      if(prev?.rows){
+        const last=new Map(prev.rows.map(row=>[row.key,row]));
+        for(const r of rows){
+          const before=last.get(r.key);
+          r.change=!before?'First seen in sample':r.updated_at!==before.updated_at?'Updated':'';
+        }
+      }
       shards[lang]={at:now,rows};
       const profile={langs:[{lang,count:1}],prior:[],topics:[]};
       const ranked=rows.map(r=>[r.repo,fit(r,profile,lang,now)?.score||0]).sort((a,b)=>b[1]-a[1]);
@@ -42,7 +51,9 @@ export async function buildBoard({send=fetch,now=Date.now(),previous={}}={}){
       if(Array.isArray(closed)&&Array.isArray(comments))health[repo]={...stats(closed,comments,{},[]),at:now};
     }catch{ /* live statistics are the fallback */ }
   }));
-  return {shards,health};
+  const sample={at:now,projects:Object.keys(health).length,rows:Object.values(shards).reduce((n,s)=>n+s.rows.length,0),
+    fresh:Object.values(shards).filter(s=>s.at===now).length};
+  return {shards,health,history:[sample,...(previous.history||[])].slice(0,7)};
 }
 export async function refreshBoard(store,{bootstrap=false,now=Date.now(),send}={}){
   const current=await store.read(),day=new Date(now).toISOString().slice(0,10);
@@ -52,6 +63,6 @@ export async function refreshBoard(store,{bootstrap=false,now=Date.now(),send}={
   const tag=await store.write(reservation,current?.etag);
   if(!tag)return previous;
   const board=await buildBoard({send,previous,now});
-  await store.write({...reservation,board},tag);
+  if(!await store.write({...reservation,board},tag))throw Error('Index reservation changed');
   return board;
 }

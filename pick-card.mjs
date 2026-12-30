@@ -1,3 +1,4 @@
+import {guideMatches,guideTopics,resources} from './source-signals.mjs';
 import {esc} from './details.mjs';
 import {repoPattern} from './core.mjs';
 import {brief,rulesFor} from './contributions.mjs';
@@ -10,7 +11,7 @@ const merged=h=>h.closed?h.merged+' / '+h.closed:'No sample';
 function proofLink(p){
   if(!p||!repoPattern.test(p.repo)||['.','..'].includes(p.repo.split('/')[1]))return '';
   const pr=Number.isSafeInteger(p.number)&&p.number>0;
-  return link('https://github.com/'+p.repo+(pr?'/pull/'+p.number:''),pr?'See your PR':'See project');
+  return link('https://github.com/'+p.repo+(pr?'/pull/'+p.number+(p.file?'/files':''):''),pr?(p.file?'View changes':'See your PR'):'See project');
 }
 export function comparison(picks,selected){
   return '<div class="comparison"><div class="compareTitle"><b>Compare issues</b><span>Outside PRs merged</span></div>'+
@@ -48,6 +49,9 @@ export function card(o,rank,{mini=false,saved=false,example=false,historical=fal
   const {rules,note:guideNote}=prep(o);
   const guidance=rules.map(r=>'<p class="preflight">'+esc(r.rule)+' '+link(issue+(Number.isSafeInteger(r.comment)?'#issuecomment-'+r.comment:''),r.comment?'Team comment':'Issue instructions')+'</p>').join('');
   const reading=guideNote?'<div class="reading"><b>From the contribution guide</b><p>'+esc(guideNote.summary)+'</p>'+link(guideNote.url,'Source')+' · Read with Firecrawl · 30 Dec 2026</div>':'';
+  const liveGuides=guideMatches({guides:o.guides},o.repo,Date.now());
+  const guideLinks=liveGuides.map(g=>'<div class="reading">'+link(g.url,g.kind)+' · '+dateText(g.at)+'<p>'+esc(g.topics.map(t=>guideTopics[t]).join(' · ')||'No recognized topics')+'</p></div>').join('');
+  const references=resources((Array.isArray(o.links)?o.links:[]).map(r=>r?.url).join(' ')).map(r=>link(r.url,r.kind)).join(' · ');
   const guide=link(repo+'#readme','Project README');
   const note=o.reward?.amount?'Confirm eligibility and payment.':task.proposal?'This proposal may need maintainer approval.':'Payment is unconfirmed.';
   return '<article class="pickCard'+(mini?' mini':'')+'">'+
@@ -60,7 +64,7 @@ export function card(o,rank,{mini=false,saved=false,example=false,historical=fal
     guidance+'<div class="gamePlan"><div class="planTitle"><strong>'+(mini?'First step':'Suggested plan')+'</strong>'+
     (mini?badge(task.kind,'lang'):'<button data-copy="'+esc(o.key)+'">Copy plan</button>')+'</div><ol>'+
     task.plan.slice(0,mini?1:3).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+
-    reading+(mini?'':'<div class="guideLine">'+guide+'<span role="status"></span></div>')+'</div>'+
+    (liveGuides.length?guideLinks:reading)+(references?'<div class="reading">'+references+' · Links in the issue or team discussion</div>':'')+(mini?'':'<div class="guideLine">'+guide+'<span role="status"></span></div>')+'</div>'+
     (mini?'<a class="watch" href="picks.html#demo">Compare all example picks →</a>':
     '<div class="track"><div><small>Outside PRs merged</small><strong>'+rate+'</strong><span>'+(h.closed>=5?h.merged+' of '+h.closed+' closed PRs':h.closed?'Small sample':'No eligible PRs')+'</span></div>'+
     '<div><small>Team activity</small><strong>'+(h.threads?h.teamThreads+' of '+h.threads:'No sample')+'</strong><span>recent threads</span></div>'+

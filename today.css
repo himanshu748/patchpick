@@ -1,0 +1,73 @@
+.day{padding:34px 0 75px;max-width:1110px}
+.today{background:#f6f9fe}
+.morning{padding:36px 42px;border-radius:24px;position:relative;background:linear-gradient(90deg,#eff7ff 12%,#eaf5ffea 36%,#eaf6ff00 69%),url(landscape.webp) right bottom/cover;border:1px solid #cfdef2;overflow:hidden}
+.morning .eyelabel{color:#154faa}
+.morning h1{font-size:clamp(36px,4vw,54px);letter-spacing:-.055em;margin:10px 0 6px;line-height:1.1}
+.morning p{max-width:385px;color:#344f70;line-height:1.6;margin:12px 0 20px}
+.morning .primary{display:inline-block;padding:12px 18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start;margin-top:28px}
+.rail,.stream,#issueList,.panel,.searchDay,.leadRow{min-width:0}
+.rail,#issueList{display:grid;gap:13px}
+.rail{gap:20px;position:sticky;top:14px}
+.panel,.leadRow,.nothing{border-radius:18px;background:#fff;border:1px solid #dce6f2;padding:22px;overflow-wrap:anywhere;box-shadow:0 3px 12px #12356505}
+.nothing{color:#435d7c;line-height:1.65}
+.panel h2,.leadRow h2{font-size:20px;letter-spacing:-.035em;line-height:1.36;margin:8px 0}
+.panel h2{margin:0 0 8px}
+.reveal h2{margin:10px 0}
+.panel p,.leadRow p,#hint,#watchInfo{font-size:14px;color:#50647e;line-height:1.6;margin:6px 0 13px}
+.panel a,.leadRow a,.nothing a{font-size:14px;font-weight:700}
+#watchForm,.toolsDay,.searchDay,.resultLine,.leadMeta,.leadActions,#filters,#watched,#health>div,.auto{display:flex;gap:9px;align-items:center}
+.day input,.day select{min-width:0;border:1px solid #c9d9ee;padding:11px 12px;background:#fff;font-size:15px;color:var(--ink);border-radius:10px}
+.day input{width:100%}
+.day input:focus,.day select:focus,.day button:focus-visible{outline:3px solid #87baff;outline-offset:2px}
+#watchForm input{font-size:14px}
+#watched{flex-wrap:wrap;margin-top:13px;gap:7px}
+#watched button,.leadActions button,.resultLine button{padding:5px 10px;color:#1d4ea9;background:#f3f8ff;font-size:13px;border:1px solid #d7e5fa}
+#watched button{max-width:100%;overflow-wrap:anywhere;text-align:left}
+#watchInfo,#hint{color:#805019;font-size:13px}
+#hint:empty,#watchInfo:empty{display:none}
+#hint{margin:13px 0 0}
+.auto{font-size:13px;font-weight:700;margin:14px 0 10px}
+.auto input{width:17px;height:17px;margin:0;accent-color:#154cff}
+.panel .auto+p{margin:0;font-size:13px}
+#health>div{font-size:13px;justify-content:space-between;border-bottom:1px solid #edf2fa;padding:10px 0;flex-wrap:wrap}
+#health>div span+span{color:#526580}
+#health>div span:first-child:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#c7a034}
+#health>div .ok:first-child:before{background:#13a177}
+#health{margin:7px 0 16px}
+#filters,.toolsDay,.leadMeta,.leadActions,.resultLine{flex-wrap:wrap}
+.toolsDay,.resultLine{justify-content:space-between;gap:8px}
+.toolsDay button{font-size:14px;padding:8px 13px;color:#395577;border-radius:10px}
+#filters button[aria-pressed=true]{background:#154ff2;color:white;border-color:#154ff2}
+.day button:disabled{opacity:.56;cursor:default}
+.searchDay{margin-top:16px}
+.searchDay select{font-weight:500;max-width:44%;min-width:130px}
+.resultLine{margin:15px 0;color:#4e6380;font-size:13px}
+.resultLine button{border:none;background:none;padding-inline:0}
+.leadRow{transition:border-color .2s,box-shadow .2s}
+.leadRow:hover{border-color:#a7c3f4;box-shadow:0 7px 20px #1235650c}
+.leadMeta{font-size:12px;color:#4e6583;margin-bottom:12px}
+.leadMeta span,.leadMeta b{padding:4px 8px;background:#eef4ff;color:#164ac1;font-weight:700;border-radius:6px}
+.leadMeta b{color:#05654c;background:#e1f8ef}
+.leadMeta .caution{color:#83450d;background:#fff2de}
+.leadMeta time{margin-left:auto}
+.leadRow .project{color:#516888;font-size:13px}
+.leadActions{margin-top:15px;gap:17px}
+.leadRow details{font-size:14px;padding-top:14px}
+.leadRow summary{font-weight:700;cursor:pointer;color:#254c86}
+#more{width:100%;margin-top:14px}
+.reveal{background:linear-gradient(150deg,#edf6ff,#fff)}
+.reveal .eyelabel{font-size:11px}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr) 296px;gap:16px}.toolsDay button{padding:6px 8px}.panel,.leadRow{padding:17px}.day{width:93%}.morning{background-image:linear-gradient(90deg,#eff7ff 4%,#eaf5ffed 45%,transparent 80%),url(landscape.webp)}}
+@media(max-width:840px){.layout{display:flex;flex-direction:column;align-items:stretch}.rail{position:static;display:contents}.watchPanel{order:-1}.stream{order:0}.rail .panel:not(.watchPanel){order:1}.panel .auto+p{font-size:12px}.morning{padding:24px}.day{width:90%;padding-top:20px}.toolsDay button{padding:8px 10px}.panel h2,.leadRow h2{font-size:18px}}
+@media(max-width:620px){.morning{padding:21px 18px 83px;background:linear-gradient(180deg,#eef7ff 0%,#eef7ff 50%,transparent 83%),url(landscape.webp) right bottom/auto 61%;background-repeat:no-repeat;background-color:#eef7ff}.morning p{font-size:14px;max-width:97%}.morning h1{font-size:34px}.morning .primary{padding:9px 12px}.toolsDay button{font-size:12px;padding:6px 8px}#filters{gap:5px}.leadMeta time{margin-left:0}.layout{margin-top:17px}.searchDay input,.searchDay select{font-size:13px;padding:11px 8px}.searchDay select{min-width:116px}.leadActions{gap:11px}.resultLine{font-size:12px}}
+@media(max-width:370px){.searchDay{display:grid;grid-template-columns:1fr}.searchDay select{max-width:100%}.leadRow{padding:15px}#filters{display:grid;grid-template-columns:1fr 1fr;flex:1}}
+#watchForm button{white-space:nowrap;flex:none}
+.searchDay select{flex:none;width:157px}
+.watchPanel summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:-.04em;list-style:none}
+.watchPanel summary::-webkit-details-marker{display:none}
+.watchPanel summary:after{content:"+";font-size:20px;color:var(--blue)}
+.watchPanel[open] summary:after{content:"−"}
+.watchPanel summary span{margin-left:auto;font-size:12px;letter-spacing:0;margin-right:10px;font-weight:600;color:#1649c1}
+@media(max-width:620px){.searchDay select{width:130px}.morning{padding-bottom:70px}.day .searchDay input{font-size:14px}.watchPanel summary{font-size:17px}.watchPanel{padding:11px 15px}}
+@media(max-width:370px){.searchDay select{width:100%}}

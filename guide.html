@@ -12,6 +12,7 @@
 <body class="guide"><header><nav>
 <a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
 <div class="navlinks" id="navlinks">
+<a href="today.html">Today</a>
 <a href="picks.html">Find issues</a>
 <a href="check.html">Check issue</a>
 <a href="daily.html">Daily feed</a>
@@ -35,6 +36,13 @@
 <p>Language, prior pull requests, topic overlap, contributor labels, freshness and fewer comments help choose a candidate per repository. Firecrawl mode can return multiple issues from the same project. We skip issues with no updates in 180 days. We check up to nine candidates until five qualify. For each we read the current issue, up to 100 timeline events and 50 recently updated open pull requests. A new assignment, a closed or moved issue, or a label such as “in progress” can disqualify an old search result. We drop known overlaps, likely claims, withdrawn offers and issues where these checks fail. Indirect references, private work, older pull requests and claims in other languages can slip through.</p>
 <p>To rank the finalists we give extra weight to recent team participation, replies within 72 hours and merge history. A merge rate is the merged share of up to 20 recently updated closed pull requests, excluding bots and identified project team members. We show raw counts when fewer than five eligible PRs are available. Team activity counts discussions with an owner, member or collaborator among the last 50 repository comments, including pull requests. Reply time measures the first visible team comment by someone other than the issue author. Small samples and bot activity can skew these numbers. They cannot predict acceptance.</p>
 <p>A project member’s explicit bounty command or an identified platform bot’s listing carries more weight than a title. We link the evidence. An offer may change and we cannot confirm escrow, eligibility or payment. Confirm terms with the maintainers before working.</p>
+<h2 id="monitor">Today and your watchlist</h2>
+<p><a href="today.html">Today</a> combines the four daily language samples with the Firecrawl feed. These leads still need checks. We exclude assigned issues, known PR references and some held labels. The feed omits shared samples older than 26 hours. This page can sort by the languages and file topics in your most recent local profile search.</p>
+<p>Follow up to six public repositories. Adding one sends a public issue search to GitHub for the combined list. The watchlist updates when you return, with a 15-minute cache. Optional automatic checks run every 15 minutes while the page is visible. The latest 40 results are a sample. A missing issue may simply have fallen outside it. No background alerts are sent.</p>
+<p>Changes are measured since you first opened the feed or clicked Mark all as seen. First seen means the issue appeared in a later sample. Updated means its GitHub timestamp advanced. Neither label establishes availability. Clear this site's browser storage to remove all local data.</p>
+<h2>How we find evidence</h2>
+<p>For up to three recent merged pull requests in distinct outside projects, we sample the first 30 changed files, including file types, test paths and selected added imports. File names and technical terms can indicate familiarity, but cannot establish expertise. We keep no raw patches. Missing data falls back to titles and topics.</p>
+<p>Firecrawl Alexandria supplies daily issue and PR data. We extract links to selected documentation, discussions and reward sites. A separate daily job reads public CONTRIBUTING.md files and a Firecrawl setup guide directly, retaining topic labels and source links. A mention of a test or agreement does not mean it is required. Previous guide records can remain visible with a date for 72 hours. We fall back to dated notes where available.</p>
 <h2>Your data and daily refresh</h2>
 <p>Your browser requests public data directly from GitHub. Patchpick remembers up to three searches in this browser. It reuses today’s results and ignores searches older than seven days. Revisit on a new UTC day for a fresh check. If GitHub pauses requests, the last result for that same search is labeled with its original time. A daily shared index covers Python, JavaScript, TypeScript and Go. Missing or expired entries fall back to GitHub. Shared statistics expire after 26 hours and local statistics after 30 minutes. Current issue and competition checks run again when you refresh. Cancel stops a running search. Clear history removes recent searches and leaves saved picks alone. There are no account changes or automatic emails.</p>
 <a class="btn primary" href="picks.html">Find issues</a>
@@ -45,7 +53,7 @@
 </div>
 <div class="articleText"><h2>Browse recent work</h2><p>The <a href="daily.html">daily feed</a> uses Firecrawl Alexandria to fetch one page of recent open issues and pull requests from firecrawl/firecrawl. It checks for references within that page. Older pull requests can fall outside the sample. The update time on the page tells you when the sample was collected.</p>
 <h2>Start with the issue</h2>
-<p>Paste a public GitHub issue URL into the <a href="check.html">checker</a>. Patchpick reads the assignment and labels, searches open pull requests for exact references, and looks for signs of contributor interest in the comments.</p>
+<p>Paste a public GitHub issue URL into the <a href="check.html">checker</a>. Patchpick reads the assignment and labels, searches open pull requests for exact references, and looks for signs of contributor interest in the description and comments.</p>
 <h2>Read the pull requests</h2>
 <p>On December 30, <a href="radar.html?issue=kestra-io%2Fkestra%2324029">Kestra #24029</a> had a “good first issue” label and no assignee. Both <a href="https://github.com/kestra-io/kestra/pull/24030">#24030</a> and <a href="https://github.com/kestra-io/kestra/pull/24112">#24112</a> referenced the same bug with spaces and special characters in file paths. Compare their changes and tests before offering a third fix.</p>
 <h2>Ask about remaining work</h2>

@@ -48,6 +48,6 @@ export async function inspect(value,get=async path=>{
  const matches=p.value?.items,comments=c.value;
  const ev={prs:[],interest:[],partial:!Array.isArray(matches)||!Array.isArray(comments)||!!p.value?.incomplete_results||p.value?.total_count>matches?.length||comments?.length!==i.comments,reviewed:new Date().toISOString().slice(0,10)};
  for(const pr of Array.isArray(matches)?matches:[])if(Number.isSafeInteger(pr?.number)&&references((pr.title||'')+' '+(pr.body||''),repo,n))ev.prs.push('https://github.com/'+repo+'/pull/'+pr.number);
- for(const cm of activeClaims(Array.isArray(comments)?comments:[]))if(Number.isSafeInteger(cm.id))ev.interest.push(i.source_url+'#issuecomment-'+cm.id);
+ for(const cm of activeClaims([raw,...(Array.isArray(comments)?comments:[])]))if(cm===raw)ev.interest.push(i.source_url);else if(Number.isSafeInteger(cm.id))ev.interest.push(i.source_url+'#issuecomment-'+cm.id);
  return classify(i,ev);
 }

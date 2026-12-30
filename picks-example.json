@@ -7,25 +7,22 @@
       "reference": "https://github.com/AnkushSinghGandhi/lenscheck-semantic-reviewer/issues/102#issuecomment-8163529320"
     },
     {
-      "key": "brunnojob/patchscope#198",
+      "key": "supabase/supabase-js#3038",
       "reason": "interest",
-      "reference": "https://github.com/brunnojob/patchscope/issues/198#issuecomment-8209638113"
-    },
-    {
-      "key": "Django-CRM/Django-CRM#1123",
-      "reason": "interest",
-      "reference": "https://github.com/Django-CRM/Django-CRM/issues/1123"
-    },
-    {
-      "key": "nodejs/node#51236",
-      "reason": "overlap",
-      "reference": "https://github.com/nodejs/node/pull/63310"
+      "reference": "https://github.com/supabase/supabase-js/issues/3038#issuecomment-8058612314"
     }
   ],
   "checkedCurrent": true,
   "partial": false,
   "person": {
     "login": "himanshu748",
+    "mergedChecked": 2,
+    "fileCount": 3,
+    "skills": [
+      "Shell",
+      "testing",
+      "documentation"
+    ],
     "owned": 39,
     "prCount": 40,
     "langs": [
@@ -51,11 +48,11 @@
   "counts": {
     "changed": 0,
     "unsubstantiated": 0,
-    "overlap": 1,
-    "interest": 3,
+    "overlap": 0,
+    "interest": 2,
     "incomplete": 1,
     "withdrawn": 0,
-    "checked": 9,
+    "checked": 8,
     "screened": 126
   },
   "scanned": {
@@ -67,6 +64,60 @@
   },
   "notes": [],
   "picks": [
+    {
+      "repo": "srpadmanabhuni/agentest",
+      "key": "srpadmanabhuni/agentest#1746",
+      "number": 1746,
+      "title": "Tests: add a second-domain pass/fail trace pair for NT-009 (flight status response mapping)",
+      "updated": "2026-12-30T04:39:13Z",
+      "proof": {
+        "repo": "AssemblyAI/blurt",
+        "number": 990,
+        "merged": true,
+        "file": "scripts/gh-scripts.test.sh",
+        "name": "testing",
+        "strength": 25,
+        "topic": true
+      },
+      "brief": {
+        "kind": "testing",
+        "plan": [
+          "Check tests/contribute/test_nt_009_flight_status_response_mapping.py and tests/contribute/_helpers.py from the issue. Read the nearest test covering the same behavior.",
+          "Add a failing case and a passing control. Run the focused suite and record both outcomes."
+        ],
+        "paths": [
+          "tests/contribute/test_nt_009_flight_status_response_mapping.py",
+          "tests/contribute/_helpers.py"
+        ],
+        "proposal": false
+      },
+      "lang": "Python",
+      "source": "GitHub daily index",
+      "via": "",
+      "starter": true,
+      "reasons": [
+        "Your merged PR AssemblyAI/blurt#990 changed scripts/gh-scripts.test.sh (testing).",
+        "Python is the primary language of 17 of your sampled repositories.",
+        "The task focuses on automated tests.",
+        "The project invites outside contributions on this issue."
+      ],
+      "score": 78,
+      "reward": null,
+      "health": {
+        "closed": 19,
+        "merged": 19,
+        "threads": 24,
+        "teamThreads": 23,
+        "replyHours": null,
+        "at": 1798607581469
+      },
+      "prsChecked": 43,
+      "discussion": 0,
+      "rules": [],
+      "note": null,
+      "guides": [],
+      "links": []
+    },
     {
       "repo": "cnusrini/excipio",
       "key": "cnusrini/excipio#11",
@@ -115,7 +166,14 @@
       "note": {
         "url": "https://github.com/cnusrini/excipio/blob/dev/CONTRIBUTING.md",
         "summary": "Target dev. Keep regression tests offline and use public or clearly labeled synthetic fixtures."
-      }
+      },
+      "guides": [],
+      "links": [
+        {
+          "kind": "Guide",
+          "url": "https://github.com/cnusrini/excipio/blob/dev/CONTRIBUTING.md"
+        }
+      ]
     },
     {
       "repo": "Aditya-galaxy/neuron-lab",
@@ -170,7 +228,14 @@
       "note": {
         "url": "https://github.com/Aditya-galaxy/neuron-lab/blob/main/CONTRIBUTING.md",
         "summary": "The web checks require Chrome. Run npm --prefix web run check before opening a PR."
-      }
+      },
+      "guides": [],
+      "links": [
+        {
+          "kind": "Guide",
+          "url": "https://github.com/Aditya-galaxy/neuron-lab/blob/main/CONTRIBUTING.md"
+        }
+      ]
     },
     {
       "repo": "ssmurfgg04-gif/context-m",
@@ -218,7 +283,9 @@
       "prsChecked": 0,
       "discussion": 0,
       "rules": [],
-      "note": null
+      "note": null,
+      "guides": [],
+      "links": []
     },
     {
       "repo": "Yagnik-Trivedi/sitetailor",
@@ -227,10 +294,13 @@
       "title": "Test the setup guide on Mac or Linux",
       "updated": "2026-12-30T04:41:41Z",
       "proof": {
-        "name": "documentation",
         "repo": "AnkushSinghGandhi/lenscheck-semantic-reviewer",
         "number": 106,
-        "merged": true
+        "merged": true,
+        "file": "SETUP.md",
+        "name": "documentation",
+        "strength": 8,
+        "topic": true
       },
       "brief": {
         "kind": "Setup guide",
@@ -248,12 +318,12 @@
       "via": "",
       "starter": true,
       "reasons": [
-        "This issue shares a topic with your merged PR AnkushSinghGandhi/lenscheck-semantic-reviewer#106 (documentation).",
+        "Your merged PR AnkushSinghGandhi/lenscheck-semantic-reviewer#106 changed SETUP.md (documentation).",
         "Python is the primary language of 17 of your sampled repositories.",
         "The task focuses on automated tests.",
         "The project invites outside contributions on this issue."
       ],
-      "score": 62,
+      "score": 61,
       "reward": null,
       "health": {
         "closed": 0,
@@ -271,8 +341,15 @@
           "comment": null
         }
       ],
-      "note": null
+      "note": null,
+      "guides": [],
+      "links": [
+        {
+          "kind": "Guide",
+          "url": "https://github.com/Yagnik-Trivedi/sitetailor/blob/main/CONTRIBUTING.md"
+        }
+      ]
     }
   ],
-  "at": "2026-12-30T05:17:59.222Z"
+  "at": "2026-12-30T05:42:41.739Z"
 }

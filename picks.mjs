@@ -15,7 +15,7 @@ function write(key,data){
 let selected=0;
 let saved=read(bookmarks,[]), batch=null, example=false, shelf=false, generation=0;
 saved=Array.isArray(saved)?saved.filter(validPick):[];
-let historyList=historyEntries(read(last)).filter(r=>r.data.version===3), active, fallback=false;
+let historyList=historyEntries(read(last)).filter(r=>r.data.version>=3), active, fallback=false;
 window.addEventListener('storage',e=>{
   if(e.key===last){historyList=historyEntries(read(last));recent()}
   if(e.key===bookmarks){
@@ -80,9 +80,11 @@ function render(){
   results.innerHTML='<div class="summaryBox"><div class="eyelabel">'+(example?'SAVED EXAMPLE':fallback?'PREVIOUS RESULTS':batch.partial?'PARTIAL RESULTS':'DAILY PICKS')+' · '+stamp(batch.at)+'</div>'+
     '<h2>'+title+'</h2><p>'+(example?(batch.mode==='firecrawl'?'':'Saved search for @himanshu748 · '):p.login?p.owned+' original public repos · '+p.prCount+' recent PRs · ':'')+
     (sampled||'Limited profile history. Try a language for more targeted picks.')+'</p>'+
+    (Number.isSafeInteger(p.mergedChecked)&&p.mergedChecked?'<p class="workline">Reviewed files in '+p.mergedChecked+' merged PR'+(p.mergedChecked===1?'':'s')+' · '+esc((Array.isArray(p.skills)?p.skills:[]).join(' · '))+'</p>':'')+
     '<div class="funnel"><b>'+c.screened+' candidates</b><span>→</span><b>'+c.checked+' checked in depth</b><span>→</span><b>'+picks.length+(picks.length===1?' pick':' picks')+'</b>'+(skipped?'<button type="button" data-skips>See exclusions ↓</button>':'')+'</div>'+
     '<details><summary>What did we check?</summary><p>Excluded during detailed checks · '+c.overlap+' open PR matches, '+c.interest+' signs of interest, '+c.withdrawn+' withdrawn offers, '+(c.changed||0)+' changed issues, '+(c.unsubstantiated||0)+' unsupported rewards and '+c.incomplete+' inconclusive results. Up to five picks appear here. Only Firecrawl mode allows multiple issues from one repository.</p>'+
-    '<p>Source pools available alongside GitHub search · '+s.firecrawl+' Firecrawl issues, '+s.projects+' project listings, '+s.rewards+' bounty leads and '+s.community+' discussion links. Only a subset is checked for your profile. Shared language searches used · '+(s.indexed||0)+'.</p></details>'+
+    '<p>Source pools available alongside GitHub search · '+s.firecrawl+' Firecrawl issues, '+s.projects+' project listings, '+s.rewards+' bounty leads and '+s.community+' discussion links. Only a subset is checked for your profile. Shared language searches used · '+(s.indexed||0)+'.</p>'+
+    (!example&&Number.isSafeInteger(batch.metrics?.githubCalls)&&Number.isFinite(batch.metrics?.elapsedMs)?'<p>Search finished in '+(batch.metrics.elapsedMs/1000).toFixed(1)+' s · '+batch.metrics.githubCalls+' GitHub requests attempted, including any stopped by rate limits.</p>':'')+'</details>'+
     (example?(batch.mode==='firecrawl'?'<div class="searchActions"><a class="primary btn" href="#mode=firecrawl">Run live checks →</a></div>':'<p>These results are dated. Start your own search above for current matches.</p>'):'<div class="searchActions"><button data-refresh>Refresh now</button><button data-clear>Clear search</button><span>Updates on your next visit each UTC day.</span></div>')+'</div>'+
     (notes.length?'<div class="notice">'+esc(notes.join(' '))+'</div>':'')+
     (picks.length?menu:'<div class="notice"><h2>No picks cleared the checks</h2><p>Try another language or Best matches. We leave out known overlaps, likely claims and failed checks.</p><a href="daily.html">Browse the daily feed →</a></div>'+skipped);
@@ -169,7 +171,7 @@ async function route(force=false){
       fields.language.value=args.language;
       fields.mode.value=args.mode;
       previous=historyList.find(r=>sameKey(r.hash,args.hash))?.data;
-      if(!force&&previous?.version===3&&previous.checkedCurrent&&dayKey(previous.at)===dayKey()){
+      if(!force&&previous?.version===4&&previous.checkedCurrent&&dayKey(previous.at)===dayKey()){
         batch=previous;render();return;
       }
     }

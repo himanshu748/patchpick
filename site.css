@@ -210,3 +210,12 @@ nav{height:68px;display:flex;width:91%}.brand{font-size:22px;gap:8px}.brand img{
 .privacy{margin-top:12px;font-size:13px;color:#344f68}
 .privacy span{margin:0 4px}
 @media(max-width:790px){.privacy{font-size:12px}}
+.navlinks{gap:clamp(11px,1.6vw,24px)}
+@media(min-width:791px) and (max-width:990px){.navlinks{gap:10px}.navlinks a{font-size:12px}.brand{font-size:20px}.git{padding:6px 10px}}
+.examples{flex-wrap:wrap}
+.dailyBanner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px 27px;margin:22px 0;border:1px solid #cadaff;border-radius:16px;background:#eff6ff;color:var(--blue)}
+.dailyBanner strong{font-size:20px;letter-spacing:-.04em;color:var(--ink)}
+.dailyBanner p{margin:5px 0 0;font-size:15px;font-weight:400;color:#465d79}
+.dailyBanner span{white-space:nowrap}
+.dailyBanner:hover{text-decoration:none;background:#e6f2ff}
+@media(max-width:680px){.dailyBanner{align-items:start;flex-direction:column;padding:18px}.home .examples{gap:5px}.home .examples a{font-size:12px;padding:3px 6px}}

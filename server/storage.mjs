@@ -18,4 +18,5 @@ const bucket=path=>({
   }
 });
 export const store=bucket('radar/state-v1.json');
+export const contextStore=bucket('radar/context-v1.json');
 export const boardStore=bucket('radar/board-v1.json');

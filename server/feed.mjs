@@ -1,3 +1,4 @@
+import {sourceHints} from '../source-signals.mjs';
 import {tags} from '../contributions.mjs';
 import {normalize, references} from '../core.mjs';
 import {timingSafeEqual} from 'node:crypto';
@@ -35,7 +36,7 @@ export function summarize(payload, timestamp) {
     if (item.is_pull_request) {
       pulls.push({number:row.number, text:row.title+' '+String(item.body??'')});
     } else {
-      issues.push({...row, skills:tags(row.title+' '+String(item.body||'').slice(0,1500)), title:row.title.slice(0,350), labels:row.labels.slice(0,20).map(s=>s.slice(0,80))});
+      issues.push({...row,hints:sourceHints(item.body),skills:tags(row.title+' '+String(item.body||'').slice(0,1500)), title:row.title.slice(0,350), labels:row.labels.slice(0,20).map(s=>s.slice(0,80))});
     }
   }
   if (!issues.length) throw Error('No issue records');

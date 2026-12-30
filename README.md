@@ -1,6 +1,6 @@
 # Patchpick
 
-[Find issues](https://patchpick.vercel.app/) · [Example picks](https://patchpick.vercel.app/picks.html#demo) · [Check an issue](https://patchpick.vercel.app/check.html) · [Watch the walkthrough](https://patchpick.vercel.app/guide.html) · [Open the radar](https://patchpick.vercel.app/radar.html) · [Read the field report](https://patchpick.vercel.app/report.html)
+[Today](https://patchpick.vercel.app/today.html) · [Find issues](https://patchpick.vercel.app/) · [Example picks](https://patchpick.vercel.app/picks.html#demo) · [Check an issue](https://patchpick.vercel.app/check.html) · [Watch the walkthrough](https://patchpick.vercel.app/guide.html) · [Open the radar](https://patchpick.vercel.app/radar.html) · [Read the field report](https://patchpick.vercel.app/report.html)
 
 ![Patchpick mountain observatory](landscape.webp)
 
@@ -13,12 +13,26 @@ Find up to five open-source issues a day from a public GitHub username or prefer
 
 [Run a current check](https://patchpick.vercel.app/picks.html#mode=firecrawl) uses only that day's Firecrawl candidates. The mode allows multiple issues in a repository. Results change over time. No public search can prove that nobody else is working on an issue.
 
+## Monitoring and evidence
+
+[Today](https://patchpick.vercel.app/today.html) combines the daily language index and Firecrawl sample without requiring GitHub requests from a first-time visitor. These leads still need verification. Mark the list as seen to compare later samples. Follow up to six public repositories in the browser. A single GitHub search returns up to 40 recently updated issues across watched projects. The 15-minute poll is optional and only runs while the page is visible. When you return, a stale watchlist is refreshed. Watchlist names go directly to GitHub.
+
+A profile search checks at most three merged pull requests across distinct outside repositories. The browser inspects the first 30 files per PR, discards raw patches and links matches to the changed files. File extensions, test paths and selected added imports are evidence of overlap. This cannot establish proficiency. The results explain the match and show search time and attempted GitHub calls.
+
+The Firecrawl feed extracts selected documentation, discussion and reward links from the issue text. The separate guide worker reads Firecrawl’s setup docs and public contribution guides directly, including up to eight projects with indexed activity data. The worker stores topic labels and dates. It uses a separate daily reservation and can retain previous guides for up to 72 hours. A detected topic does not establish a requirement. Check the linked instructions. Only the Alexandria feed uses the production Firecrawl key.
+
+The public endpoints /api/context and /api/board expose source freshness and up to seven refresh summaries. The protected cron logs aggregate counts. The UI reports missing or expired sources. An issue may drop out of a sample without being closed.
+
+## Reproduce the checks
+
+Run `npm test` and `npm run benchmark` with Node 24. Both run offline. The synthetic benchmark checks the first-ranked issue for eight file-based profiles, classifies 18 discussion phrases, times 250 local sorts of 160 leads after warm-up, and runs 100 concurrent searches against mock responses. These are regression fixtures used during development. They do not measure human relevance, public API latency or production traffic capacity.
+
 ## What changed
 
 - A comparison view pairs a selected issue with its evidence. A matching project or external PR links back to the GitHub history behind a recommendation. Keyword overlap and merged PRs are signals, not an assessment of skill.
 - The copyable plan uses issue paths and task templates. Rules come from the issue and visible team comments. Three contribution guides were read with Firecrawl on December 30, 2026. The guide notes in contributions.mjs are dated summaries with source links. They do not refresh daily.
 - The daily index in server/board.mjs fetches four fixed public language searches and samples project activity for up to two repositories per language. It stores only compact metadata and aggregate statistics in a separate private Blob. The browser uses the CDN endpoint /api/board and falls back to GitHub on a missing or expired shard. The shared index never receives a username. Each refresh still checks issue state, timeline and, for candidates that pass, open PRs.
-- The existing UTC cron refreshes both stores independently. It keeps Firecrawl usage at a single reserved daily query. Newly refreshed Firecrawl samples include topic tags and changes from the previous page when available.
+- The existing UTC cron refreshes the public index, guide and Firecrawl data with separate storage reservations. It keeps Firecrawl usage at a single reserved daily query. Newly refreshed Firecrawl samples include topic tags and changes from the previous page when available.
 
 ## Daily discovery
 
