@@ -7,9 +7,20 @@
   },
   "scripts": {
     "benchmark": "node benchmark.mjs",
-    "test": "node --test test.mjs server/test.mjs server/quality.test.mjs server/monitor.test.mjs discovery.test.mjs"
+    "test": "node --test test.mjs server/test.mjs server/quality.test.mjs server/monitor.test.mjs discovery.test.mjs",
+    "test:tracker": "vitest run tracker.test.js",
+    "build": "node build.mjs"
   },
   "dependencies": {
-    "@vercel/blob": "2.6.1"
+    "@convex-dev/auth": "2.1.0",
+    "@mastra/core": "1.91.0",
+    "@vercel/blob": "2.6.1",
+    "convex": "1.52.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "convex-test": "0.0.76",
+    "esbuild": "0.28.2",
+    "vitest": "5.1.2"
   }
 }

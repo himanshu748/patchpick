@@ -11,5 +11,7 @@
       "path": "/api/refresh",
       "schedule": "0 1 * * *"
     }
-  ]
+  ],
+  "buildCommand": "npm run build",
+  "outputDirectory": "public"
 }

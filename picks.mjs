@@ -64,7 +64,7 @@ function render(){
   savedButton.textContent='Saved ('+saved.length+')';
   savedButton.setAttribute('aria-pressed',String(shelf));
   if(shelf){
-    results.innerHTML='<h2>Saved in this browser</h2><p>These are saved results. Recheck each issue for changes.</p>'+ (saved.length?cards(saved):'<p class="notice">Select + Save on an issue to keep it here.</p>')+'<button data-back>Back to results</button>';
+    results.innerHTML='<h2>Saved in this browser</h2><p>Recheck a saved issue or <a href="tracker.html">sync selected issues across devices</a>.</p>'+ (saved.length?cards(saved):'<p class="notice">Select + Save on an issue to keep it here.</p>')+'<button data-back>Back to results</button>';
     return;
   }
   if(!batch){

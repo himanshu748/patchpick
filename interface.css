@@ -184,3 +184,8 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.02em;color:#182
 .pickpage .summaryBox{background:linear-gradient(125deg,#e5f2ff,#edf4ff);border:1px solid #d1e5fa}
 .today #filters button,.pickpage .comparison button{transition:background .16s,border-color .16s,box-shadow .16s}
 .today #keyword:focus,.today #repository:focus{outline:3px solid #d4e7ff;outline-offset:1px;border-color:#427ff3}
+.cloudLink{background:linear-gradient(115deg,#112955,#16469e);border:none}
+.cloudLink strong,.cloudLink span{color:white}
+.cloudLink p{color:#dbe9ff}
+.cloudLink:hover{background:#123779}
+@media(min-width:791px) and (max-width:1100px){nav .navlinks{gap:clamp(10px,1.5vw,18px)}nav .navlinks a,.navMore summary{font-size:14px}}

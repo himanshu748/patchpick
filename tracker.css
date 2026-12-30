@@ -1,0 +1,48 @@
+.tracker{margin-top:34px;max-width:1070px}
+.trackHero{background:linear-gradient(90deg,#e9f6ff 6%,#e4f4ffef 36%,transparent 68%),url(station.webp) right 46% / cover;border-radius:23px;padding:38px 4%;border:1px solid #cce4f5}
+.trackHero h1{font-size:clamp(35px,4vw,54px);margin:12px 0 17px;line-height:1.04}
+.trackHero p{max-width:46%;color:#294365;line-height:1.6}
+.trackGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);align-items:start;gap:24px;margin-top:24px}
+.private,.railTrack article{background:white;border:1px solid #dbe6f2;padding:26px;border-radius:19px;box-shadow:0 8px 32px #143e7008;min-width:0}
+.railTrack article+article{margin-top:18px}
+.tracker h2,.tracker h3{font-size:25px;letter-spacing:-.04em;margin:0}
+.tracker h3{font-size:19px;line-height:1.36}
+.tracker a{font-size:14px;font-weight:bold}
+.tracker p,.tracker small{font-size:14px;line-height:1.58;color:#405878;margin:10px 0 15px}
+.tracker small{font-size:12px}
+.tracker label{display:block;margin:17px 0 8px;color:#243f60;font-weight:700;font-size:14px}
+.tracker input,.tracker select{display:block;padding:12px 14px;border:1px solid #c5d5e6;border-radius:10px;background:#f8fbff;font-size:16px;color:var(--ink)}
+.tracker label input{margin-top:7px}
+.tracker input:focus{outline:3px solid #dbeaff;border-color:var(--blue)}
+.tracker button{white-space:nowrap;border-radius:10px}
+.tracker button:disabled{opacity:.6;cursor:wait}
+.actionLine,.inputLine,.issueLinks{display:flex;gap:10px;align-items:center}
+.actionLine{margin-top:20px}
+.actionLine .primary{padding:13px 22px}
+.tracker .swap,.tracker [data-remove]{background:none;border:none;color:var(--blue)}
+.tracker [data-remove]{color:#8e3347;padding:8px;margin-left:auto}
+#feedback:empty{display:none}
+#feedback:not(:empty){background:#eef5ff;border-radius:9px;padding:10px 14px;color:#144797}
+.railTrack .eyelabel{margin-bottom:12px}
+.railTrack .eyelabel i{background:#ff6319}
+.railTrack button{display:block;margin:6px 0 17px}
+.stats,.record,.credentials{margin-top:22px;border-top:1px solid var(--edge);padding-top:19px}
+.tracker .flag,.tracker [aria-pressed=true]{color:#104cbf;background:#e9f2ff;border-color:#aac9ff}
+.tracker .flag{padding:4px 8px;border-radius:6px;font-size:12px}
+.tracker .warning{background:#fff5dc;color:#844d09;padding:9px 12px;border-radius:8px}
+.tracker .checked{display:block;color:#556b85;font-size:12px}
+.tracker .fresh{color:#086848;font-weight:700}
+.tracker .issueLinks{flex-wrap:wrap;gap:12px}
+.record,.exampleTrack,#local,.tracker summary{overflow-wrap:anywhere}
+.record h3{margin-top:9px}
+.record select{font-size:14px;padding:8px;max-width:100%}
+.record ul{list-style:none;padding:0;font-size:14px}
+.record li{margin-top:10px}
+.record button,#local button{font-size:13px}
+.record .between{flex-wrap:wrap}
+#local button{margin:7px 8px 0 0;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.tracker summary{font-size:14px;color:#36577d;cursor:pointer;font-weight:700;margin:12px 0}
+#change button{margin-top:10px;white-space:normal}
+@media(max-width:850px){.trackGrid{grid-template-columns:1fr;gap:16px}.trackHero{background-position:60% 50%}.trackHero p{max-width:52%}.tracker{max-width:720px}}
+@media(max-width:650px){.tracker{margin-top:16px;width:92%}.trackHero{background:linear-gradient(#ecf8ff 43%,transparent 70%),url(station.webp) right bottom / 128% auto no-repeat,#ecf8ff;padding:23px 18px 40vw}.trackHero h1{font-size:clamp(26px,7.3vw,38px)}.trackHero p{max-width:100%;font-size:14px;margin:0}.private,.railTrack article{padding:19px}.tracker .actionLine{flex-wrap:wrap}.actionLine .primary{padding:12px 15px}.tracker .swap{padding:8px}.tracker .inputLine{flex-wrap:wrap}.tracker .inputLine button{width:100%}.tracker h2{font-size:22px}.stats{flex-wrap:wrap}.tracker .between{flex-wrap:wrap}}
+.tracker [hidden]{display:none!important}

@@ -7,6 +7,16 @@
 
 Find up to five open-source issues a day from a public GitHub username or preferred language. This independent project by Himanshu uses Firecrawl Alexandria for a daily source of candidates and GitHub to verify current work.
 
+## Try it in a minute
+
+1. [Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo). Open the evidence behind the eight exclusions. A mention can be incidental.
+2. [Open Tracker](https://patchpick.vercel.app/tracker.html). The public Firecrawl #6774 panel shows the last background check without requiring an account.
+3. Create a separate Patchpick account to track that issue. Mark it **Working** and sign in on a second device to see the same stage. Stages are self-reported. Save your password since there is no email recovery.
+
+Ordinary saves stay in the browser. Explicitly tracked issues sync through Convex Auth and a private, per-user list capped at 12 issues. Removing one deletes its personal history. Checks of the same public issue are shared. A Convex cron takes up to four due issues every 15 minutes. The Mastra workflow compares GitHub state, assignment and open PR references. After the initial baseline, changes appear in Tracker, with up to 24 recent alerts and 24 progress entries per issue. The visible page refreshes every 25 seconds. Background checks target three hours for open issues and one day for closed issues. Failed checks retry after an hour. Queue delays, GitHub limits and incomplete searches can hide or delay changes. Use **Check now** for a fresh look before starting work.
+
+[Build Break log and partner evidence](hackathon.md)
+
 ## A reproducible example
 
 [Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo) opens a dated example with no live API calls. On December 30, 2026, a Firecrawl Alexandria sample contained 28 issues. Of nine candidates checked against GitHub, four had PR references and four had comments indicating interest. One remained for further review. A comment is not an assignment. Every exclusion in this example links to the relevant public evidence.
@@ -56,15 +66,19 @@ The directory caches links from [Good First Issue](https://goodfirstissue.dev/),
 
 ## Run locally
 
-Use Node 20+ for the tests and the offline report. Any local static HTTP server works for the dashboard.
+Use Node 24. The build creates a static frontend in `public/`.
 
 ```sh
+npm ci
 npm test
-node replay.mjs
-python3 -m http.server 8080 --bind 127.0.0.1
+npm run test:tracker
+npm run build
+python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-Open http://127.0.0.1:8080. Saved issues use local storage. CSV export reflects current filters.
+Open http://127.0.0.1:8080. CSV export reflects current filters. The static server uses dated fallbacks for Vercel routes. The tracker connects to the public deployment by default.
+
+To use your own backend, run `npx convex dev --once` to configure a development project and deploy its functions. Replace the public deployment URL in `tracker/client.js` with your development URL and rebuild. For production use `npx convex deploy` and build against your production URL. Keep deployment credentials outside the frontend. The tracker uses unauthenticated public GitHub endpoints on the server. The separate Vercel feed setup is below.
 
 ## Reproduction and limits
 

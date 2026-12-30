@@ -1,0 +1,6 @@
+node_modules/
+.env*
+.convex/
+.vercel/
+tracker.bundle.js
+public/

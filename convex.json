@@ -1,0 +1,3 @@
+{
+  "node": { "externalPackages": ["@mastra/core", "zod"], "nodeVersion": "24" }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue tracker · Patchpick</title>
+<meta name="description" content="Track public GitHub issues across devices and see when a pull request mentions your issue.">
+<meta property="og:title" content="Patchpick · Issue tracker">
+<meta property="og:description" content="Track public GitHub issues across devices and see when a pull request mentions your issue.">
+<meta property="og:image" content="https://patchpick.vercel.app/landscape.webp">
+<link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="tracker.css"><link rel="stylesheet" href="interface.css"><link rel="icon" href="mark.svg">
+<script defer src="site.js"></script></head>
+<body class="tracking"><header><nav>
+<a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
+<div class="navlinks" id="navlinks">
+<a href="picks.html">Find issues</a>
+<a href="check.html">Check issue</a>
+<a href="today.html">Today</a>
+<a aria-current="page" href="tracker.html">Tracker</a>
+<details class="navMore"><summary>Explore</summary><div>
+<a href="daily.html">Firecrawl feed</a>
+<a href="radar.html">Issue radar</a>
+<a href="report.html">Field report</a>
+<a href="guide.html">How it works</a>
+</div></details>
+</div><div class="navright"><a class="git" href="https://github.com/himanshu748/patchpick" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub</a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
+</nav></header>
+<main class="wrap tracker">
+<section class="trackHero">
+  <div class="eyelabel"><i></i> ISSUE TRACKER</div>
+  <h1>See what changed<br>while you were away.</h1>
+  <p>Save an issue once. Come back on any device to see new PR mentions, assignments and closures.</p>
+</section>
+<div class="trackGrid">
+  <section class="private" aria-labelledby="trackTitle">
+    <div class="between"><h2 id="trackTitle">Your shortlist</h2><button id="signout" hidden>Sign out</button></div>
+    <p id="feedback" role="status">Connecting to Convex…</p>
+    <form id="entry" hidden method="post">
+      <p>Sign in to sync up to 12 public issues. Your local saves stay on this device until you choose to track them.</p>
+      <label>Patchpick username<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="100" placeholder="Separate from GitHub"></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required maxlength="100" minlength="10" placeholder="At least 10 characters"></label>
+      <small id="accountNote" hidden>Use a new password and save it in your password manager. There’s no email recovery.</small>
+      <div class="actionLine"><button class="primary">Sign in</button><button class="swap" type="button">Create account</button></div>
+    </form>
+    <div id="signed" hidden>
+      <form id="trackForm"><label for="issue">Track a public GitHub issue</label><div class="inputLine"><input id="issue" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Issue URL or owner/repo#123" maxlength="250" required><button class="primary">Track issue</button></div></form>
+      <div id="local"></div>
+      <div class="between stats"><b id="count"></b><button id="unread" aria-pressed="false">Unread only</button></div>
+      <div id="records"></div>
+      <details class="credentials"><summary>Change password</summary>
+        <form id="change" method="post">
+          <label>Current password<input type="password" name="currentPassword" autocomplete="current-password" required></label>
+          <label>New password<input type="password" name="newPassword" autocomplete="new-password" required minlength="10" maxlength="100"></label>
+          <button>Update and sign out other devices</button><p role="status"></p>
+        </form>
+      </details>
+    </div>
+  </section>
+  <section class="railTrack">
+    <article class="exampleTrack">
+      <div class="eyelabel"><i></i> PUBLIC EXAMPLE</div>
+      <h2>Firecrawl #6774</h2>
+      <div id="sampleCheck" aria-live="polite">Loading the last check…</div>
+      <button id="sampleButton" hidden>Track this issue</button>
+      <a href="picks.html#firecrawl-demo">See why it made the shortlist →</a>
+    </article>
+    <article><h3>While you’re away</h3><p>Convex queues background checks. Mastra compares each result with the last one. Alerts appear in your tracker.</p><p>Open issues are usually checked every few hours. A PR mention can be a partial fix. Check the thread before starting.</p><a href="guide.html#tracking">How monitoring works →</a></article>
+  </section>
+</div>
+</main>
+<script type="module" src="tracker.bundle.js"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>
+<div><a href="today.html">Today</a><a href="picks.html">Find issues</a><a href="check.html">Check an issue</a><a href="daily.html">Daily feed</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="tracker.html">Tracker</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>
