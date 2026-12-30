@@ -97,3 +97,66 @@ it('partial searches keep earlier evidence without inventing alerts',async()=>{
   expect(result.next.partial).toBe(true);
   expect(result.next.prs).toEqual([11]);
 });
+
+import {needsCheck,latest,verifyNow,transport} from './tracker/recovery.js';
+const exampleRow={key,checked:Date.now(),snapshot:{...snapshot,prs:[17]}};
+const githubIssue={title:'Fix rendering',state:'open',assignees:[{}],number:52,html_url:'https://github.com/Example/Alpha/issues/52'};
+it('checks stale or partial evidence sooner than a recently verified issue',()=>{
+ const time=exampleRow.checked;
+ expect(needsCheck(exampleRow,time)).toBe(false);
+ expect(needsCheck({...exampleRow,failed:true},time)).toBe(true);
+ expect(needsCheck({...exampleRow,snapshot:{...snapshot,partial:true}},time)).toBe(true);
+ expect(needsCheck(exampleRow,time+5*3600000)).toBe(true);
+ expect(needsCheck({...exampleRow,snapshot:{...snapshot,state:'closed'}},time+5*3600000)).toBe(false);
+});
+it('does not erase prior references if the live PR search is truncated or unavailable',async()=>{
+ for(const data of [null,{items:[],total_count:3,incomplete_results:false},{items:[],total_count:0,incomplete_results:true},
+   {items:[{...pr,title:'Other',html_url:'https://github.com/a/b/pull/11'}],total_count:1,incomplete_results:false}]){
+   const next=await verifyNow(exampleRow,async p=>{
+     if(p.startsWith('repos/'))return githubIssue;
+     if(!data)throw Error('Unavailable');
+     return data;
+   });
+   expect(next.snapshot).toMatchObject({partial:true,prs:[17],assigned:true});
+ }
+});
+it('a complete direct search replaces stale references and ignores partial numbers',async()=>{
+ const items=[{...pr,title:'Patch'},{...pr,number:12,html_url:'https://github.com/example/alpha/pull/12',body:'Fixes #520',title:'Work'}];
+ const next=await verifyNow(exampleRow,async p=>p.startsWith('repos/')?githubIssue:{items,total_count:2,incomplete_results:false});
+ expect(next.snapshot).toMatchObject({partial:false,prs:[11],assigned:true});
+ expect(exampleRow.snapshot.prs).toEqual([17]);
+});
+it('refuses moved issues, PRs and invalid metadata on refresh',async()=>{
+ for(const props of [{pull_request:{}},{number:13},{state:'unknown'},{assignees:null},{html_url:'https://github.com/b/c/issues/52'}])
+  await expect(verifyNow(exampleRow,async()=>({...githubIssue,...props}))).rejects.toThrow('Issue unavailable');
+});
+it('keeps the newer result only for the same issue',()=>{
+ const direct={...exampleRow,checked:exampleRow.checked+1,direct:true};
+ expect(latest(exampleRow,direct)).toBe(direct);
+ expect(latest(exampleRow,{...direct,key:'a/b#1'})).toBe(exampleRow);
+ const later={...exampleRow,checked:direct.checked+1};
+ expect(latest(later,direct)).toBe(later);
+});
+it('retries a transient read once and respects rate limits and server delays',async()=>{
+ for(const [status,expected,headers] of [[502,2],[503,2],[504,2],[403,1],[429,1],[503,1,{'Retry-After':'10'}]]){
+   let calls=0;
+   const read=transport(async()=>{calls++;return new Response(null,{status,headers})},async()=>{});
+   await read('https://example.convex.cloud/api/query');
+   expect(calls).toBe(expected);
+ }
+});
+it('never replays a mutation after a dropped response',async()=>{
+ let calls=0;
+ const send=transport(async()=>{calls++;throw new TypeError('Connection lost')},async()=>{});
+ await expect(send('https://example.convex.cloud/api/mutation')).rejects.toThrow('Connection lost');
+ expect(calls).toBe(1);
+});
+it('recovers from a dropped read without retrying cancellations',async()=>{
+ let calls=0;
+ const read=transport(async()=>{if(!calls++)throw new TypeError('Offline');return new Response('ok')},async()=>{});
+ expect(await (await read('https://example.convex.cloud/api/query')).text()).toBe('ok');
+ expect(calls).toBe(2);
+ const control=new AbortController();
+ const stop=transport(async()=>{control.abort();throw new TypeError('Offline')},async()=>{throw Error('unexpected retry')});
+ await expect(stop('https://example.convex.cloud/api/query',{signal:control.signal})).rejects.toThrow('Offline');
+});

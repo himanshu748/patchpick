@@ -7,7 +7,7 @@ const ref = new URLSearchParams(location.search).get('ref');
 input.value = ref || '';
 const snapshot = async key => {
   try {
-    const [pages, proof] = await Promise.all(['snapshot','evidence'].map(file => fetch(file+'.json').then(r=>r.json())));
+    const [pages, proof] = await Promise.all(['snapshot','evidence'].map(file => fetch(file+'.json',{signal:AbortSignal.timeout(3500)}).then(r=>r.json())));
     const row = unique(pages).find(i => i.key.toLowerCase()===key.toLowerCase());
     if(row) return classify(row,proof[row.key]);
   } catch { return null; }
@@ -27,18 +27,23 @@ function comparison(old,current) {
 if (ref) {
   box.className='paper';
   box.innerHTML='<p class="working">Checking the issue, open pull requests and comments…</p>';
-  let old;
+  let old,source;
   try {
     const [repo,n] = parseIssue(ref);
+    source='https://github.com/'+repo+'/issues/'+n;
     old = snapshot(repo+'#'+n);
     const live = await inspect(ref,undefined,{includeContext:true});
     const item=issueChecklist(live);
-    box.innerHTML = detail(live,true)+(item?checklistBlock(item):'')+comparison(await old,live);
+    box.innerHTML = detail(live,true)+(item?checklistBlock(item):'');
+    if(live.ev.partial)box.insertAdjacentHTML('beforeend','<a class="outline" href="">Retry the check</a>');
     if(item)box.querySelector('.liveList button').addEventListener('click',()=>{
       void copyChecklist(item,box.querySelector('.liveList [role=status]'));
     });
+    void old.then(previous=>box.insertAdjacentHTML('beforeend',comparison(previous,live)));
   } catch (err) {
-    box.innerHTML = '<h2>Check unavailable</h2><p>'+esc(err.message)+'</p>'+comparison(await old,null);
+    box.innerHTML = '<h2>'+(source?'Couldn’t verify this issue':'Check the issue link')+'</h2><p>'+esc(err.message)+'</p>'+
+      (source?'<div class="actions"><a class="primary btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a><a class="btn" href="">Retry check</a></div>':'');
+    if(old)void old.then(previous=>box.insertAdjacentHTML('beforeend',comparison(previous,null)));
   }
 } else {
   box.innerHTML='<div class="diff"><h2>Try two real issues</h2><p>When we checked, OmniDev #50 had no assignee, yet PR #57 already proposed a fix. DevSwarm #130 had no matching PR, so we could start with a checklist.</p><a href="check.html?ref=himanshu748%2Fdevswarm%23130">Check DevSwarm #130</a></div>';

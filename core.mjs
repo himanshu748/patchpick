@@ -43,12 +43,15 @@ export async function inspect(value,get=async path=>{
  const raw=await get(path);
  if(raw.pull_request||raw.number!==n||raw.html_url?.toLowerCase()!==('https://github.com/'+repo+'/issues/'+n).toLowerCase())throw Error('Enter a current issue link, not a pull request or moved issue.');
  const i=normalize(repo,raw);
+ if(!['open','closed'].includes(i.state)||!Number.isSafeInteger(i.comments)||i.comments<0)throw Error('GitHub returned incomplete issue information.');
  const query='repo:'+repo+' is:pr is:open in:title,body "'+n+'"';
- const [p,c]=await Promise.allSettled([get('search/issues?per_page=100&q='+encodeURIComponent(query)),get(path+'/comments?per_page=100')]);
+ const [p,c]=await Promise.allSettled([get('search/issues?per_page=100&q='+encodeURIComponent(query)),i.comments===0?[]:get(path+'/comments?per_page=100')]);
  const matches=p.value?.items,comments=c.value;
- const ev={prs:[],interest:[],partial:!Array.isArray(matches)||!Array.isArray(comments)||!!p.value?.incomplete_results||p.value?.total_count>matches?.length||comments?.length!==i.comments,reviewed:new Date().toISOString().slice(0,10)};
- for(const pr of Array.isArray(matches)?matches:[])if(Number.isSafeInteger(pr?.number)&&references((pr.title||'')+' '+(pr.body||''),repo,n))ev.prs.push('https://github.com/'+repo+'/pull/'+pr.number);
- for(const cm of activeClaims([raw,...(Array.isArray(comments)?comments:[])]))if(cm===raw)ev.interest.push(i.source_url);else if(Number.isSafeInteger(cm.id))ev.interest.push(i.source_url+'#issuecomment-'+cm.id);
+ const validPR=pr=>Number.isSafeInteger(pr?.number)&&pr.number>0&&(typeof pr.title==='string'||typeof pr.body==='string')&&
+   (!pr.html_url||typeof pr.html_url==='string'&&pr.html_url.toLowerCase()==='https://github.com/'+repo.toLowerCase()+'/pull/'+pr.number);
+ const ev={prs:[],interest:[],partial:!Array.isArray(matches)||!Array.isArray(comments)||!!p.value?.incomplete_results||p.value?.total_count!==matches.length||!matches.every(validPR)||comments.length!==i.comments||comments.some(c=>!Number.isSafeInteger(c?.id)||typeof c.body!=='string'),reviewed:new Date().toISOString().slice(0,10)};
+ for(const pr of Array.isArray(matches)?matches:[])if(validPR(pr)&&references((pr.title||'')+' '+(pr.body||''),repo,n))ev.prs.push('https://github.com/'+repo+'/pull/'+pr.number);
+ for(const cm of activeClaims([raw,...(Array.isArray(comments)?comments.filter(Boolean):[])]))if(cm===raw)ev.interest.push(i.source_url);else if(Number.isSafeInteger(cm.id))ev.interest.push(i.source_url+'#issuecomment-'+cm.id);
  const result=classify(i,ev);
  // The browser needs context to suggest first steps. Keep saved replays metadata-only.
  if(includeContext && result.status==='Review'){

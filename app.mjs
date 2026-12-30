@@ -51,13 +51,23 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el)return;const d=el.dataset;
  if(d.key)pick(d.key);
  if(d.filter!==undefined){reset();$('status').value=d.filter;render();$('rows').scrollTop=0}
- if(d.save){saved.has(d.save)?saved.delete(d.save):saved.add(d.save);try{localStorage.setItem('patchpick-v1',JSON.stringify([...saved]))}catch{}if(modal.open)modal.close();render();document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:saved.has(d.save)?'Added to radar shortlist':'Removed from radar shortlist'}))}
+ if(d.save){
+   saved.has(d.save)?saved.delete(d.save):saved.add(d.save);
+   let message=saved.has(d.save)?'Added to radar shortlist':'Removed from radar shortlist';
+   try{localStorage.setItem('patchpick-v1',JSON.stringify([...saved]))}
+   catch{message='Storage blocked. This change lasts only on this page.'}
+   if(modal.open)modal.close();
+   render();
+   document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:message}));
+ }
  if(d.run)location.href='check.html?ref='+encodeURIComponent(d.run);
- if(d.copy)navigator.clipboard.writeText(new URL('?issue='+encodeURIComponent(d.copy),location.href).href).then(()=>el.textContent='Copied').catch(()=>el.textContent='Use permalink');
+ if(d.copy&&!navigator.clipboard?.writeText)el.textContent='Use permalink';
+ else if(d.copy)navigator.clipboard.writeText(new URL('?issue='+encodeURIComponent(d.copy),location.href).href).then(()=>el.textContent='Copied').catch(()=>el.textContent='Use permalink');
  if(el.id==='reset')reset();
 });
+$('export').disabled=true;
 try{
- const [pages,ev]=await Promise.all(['snapshot','evidence'].map(n=>fetch(n+'.json').then(r=>r.json())));
+ const [pages,ev]=await Promise.all(['snapshot','evidence'].map(n=>fetch(n+'.json',{signal:AbortSignal.timeout(12000)}).then(r=>r.json())));
  rows=unique(pages).map(i=>classify(i,ev[i.key]));
  for(const r of [...new Set(rows.map(i=>i.repo))].sort())$('repo').add(new Option(r,r));
  for(const name of ['Unassigned','No PR match','Bounty mentions',...order])$('status').add(new Option(name,name));

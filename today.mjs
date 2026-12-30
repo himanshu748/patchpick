@@ -27,7 +27,7 @@ function paintWatch(){
   $('watchedCount').textContent=watch.length?watch.length+' of 6':'';
   $('watched').innerHTML=watch.map(r=>'<button data-remove="'+esc(r)+'" aria-label="Remove '+esc(r)+'">'+esc(r)+' ×</button>').join('');
   $('auto').disabled=!watch.length;
-  $('watchInfo').textContent=stored?.at?'Last sample · '+time(stored.at):'';
+  $('watchInfo').textContent=stored?.at?(stored.pending?'Partial sample · ':'Last sample · ')+time(stored.at):'';
 }
 function paintHealth(status){
   const last=context?.history?.[0];
@@ -85,7 +85,7 @@ function render(){
   $('issueList').setAttribute('aria-busy','false');
 }
 async function updateWatch(force=false,previous=null){
-  if(!watch.length||(!force&&stored&&Date.now()-stored.at<cycle))return;
+  if(!watch.length||(!force&&stored&&!stored.pending&&Date.now()-stored.at<cycle))return;
   lastAuto=Date.now();
   const id=++sequence,repos=[...watch];
   request?.abort();
@@ -113,15 +113,27 @@ async function updateWatch(force=false,previous=null){
 async function refresh(force){
   if(refreshing)return;
   refreshing=true;$('sync').disabled=true;$('sync').textContent='Checking…';
-  const load=async(url,old)=>{try{return await getJSON(url)}catch{return old}};
+  const retained=[];
+  const load=async(url,old)=>{
+    try{
+      const next=await getJSON(url);
+      if((url==='/api/board'&&!next?.shards)||(url==='/api/radar'&&!Array.isArray(next?.issues)))throw Error();
+      return next;
+    }catch{
+      if(old)retained.push(url==='/api/board'?'language feeds':url==='/api/radar'?'Firecrawl':'guides');
+      return old;
+    }
+  };
   const extra=load('/api/context',context);
   try{
     const [a,b]=await Promise.all([load('/api/board',board),load('/api/radar',feed),updateWatch(force)]);
     board=a;feed=b;
     const missing=sources(board,feed,stored).status.filter(s=>!s.ok);
-    hint(missing.length?'Unavailable or expired · '+missing.map(x=>x.name).join(', '):'');
-    render();
+    const report=()=>hint([missing.length?'Unavailable or expired · '+missing.map(x=>x.name).join(', '):'',
+      retained.length?'Refresh interrupted. Showing earlier data for '+retained.join(', ')+'.':''].filter(Boolean).join(' '));
+    report();render();
     context=await extra;
+    if(retained.includes('guides'))report();
     if(context)render();
   }finally{refreshing=false;$('sync').disabled=false;$('sync').textContent='Refresh'}
 }
@@ -140,8 +152,10 @@ async function toggle(raw,adding){
   try{if(next.length)searchURL(next)}catch(e){hint(e.message);return}
   sequence++;request?.abort();
   const previous={watch,stored};
-  watch=next;stored=null;
-  write(keys.watch,{repos:watch,data:null});
+  watch=next;
+  // Adding or removing a repo must not discard the remaining feed on a network failure.
+  stored=stored&&next.length?{...stored,repos:next,rows:stored.rows.filter(row=>next.includes(repository(row?.repo))),pending:true}:null;
+  write(keys.watch,{repos:watch,data:stored});
   $('repository').value='';hint();paintWatch();render();
   const ticket=watch;
   if(watch.length)await updateWatch(true,adding?previous:null);

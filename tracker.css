@@ -46,3 +46,10 @@
 @media(max-width:850px){.trackGrid{grid-template-columns:1fr;gap:16px}.trackHero{background-position:60% 50%}.trackHero p{max-width:52%}.tracker{max-width:720px}}
 @media(max-width:650px){.tracker{margin-top:16px;width:92%}.trackHero{background:linear-gradient(#ecf8ff 43%,transparent 70%),url(station.webp) right bottom / 128% auto no-repeat,#ecf8ff;padding:23px 18px 40vw}.trackHero h1{font-size:clamp(26px,7.3vw,38px)}.trackHero p{max-width:100%;font-size:14px;margin:0}.private,.railTrack article{padding:19px}.tracker .actionLine{flex-wrap:wrap}.actionLine .primary{padding:12px 15px}.tracker .swap{padding:8px}.tracker .inputLine{flex-wrap:wrap}.tracker .inputLine button{width:100%}.tracker h2{font-size:22px}.stats{flex-wrap:wrap}.tracker .between{flex-wrap:wrap}}
 .tracker [hidden]{display:none!important}
+.tracker .verifyActions button{font-size:13px;font-weight:650;padding:10px 14px;border:1px solid #bfd7ff;background:#eff6ff;color:#134cb3;margin:12px 0;min-height:42px}
+.tracker .verifyActions button:hover{background:#e2efff;border-color:#88b3fa}
+.railTrack .sourceIssue{display:block;margin:10px 0 17px}
+.tracker .checked{margin:0}
+.tracker .record details{margin-bottom:16px}
+.tracker .inputLine input{min-width:0;flex:1}
+.tracker .private input{width:100%;box-sizing:border-box}

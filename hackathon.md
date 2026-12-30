@@ -46,3 +46,7 @@ Added a Markdown checklist for issue reviews with complete results and no signs 
 ### 2026-12-30 - 937eb04
 
 Added an [interactive product tour](https://patchpick.vercel.app/#tour) for profile matching, project comparisons, live checks, testing checklists, progress tracking and daily discovery. The tour traces a documentation match from Lenscheck #106 to SiteTailor #7 and shows how its assignment changed after the saved search. The DevSwarm example copies a checklist and previews progress without modifying an account. Tested at six viewport widths and verified the Issue radar CSV export.
+
+### 2026-12-30 · Tracker recovery
+
+Added a direct GitHub refresh for public and tracked issues. The public example now recovers after a delayed background check. The interface distinguishes in-tab checks from Convex results and keeps incomplete evidence labeled. Tested sign-up, progress persistence, account isolation, interrupted reads and offline recovery with local Convex components.

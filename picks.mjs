@@ -165,7 +165,7 @@ async function route(force=false){
       fields.language.value=args.language;
       fields.mode.value=args.mode;
       previous=historyList.find(r=>sameKey(r.hash,args.hash))?.data;
-      if(!force&&previous?.version===4&&previous.checkedCurrent&&dayKey(previous.at)===dayKey()){
+      if(!force&&previous?.version===4&&!previous.partial&&previous.checkedCurrent&&dayKey(previous.at)===dayKey()){
         batch=previous;render();return;
       }
     }
@@ -197,7 +197,7 @@ async function route(force=false){
       render();
     }else{
       status.textContent=msg;
-      results.innerHTML='<div class="notice">No current results. <a href="#demo">View a dated example</a> or <a href="daily.html">open the daily feed</a>. <button data-clear>Clear search</button></div>';
+      results.innerHTML='<div class="notice">No current results. <button data-refresh>Try again</button> <a href="#demo">View a dated example</a> or <a href="daily.html">open the daily feed</a>. <button data-clear>Clear search</button></div>';
     }
   }finally{clearTimeout(timer);if(id===generation)setBusy(false)}
 }

@@ -47,7 +47,7 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
       signal?.throwIfAborted();
       if(path.startsWith('users/')&&e.status===404)throw Error('GitHub could not find that username. Check the spelling and try again.');
       if(path.startsWith('users/')&&e.retryAt)throw e;
-      if(e.status!==404)failed=true;
+      if(e.status!==404||path.includes('/issues/'))failed=true;
       if(e.retryAt||e.status===429){
         notes.add(e.retryAt?e.message:'GitHub paused requests. Please try again later.');
         if(!path.startsWith('search/'))limited=true;
@@ -68,8 +68,8 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
     login?gh('search/issues?q='+encodeURIComponent('is:pr author:'+login)+'&sort=created&order=desc&per_page=40'):{items:[]},
     optional('/api/radar','Firecrawl feed unavailable.'),
     focused?null:optional('/api/directory','External directories unavailable.'),
-    mode==='all'?bounded('/api/board',2400):null,
-    bounded('/api/context',1800)
+    mode==='all'?bounded('/api/board',6000):null,
+    bounded('/api/context',6000)
   ]);
   signal?.throwIfAborted();
   if(!Array.isArray(repos))throw Error('GitHub could not load public repositories. Try again later or browse the saved example.');
@@ -264,6 +264,7 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
     await Promise.all(queue.splice(0,Math.min(3,5-picks.length)).map(evaluate));
   }
   signal?.throwIfAborted();
+  if(counts.incomplete)notes.add('Some issues were excluded because the evidence was incomplete.');
   if(!picks.length&&failed)throw Error([...notes].join(' ')||'The search could not be completed.');
   picks.sort((a,b)=>finalScore(b)-finalScore(a)||a.key.localeCompare(b.key));
   const scanned={indexed,projects:list(dir?.projects).length,rewards:list(dir?.rewards).length,community:list(dir?.community).length,firecrawl:fresh?feed.issues.length:0};

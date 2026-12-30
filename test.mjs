@@ -113,7 +113,33 @@ test('replays do not retain text from issues or comments',async()=>{
  assert.equal(result.body,undefined);assert.equal(result.teamComments,undefined);
 });
 test('checklist includes instructions from maintainers and ignores unrelated commenters',async()=>{
- const get=mockIssue({},[{author_association:'OWNER',user:{type:'User'},body:'Please wait for assignment.'},{author_association:'NONE',user:{type:'User'},body:'Comment here first.'}]);
+ const get=mockIssue({},[{id:41,author_association:'OWNER',user:{type:'User'},body:'Please wait for assignment.'},{id:42,author_association:'NONE',user:{type:'User'},body:'Comment here first.'}]);
  const item=issueChecklist(await inspect(row.key,get,{includeContext:true}));
  assert.equal(item.rules.length,1);assert.match(copyText(item),/wait for confirmation/);
+});
+
+test('zero comments skip the thread read but still check the PR index',async()=>{
+ const calls=[];
+ const result=await inspect(row.key,async path=>{
+   calls.push(path);
+   if(path.includes('/comments'))throw Error('forbidden');
+   return path.startsWith('search')?{items:[],total_count:0}:raw;
+ },{includeContext:true});
+ assert.equal(calls.length,2);
+ assert.equal(result.status,'Review');
+ assert.ok(issueChecklist(result));
+});
+test('a missing or malformed discussion cannot produce a checklist',async()=>{
+ for(const comments of [[],[null],[{id:1}],[{body:'I am working on this'}]]){
+   const result=await inspect(row.key,async p=>p.startsWith('search')?{items:[],total_count:0}:p.includes('comments')?comments:{...raw,comments:1});
+   assert.equal(result.ev.partial,true);
+   assert.equal(issueChecklist(result),null);
+ }
+});
+test('PR totals and repository identity must agree before recommending work',async()=>{
+ for(const data of [{items:[]},{items:[null],total_count:1},{items:[{number:2,title:'Fix #12',html_url:'https://github.com/other/team/pull/2'}],total_count:1}]){
+  const result=await inspect(row.key,async p=>p.startsWith('search')?data:raw);
+  assert.equal(result.status,'Incomplete');
+  assert.deepEqual(result.prs,[]);
+ }
 });

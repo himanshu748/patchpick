@@ -3,10 +3,12 @@ const host = document.querySelector('#fresh');
 const repo = 'firecrawl/firecrawl';
 const radar = 'radar.html?issue=firecrawl%2Ffirecrawl%236791';
 export const readFeed = async () => {
-  const response = await fetch('/api/radar',{signal:AbortSignal.timeout(35000)});
+  const response = await fetch('/api/radar',{signal:AbortSignal.timeout(12000)});
   if (!response.ok) throw Error('Feed unavailable');
   const feed = await response.json();
-  if (feed.repo!==repo || !feed.issues?.length || !['ready','stale'].includes(feed.status)) throw Error('No data');
+  if (feed?.repo!==repo || !Array.isArray(feed.issues)||!feed.issues.length||!['ready','stale'].includes(feed.status)||
+      !Number.isFinite(Date.parse(feed.refreshedAt))||!feed.issues.every(i=>i?.repo===repo&&Number.isSafeInteger(i.number)&&
+        typeof i.title==='string'&&typeof i.updated_at==='string'&&Array.isArray(i.prs)&&(!i.skills||Array.isArray(i.skills))))throw Error('No data');
   return feed;
 };
 function draw(feed) {
@@ -27,7 +29,7 @@ function draw(feed) {
   filter();
 }
 if(host)readFeed().catch(async()=>{
-  const result = await fetch('daily-sample.json');
+  const result = await fetch('daily-sample.json',{signal:AbortSignal.timeout(4500)});
   if(!result.ok)throw Error('No sample');
   return {...await result.json(),status:'sample'};
 }).then(draw).catch(()=>{
