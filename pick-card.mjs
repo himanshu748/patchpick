@@ -48,8 +48,10 @@ export function checklistBlock(item){
     '<ol>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+
     '<div class="listActions"><button type="button" data-copy="'+esc(item.key)+'">Copy checklist</button><span role="status">Markdown · Includes issue link</span></div></div>';
 }
-export async function copyChecklist(item,output){
-  const value=copyText(item);
+export function copyChecklist(item,output){
+  return copyMarkdown(copyText(item),output);
+}
+export async function copyMarkdown(value,output){
   try{
     await navigator.clipboard.writeText(value);
     output.textContent='Checklist copied';

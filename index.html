@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find GitHub issues worth your time · Patchpick</title>
-<meta name="description" content="Match GitHub issues to your past work, compare projects, check for existing fixes, plan your contribution and track changes. Built with Firecrawl Alexandria.">
-<meta property="og:title" content="Patchpick · Find an issue worth your time">
-<meta property="og:description" content="Match GitHub issues to your past work, compare projects, check for existing fixes, plan your contribution and track changes. Built with Firecrawl Alexandria.">
+<title>Patchpick · Find your next open source fix</title>
+<meta name="description" content="Find GitHub issues that fit your skills, spot existing fixes and copy a contribution checklist. Get email alerts when someone picks up an issue you follow.">
+<meta property="og:title" content="Patchpick · Find your next open source fix">
+<meta property="og:description" content="Find GitHub issues that fit your skills, spot existing fixes and copy a contribution checklist. Get email alerts when someone picks up an issue you follow.">
 <link rel="canonical" href="https://patchpick.himanshu748.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://patchpick.himanshu748.com/">
@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://patchpick.himanshu748.com/preview.jpg?v=alexandria2">
 <link rel="preload" href="plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="stylesheet" href="interface.css"><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="stylesheet" href="interface.css"><link rel="stylesheet" href="landing.css"><link rel="icon" href="mark.svg">
 <script defer src="site.js"></script></head>
 <body class="home"><header><nav>
 <a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
@@ -24,25 +24,29 @@
 <a href="picks.html">Find issues</a>
 <a href="check.html">Check issue</a>
 <a href="today.html">Today</a>
-<a href="tracker.html">Tracker</a>
+<a href="#workflow">How it works</a>
 <details class="navMore"><summary>Explore</summary><div>
 <a href="daily.html">Firecrawl feed</a>
 <a href="radar.html">Issue radar</a>
 <a href="report.html">Field report</a>
-<a href="guide.html">How it works</a>
+<a href="guide.html">Guide</a>
+<a href="https://github.com/himanshu748/patchpick" target="_blank" rel="noopener">GitHub source ↗</a>
 </div></details>
-</div><div class="navright"><a class="git" href="https://github.com/himanshu748/patchpick" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub</a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
+</div><div class="navright"><a class="git" href="tracker.html"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> Open tracker</a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
 </nav></header>
 <main>
 <section class="summit" aria-labelledby="heroTitle">
-  <div class="panorama" aria-hidden="true">
+  <div class="panorama">
     <img src="station.webp" fetchpriority="high" width="1942" height="809" alt="">
-    <i class="transmit"></i>
+    <i class="transmit" aria-hidden="true"></i>
+    <a class="signalNote" href="#firecrawl" aria-label="See why two PRs mentioned Firecrawl issue 5926 in the saved example">
+      <span><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v6M5 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6M5 21a3 3 0 1 0 0-6 3 3 0 1 0 0 6M19 21a3 3 0 1 0 0-6 3 3 0 1 0 0 6M19 15v-5a4 4 0 0 0-4-4h-3m3-3-3 3 3 3"/></svg></span><span><small>firecrawl/firecrawl <b>#5926</b></small><strong>2 PRs mentioned this issue</strong></span><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+    </a>
   </div>
   <div class="launch">
     <a href="#firecrawl" class="built"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> Built with <strong>Firecrawl Alexandria</strong> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="m9 6 6 6-6 6"/></svg></a>
-    <h1 id="heroTitle">Find an issue<br><em>worth your time.</em></h1>
-    <p id="modeHint">Turn your GitHub history into a shortlist. Compare projects, check for existing fixes and track your work from first test to merged PR.</p>
+    <h1 id="heroTitle">Find your next<br><em>open source fix<span>.</span></em></h1>
+    <p id="modeHint" aria-live="polite">Match GitHub issues to your past work. See who’s already working on a fix before you write a line of code.</p>
     <div class="launchTools">
       <div role="group" aria-label="Search by" class="modes">
         <button type="button" data-mode="user" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>Username</button>
@@ -51,48 +55,48 @@
       </div>
       <form class="finder" action="picks.html" method="get">
         <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
-        <input name="user" aria-label="GitHub username" placeholder="GitHub username" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off" required>
+        <input name="user" aria-label="GitHub username" placeholder="Your GitHub username" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off" required>
         <select name="language" aria-label="Programming language" disabled hidden required><option value="">Choose a language</option></select>
         <input name="ref" aria-label="GitHub issue URL or owner/repo#123" placeholder="Paste an issue URL" maxlength="250" autocomplete="off" spellcheck="false" autocapitalize="off" disabled hidden required>
         <button class="primary"><span>Find issues</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </form>
-      <div class="underSearch"><a id="openTour" href="guide.html" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>Take the product tour</a><span>No sign-in to explore</span></div>
+      <div class="underSearch"><a id="openTour" href="guide.html" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>Take the tour</a><a class="instant" href="picks.html#demo">See example picks <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><small>No sign-in needed</small></div>
     </div>
   </div>
 </section>
-<section id="firecrawl" class="caseStudy wrap" aria-label="Saved Firecrawl example">
-  <div><span class="eyelabel"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> FIRECRAWL ALEXANDRIA</span>
-  <h2>Would you fix #5926?</h2>
-  <p>GitHub showed no assignee. Two open pull requests already proposed the same sitemap option for the CLI.</p>
-  <a class="prExample" href="https://github.com/firecrawl/firecrawl/pull/5932" target="_blank" rel="noopener"><q>Closes #5926.</q><span>Read PR #5932 ↗</span></a>
-  <a class="prExample" href="https://github.com/firecrawl/firecrawl/pull/5992" target="_blank" rel="noopener"><q>Fixes #5926.</q><span>Read PR #5992 ↗</span></a>
-  <div class="proofLinks"><a href="check.html?ref=firecrawl%2Ffirecrawl%235926">Recheck #5926 →</a><a href="https://github.com/himanshu748/patchpick/blob/main/examples/firecrawl.md">How we found these ↗</a></div>
-  <p>We checked nine issues from Firecrawl Alexandria. Pull requests mentioned four. Contributors showed interest in four others. One was worth a closer look.</p>
-  <small>Saved example · firecrawl/firecrawl · 30 Dec 2026</small>
+<div class="accountIntro">
+  <div class="wrap">
+    <span class="bell"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 4 2 5 2 7H4c0-2 2-3 2-7M10 20a3 3 0 0 0 4 0M12 2v2"/></svg></span>
+    <p><strong>Know when someone picks up an issue.</strong> <span>Sign in with GitHub to get email alerts for assignments and new PR mentions.</span></p>
+    <a href="tracker.html">Open tracker <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
   </div>
-  <div class="proofCard">
-    <div id="signalTabs" role="group" aria-label="Browse issues by what we found on GitHub" hidden></div>
-    <div id="signalBody" aria-live="polite"><p>See why we shortlisted issue #6774 and what to test first.</p><a href="picks.html#firecrawl-demo">View the shortlist →</a></div>
+</div>
+<section class="workflow wrap" id="workflow" aria-labelledby="workTitle">
+  <div class="workHead">
+    <h2 id="workTitle">From issue to pull request<span>.</span></h2>
+    <p>Try each step with saved examples. You can explore without signing in.</p>
   </div>
-</section>
-<section class="demo wrap introPicks" id="try" aria-labelledby="findTitle">
+  <div id="workModes" role="group" aria-label="Try a contribution step" hidden>
+    <button type="button" aria-pressed="true" aria-controls="try" data-show="try"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></svg>Find</button>
+    <button type="button" aria-pressed="false" aria-controls="examples" data-show="examples"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6"/></svg>Check</button>
+    <button type="button" aria-pressed="false" aria-controls="plan" data-show="plan"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1 1 2-3M4 12l1 1 2-3M4 18l1 1 2-3M11 6h9m-9 6h9m-9 6h9"/></svg>Plan</button>
+    <button type="button" aria-pressed="false" aria-controls="track" data-show="track"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Track</button>
+  </div>
+<section class="demo introPicks" id="try" aria-labelledby="findTitle">
   <div class="explain">
-    <span class="eyelabel"><i></i> PERSONALIZED PICKS</span>
-    <h2 id="findTitle">Start with what <br>you know.</h2>
-    <ol class="matchSteps">
-      <li><strong>Find familiar work</strong><p>Your public repos and merged PRs tell us which languages, files and libraries you know.</p></li>
-      <li><strong>Spot work in progress</strong><p>We filter out assigned issues and flag signs that someone else has started a fix.</p></li>
-      <li><strong>Get a contribution checklist</strong><p>See what to try first, which files the issue mentions and how to test your change. Copy the steps as Markdown.</p></li>
-    </ol>
-    <a class="watch" href="guide.html">How we rank issues →</a>
+    <span class="eyelabel">01 / PERSONALIZED PICKS</span>
+    <h3 id="findTitle">Start with code you know.</h3>
+    <p>Get up to five issues matched to your public repositories and merged pull requests. Each pick shows what you’ve worked on that makes it a fit.</p>
+    <p>Compare how often maintainers respond to outside contributors before choosing a project.</p>
+    <a class="watch" href="guide.html">How we match issues <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
   </div>
   <div class="sample"><div class="eyelabel">SAVED SEARCH · 30 DEC 2026</div><div id="options" role="group" aria-label="Example issues"></div><div id="onePick" aria-live="polite"><p><a href="picks.html#demo">Open the example shortlist →</a></p></div></div>
 </section>
-<section class="demo wrap secondary" id="examples" aria-labelledby="demoTitle">
+<section class="demo secondary" id="examples" aria-labelledby="demoTitle">
   <div class="explain">
-    <span class="eyelabel"><i></i> LIVE GITHUB CHECK</span>
-    <h2 id="demoTitle">Already have an issue?</h2>
-    <p>Paste a public issue from your repo or someone else’s. Check assignments, pull requests and offers to help. If the issue looks clear, copy a checklist for your first change.</p>
+    <span class="eyelabel"><i></i> 02 / ISSUE CHECK</span>
+    <h3 id="demoTitle">Is someone already on it?</h3>
+    <p>An empty assignee field can hide a fix in progress. Check a public issue for pull requests and offers to help, then read the original thread.</p>
     <form class="checker" action="check.html" method="get">
   <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
   <input name="ref" aria-label="GitHub issue URL or owner/repository#number" placeholder="GitHub issue URL" maxlength="250" required autocomplete="off" spellcheck="false">
@@ -104,40 +108,79 @@
       <button type="button" aria-pressed="false" aria-controls="preview" data-issue="kestra-io/kestra#24153">Someone offered to help</button>
       <button type="button" aria-pressed="false" aria-controls="preview" data-issue="firecrawl/firecrawl#6798">There’s a possible bounty</button>
     </div>
-    <a class="watch" href="guide.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M10 7.5v9l7-4.5z"/></svg>Watch the 32-second walkthrough</a>
+
   </div>
   <div class="sample">
     <div class="eyelabel">SAVED EXAMPLE · 30 DEC 2026</div>
     <div id="preview" aria-live="polite"><p>Kestra #24029 was unassigned. Two open pull requests mentioned it. <a href="radar.html?issue=kestra-io%2Fkestra%2324029">See the saved evidence</a></p></div>
   </div>
 </section>
-<section class="explore wrap" id="explore" aria-labelledby="exploreTitle">
-  <span class="eyelabel"><i></i> BROWSE ISSUES</span>
-  <h2 id="exploreTitle">Follow the projects you care about.</h2>
-  <a class="dailyBanner cloudLink" href="tracker.html"><div><strong>Know when someone opens a PR.</strong><p>Track up to 12 issues across devices. Catch new PR mentions, assignments and closures when you come back.</p></div><span>Open tracker →</span></a>
-  <a class="dailyBanner" href="today.html"><div><strong>Today’s issues</strong><p>Watch up to six public repos and see what changed since your last visit.</p></div><span>Open feed →</span></a>
-  <div class="paths">
-    <article>
-      <span class="eyelabel">DAILY FEED · FIRECRAWL ALEXANDRIA</span>
-      <h3>Follow the Firecrawl repo</h3>
-      <p>Browse the daily sample from Firecrawl Alexandria. See which issues picked up new pull request references.</p>
-      <div class="sourceNote" id="feedSummary">Open the feed to see the last update.</div>
-      <a href="picks.html#mode=firecrawl">Find Firecrawl issues →</a> <a href="daily.html">Browse the daily feed <span aria-hidden="true">→</span></a>
-    </article>
-    <article>
-      <span class="eyelabel">ISSUE RADAR · 30 DEC 2026 SNAPSHOT</span>
-      <h3>Compare five projects</h3>
-      <p>Filter 41 issues from Kestra, Firecrawl, Cap, Ruff and VS Code. Save a shortlist or export it as a CSV.</p>
-      <div class="sourceNote">Recheck an issue to compare the snapshot with GitHub today.</div>
-      <a href="radar.html">Explore the issue radar <span aria-hidden="true">→</span></a>
-    </article>
+<section class="demo" id="plan" aria-labelledby="planTitle">
+ <div class="explain">
+   <span class="eyelabel">03 / CONTRIBUTION CHECKLIST</span>
+   <h3 id="planTitle">Know what to test first.</h3>
+   <p>Turn the issue into a Markdown checklist with the files it mentions, suggested tests and a link back to the discussion.</p>
+   <p>Copy it into your editor or a draft PR. Confirm the scope with a maintainer before starting.</p>
+   <a class="watch" href="check.html?ref=Yagnik-Trivedi%2Fsitetailor%237">Recheck the example issue <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="sample">
+   <div class="eyelabel">SAVED EXAMPLE · SITETAILOR #7</div>
+   <div class="workSheet">
+    <h3>Test the setup guide on Mac or Linux</h3>
+    <div id="planRows"><a href="picks.html#demo">See example checklists →</a></div>
+    <div class="workActions"><button class="primary" id="planCopy" hidden>Copy checklist</button><span role="status" id="planMessage">Markdown</span></div>
+   </div>
+ </div>
+</section>
+<section class="demo" id="track" aria-labelledby="trackTitle">
+ <div class="explain">
+   <span class="eyelabel">04 / PRIVATE TRACKER</span>
+   <h3 id="trackTitle">See what changed while you were away.</h3>
+   <p>Track up to 12 issues across devices. Set each stage yourself and see new assignments, PR mentions and closures between visits.</p>
+   <p>Sign in with GitHub to see your five latest public PRs and opt into email alerts for assignments and PR mentions.</p>
+   <a class="watch" href="tracker.html">Open your tracker <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+ <div class="sample">
+   <div class="eyelabel">INTERACTIVE PREVIEW · DEVSWARM #130</div>
+   <div class="workSheet">
+    <h3>Show timing and token counts on mobile trace rows</h3>
+    <p>Choose a stage to preview your progress.</p>
+    <div class="progressRail" role="group" aria-label="Try a tracker stage">
+      <button aria-pressed="true">Saved</button><button aria-pressed="false">Working</button><button aria-pressed="false">PR opened</button><button aria-pressed="false">Merged</button>
+    </div>
+    <div id="stageTip" role="status">Read the issue and check for existing work.</div>
+    <small>This preview doesn’t save changes.</small>
+   </div>
+ </div>
+</section>
+</section>
+<div class="fireBand"><section id="firecrawl" class="caseStudy wrap" aria-label="Saved Firecrawl example">
+  <div><span class="eyelabel"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> FIRECRAWL ALEXANDRIA</span>
+  <h2>No assignee. Two fixes.</h2>
+  <p>Firecrawl issue <strong>#5926</strong> looked available. Two open pull requests already proposed the same sitemap option for the CLI.</p>
+  <a class="prExample" href="https://github.com/firecrawl/firecrawl/pull/5932" target="_blank" rel="noopener"><q>Closes #5926.</q><span>Read PR #5932 ↗</span></a>
+  <a class="prExample" href="https://github.com/firecrawl/firecrawl/pull/5992" target="_blank" rel="noopener"><q>Fixes #5926.</q><span>Read PR #5992 ↗</span></a>
+  <div class="proofLinks"><a href="check.html?ref=firecrawl%2Ffirecrawl%235926">Recheck #5926 →</a><a href="https://github.com/himanshu748/patchpick/blob/main/examples/firecrawl.md">See the method ↗</a></div>
+  <p>Patchpick uses Firecrawl Alexandria to find issues and PRs for the daily Firecrawl feed. Explore the saved results, then recheck any issue on GitHub.</p>
+  <small>Saved on 30 Dec 2026 · <a href="daily.html">Open the daily feed →</a></small>
+  </div>
+  <div class="proofCard">
+    <div id="signalTabs" role="group" aria-label="Browse issues by what we found on GitHub" hidden></div>
+    <div id="signalBody" aria-live="polite"><p>See why we shortlisted issue #6774 and what to test first.</p><a href="picks.html#firecrawl-demo">View the shortlist →</a></div>
   </div>
 </section>
-<section class="story wrap"><div><div class="eyelabel">FIELD REPORT · 30 DEC 2026</div><h2>12 of 20 had a PR mention.</h2><p>All 20 issues were unassigned. See which ones came up in open pull requests and read the original threads.</p><a class="primary btn" href="report.html">Read the field report</a></div><div class="matrix" aria-label="12 of 20 unassigned issues had PR references"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><small>12 with PR mentions</small><small>8 without a match</small></div></section>
+</div><section class="explore wrap" id="explore" aria-labelledby="exploreTitle">
+ <h2 id="exploreTitle">Explore open issues<span>.</span></h2>
+ <div class="paths">
+  <article><span class="eyelabel">TODAY</span><h3>Follow your repos</h3><p>Watch up to six public repositories and see what changed since your last visit.</p><a href="today.html">Open today’s feed <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+  <article><span class="eyelabel">FIRECRAWL ALEXANDRIA</span><h3>Browse Firecrawl</h3><p>Find new issues and see which ones have a pull request.</p><div id="feedSummary" class="sourceNote">Check the feed for the latest update.</div><a href="picks.html#mode=firecrawl">Find Firecrawl issues <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+  <article><span class="eyelabel">ISSUE RADAR</span><h3>Compare five projects</h3><p>Filter a snapshot of 41 issues, save your shortlist or export the results as a CSV.</p><a href="radar.html">Open issue radar <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></article>
+ </div>
+</section>
 <section class="limits wrap" aria-labelledby="limitsTitle">
-  <h2 id="limitsTitle">No match? Check the thread first.</h2>
-  <p>Patchpick checks up to 100 open pull request results and the first 100 comments. It can miss work in progress. Read the contribution guide and confirm any bounty with a maintainer.</p>
-  <a href="guide.html#limits">See how Patchpick checks the evidence <span aria-hidden="true">→</span></a>
+  <h2 id="limitsTitle">Check the thread before you start.</h2>
+  <p>In our sample of 20 unassigned issues, open pull requests mentioned 12. Patchpick checks up to 100 open PR results and the first 100 comments. It can miss work in progress.</p>
+  <a href="report.html">Read the field report →</a> <a href="guide.html#limits">See what we check →</a>
 </section>
 </main>
 <dialog id="productTour" aria-label="Patchpick product tour">

@@ -23,7 +23,7 @@ const pages=[
    'Try a different issue. DevSwarm #130 describes missing details on mobile. Copy a Markdown checklist with the issue link, relevant files and suggested tests.',
    'Check DevSwarm #130','check.html?ref=himanshu748%2Fdevswarm%23130'],
   ['Track','What changed since you left?',
-   'Save a pick in this browser. Sign in to sync tracked issues and see new PR mentions, assignments and closures. You update your own progress.',
+   'Save locally or sign in to track up to 12 issues across devices. With GitHub sign-in you can also get email alerts for assignments and new PR mentions.',
    'Open Tracker','tracker.html'],
   ['Discover','Keep finding new work.',
    'Follow repositories in Today and filter the daily feed by language. Firecrawl Alexandria supplies the Firecrawl feed. Use Issue radar to filter a saved snapshot and export a CSV.',

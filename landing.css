@@ -1,0 +1,173 @@
+/* Home only. Keep the search interactive before the sample data arrives. */
+.home .git{color:white;background:#0b2345;border:1px solid #102845;box-shadow:0 3px 6px #09284a12}
+.home .git:hover{background:#173964;transform:translateY(-1px)}
+.home .navMore>div{z-index:3}
+.home .launch h1{letter-spacing:-.045em;font-size:clamp(48px,5.55vw,88px);line-height:1.08;font-weight:770}
+.launch h1 span,.workHead h2 span,.explore h2 span{color:#ff672c}
+.home .launch p{max-width:505px;color:#273f60;font-size:clamp(17px,1.4vw,20px)}
+.home .launchTools{margin-top:24px}
+.home .modes button{font-weight:640;padding-block:9px}
+.home .finder{box-shadow:0 0 0 5px #ffffff70,0 10px 35px -10px #10347240}
+.home .finder:focus-within{box-shadow:0 0 0 5px #1862ff24,0 9px 20px #3459a615}
+.underSearch small{font-size:13px;padding-left:15px;border-left:1px solid #aac7df}
+.underSearch .instant{color:#104dc7}
+.underSearch .instant svg{width:16px}
+.home .signalNote{position:absolute;left:63.58%;bottom:calc(76% + 44px);transform:translateX(-23%);display:flex;gap:13px;align-items:center;padding:15px 17px;pointer-events:auto;background:#ffffffed;color:var(--ink);border:1px solid white;border-radius:18px;box-shadow:0 16px 38px -11px #165d9f44,0 2px 5px #2b68a11a;transition:box-shadow .25s,background .25s}
+.signalNote:after{position:absolute;content:"";left:23%;top:100%;height:38px;border-left:2px dashed #3975cda8}
+.signalNote>span:first-child,.bell{width:42px;height:42px;display:grid;place-items:center;color:#7845c2;background:#f0eaff;border-radius:13px;flex:none}
+.signalNote strong,.signalNote small{display:block;white-space:nowrap}
+.signalNote strong{font-size:16px;letter-spacing:-.025em}
+.signalNote small{color:#435979;font:500 12px var(--mono);margin:0 0 4px}
+.signalNote b{font-weight:500;color:#586b88}
+.signalNote>svg{color:#526b8e;margin-left:7px}
+.home .signalNote:hover{background:white;text-decoration:none;box-shadow:0 18px 40px -10px #17539560}
+.home .panorama{mask-image:none;z-index:auto}
+.home .panorama img,.home .panorama:after{mask-image:linear-gradient(transparent,#000 23%)}
+.home .panorama:after{background:linear-gradient(90deg,#e4f5ffec,#e4f4ffb5 32%,transparent 58%);mask-image:linear-gradient(transparent,#000 26%,#000 46%,transparent 79%);pointer-events:none}
+.signalNote,.transmit{z-index:1}
+.home .launch{position:relative;pointer-events:none}
+.home .launch>*{pointer-events:auto}
+.home .launch h1{width:fit-content}
+.accountIntro{border-bottom:1px solid #dfe9f5;background:#f6faff}
+.accountIntro .wrap,.accountIntro a,.home a.watch,.paths a{display:flex;align-items:center;gap:8px}
+.accountIntro .wrap{gap:16px;padding:22px 0}
+.accountIntro p{flex:1;margin:0;font-size:15px;color:#405571;line-height:1.55}
+.accountIntro strong{color:var(--ink);font-size:16px;letter-spacing:-.024em;margin-right:4px}
+.accountIntro a{font-weight:670;font-size:15px;white-space:nowrap}
+.bell{background:#e5efff;color:#1650cc}
+.home .wrap{max-width:1130px}
+.workflow{padding:84px 0 90px;scroll-margin:10px}
+.workHead{text-align:center}
+.workHead p{margin:15px auto 30px;color:#516682;font-size:18px}
+#workModes:not([hidden]),.progressRail{display:grid;grid-template-columns:repeat(4,1fr);padding:5px;gap:4px;background:#edf3fb;border:1px solid #e0eaf5;border-radius:17px}
+#workModes{max-width:630px;margin:auto;scroll-margin:30px}
+#workModes button,.progressRail button{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 5px;background:transparent;border-color:transparent;border-radius:12px;font-weight:635;color:#455c79;font-size:16px}
+#workModes button:hover,.progressRail button:hover{background:#ffffff8a}
+#workModes [aria-pressed=true]{color:white;background:var(--blue);box-shadow:0 3px 8px #1245b52e}
+#workModes button[aria-pressed=true]:hover{background:#114ad7}
+.workflow .demo{padding:0;gap:6%;margin:52px auto 0;border:none;grid-template-columns:minmax(0, .91fr) minmax(0,1.13fr);min-height:470px}
+.workflow .demo[hidden]{display:none}
+.workflow .explain{min-width:0}
+.workflow .explain h3{font-size:clamp(30px,2.8vw,42px);line-height:1.15;letter-spacing:-.047em;margin:14px 0 18px;text-wrap:balance}
+.workflow .explain p{font-size:17px;color:#374f6c;line-height:1.6;text-wrap:pretty}
+.workflow .explain>.watch{margin:25px 0 0;font-size:16px;width:fit-content}
+.home .workflow .sample{box-shadow:0 15px 40px #1435680c,0 0 0 9px #f3f7fd;border:1px solid #d1dfef}
+.workflow .sample>.eyelabel{background:#f9fbff;color:#445e7e;letter-spacing:.045em}
+.workflow .choices{margin-bottom:0}
+.workflow .checker{margin:20px 0 12px}
+.workSheet{padding:26px}
+.workSheet h3{font-size:23px;letter-spacing:-.035em;line-height:1.28;margin:0}
+.workSheet p,.workSheet small,.workActions span{color:#455a76}
+#planRows ul{padding:0;list-style:none;margin:20px 0}
+#planRows li{margin:12px 0;font-size:15px;line-height:1.55;color:#344969}
+#planRows label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+#planRows input{accent-color:var(--blue);margin:3px 0 0;width:17px;height:17px;flex:none;cursor:pointer}
+#planRows input:checked+span{text-decoration:line-through;color:#546983}
+.workSheet p{margin-top:10px}
+.workActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+#planMessage textarea{max-width:100%}
+.progressRail{margin:22px 0 16px;border-radius:12px}
+.progressRail button{font-size:13px;letter-spacing:-.02em;padding:10px 0;border-radius:8px}
+.progressRail [aria-pressed=true]{color:#0c4dd1;background:white;box-shadow:0 1px 5px #1457bf2b}
+#stageTip{color:#244971;font-size:16px;min-height:65px}
+.fireBand{background:linear-gradient(117deg,#fff9f1,#fff6ec 54%,#ffe9d8);border-block:1px solid #f4e5d9}
+#firecrawl{padding:74px 0;border:0}
+#firecrawl .prExample{background:#ffffffba;border-color:#edd8c8}
+#firecrawl small a{display:inline-flex;font-size:inherit}
+#firecrawl p{margin:15px 0}
+#firecrawl .proofCard{background:white;box-shadow:0 16px 50px -25px #5f310d32}
+.home .explore{border:0;padding:76px 0}
+.paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.paths article{padding:28px;background:linear-gradient(150deg,#f5f9ff,#fff)}
+.paths article .eyelabel{color:#1450c7}
+.paths article:nth-child(2) .eyelabel{color:#aa410f}
+.paths article p{font-size:16px;line-height:1.55;color:#415975}
+.paths a{margin-top:auto}
+.paths .sourceNote{font-size:13px;margin:0 0 20px;line-height:1.45}
+.home .limits{max-width:1130px;background:#0e264a;color:white;padding:54px 28px;border-radius:24px}
+.limits h2{margin:0}
+.limits p{max-width:690px;margin:15px auto 22px;color:#d6e3f6}
+.limits a{display:inline-block;color:#fff;padding:6px 14px}
+@media(min-width:791px) and (max-width:1100px){
+ .home .launch h1{font-size:5.85vw}
+ .home .navlinks{gap:1.6vw}
+ .home .git{font-size:14px;padding:9px 11px}
+ .home .signalNote{transform:translateX(-35%);padding:12px;gap:9px}
+ .signalNote:after{left:35%}
+ .signalNote strong{font-size:14px}
+ .signalNote small{font-size:11px}
+ .underSearch small{font-size:11px;padding-left:9px}
+ .underSearch{gap:10px}
+ .underSearch a{font-size:13px}
+ .accountIntro p span{display:block}
+ .paths article{padding:20px}
+}
+@media(max-width:960px){
+ .paths{grid-template-columns:1fr 1fr}
+ .paths article:last-child{grid-column:1/-1}
+ .home .brand{font-size:21px}
+ .home .git{font-size:13px}
+ .home .launch h1{font-size:6.15vw}
+ .home .launch p{font-size:16px}
+ .workflow .demo{gap:5%}
+ .workflow .checker{flex-wrap:wrap}
+ .workflow .checker input{flex:1}
+ .workflow .checker button{width:100%;justify-content:center}
+ .workflow .examples{flex-wrap:wrap}
+}
+@media(max-width:790px){
+ .home .launch h1{font-size:clamp(34px,10.3vw,66px);margin:18px auto 15px}
+ .home .signalNote{display:none}
+ .home .launch p{font-size:clamp(15px,4.15vw,18px);max-width:490px}
+ .home .launchTools{margin:16px auto 0}
+ .home .modes{gap:clamp(12px,4vw,24px)}
+ .home .finder input::placeholder{font-size:14px}
+ .home .finder button{font-size:14px}
+ .home .underSearch{gap:18px}
+ .home .underSearch small{display:none}
+ .home .underSearch a{min-height:40px}
+ .home .bell{width:36px;height:36px;border-radius:11px}
+ .home .accountIntro .wrap{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:start;padding:23px 0 20px}
+ .accountIntro p{font-size:14px}
+ .accountIntro strong{display:block;font-size:15px}
+ .accountIntro a{grid-column:2;font-size:14px}
+ .home .workflow,.home .explore,#firecrawl{max-width:595px;padding:48px 0}
+ .workHead h2,.home .explore h2{font-size:clamp(29px,7vw,36px);text-wrap:balance}
+ .workHead p{font-size:16px;margin:13px auto 23px;text-wrap:pretty}
+ #workModes{gap:2px;padding:4px;scroll-margin:18px}
+ #workModes button{gap:6px;flex-direction:column;font-size:14px;padding-block:9px}
+ .workflow .demo{min-height:0;grid-template-columns:1fr;gap:25px;margin-top:29px}
+ .workflow .introPicks .sample{order:0}
+ .workflow .introPicks .explain{margin:0}
+ .workflow .explain p{font-size:16px;margin:12px 0}
+ .workflow .explain h3{font-size:28px;margin:8px 0 0}
+ .workflow .explain>.watch{margin-top:13px;font-size:15px}
+ .workflow .sample>.eyelabel{font-size:11px;padding:14px 18px}
+ .home .workflow .sample{box-shadow:0 0 0 5px #f2f7fd}
+ .workSheet{padding:19px}
+ .workSheet h3{font-size:20px}
+ .progressRail{grid-template-columns:1fr 1fr;gap:3px}
+ .paths{grid-template-columns:1fr}
+ .paths article{padding:24px}
+ .home .limits{max-width:595px;padding:32px 20px;margin-bottom:36px}
+}
+@media(max-width:389px){
+ .home .brand{font-size:19px;gap:5px}
+ .home .git{padding:8px 10px;font-size:12px;gap:6px}
+ .home .launch h1{font-size:10.4vw}
+ .home .finder{gap:6px}
+ .home .finder button{font-size:13px;padding-inline:10px}
+ .home .modes button{font-size:13px}
+ .home .underSearch{gap:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .workflow .demo:not([hidden]){animation:rise .32s var(--ease)}
+ .signalNote{animation:receive .54s .22s var(--ease) backwards}
+ @keyframes receive{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+}
+.home .git{white-space:nowrap}
+@media(max-width:365px){
+ .home .git .glyph{display:none}
+ .home .navright{gap:2px}
+ .home nav{gap:5px}
+}
