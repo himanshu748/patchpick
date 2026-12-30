@@ -213,3 +213,31 @@ it('requires opt-in and a verified, unchanged address at delivery time',async()=
     expect(await recipient()).toBeNull();
   }finally{vi.unstubAllEnvs()}
 });
+it('sends one private notice with a stable deduplication key and stops after opt-out',async()=>{
+  const http=vi.fn(async()=>new Response('{}',{status:200}));
+  vi.stubEnv('RESEND_API_KEY','testing-only');
+  vi.stubEnv('PATCHPICK_FROM','Patchpick <alerts@example.org>');
+  vi.stubGlobal('fetch',http);
+  try{
+    const t=createTest(),a=await identity(t);
+    const userId=(await t.run(ctx=>ctx.db.query('users').first()))._id;
+    await t.mutation(internal.auth.syncGithubUser,{userId,method:{name:'github',profile:{id:'83',login:'reader',email:'reader@example.org',emailVerified:true}}});
+    await a.mutation(api.board.add,{key});
+    await a.mutation(api.account.alerts,{enabled:true});
+    const watch=(await t.run(ctx=>ctx.db.query('watches').first()))._id;
+    const notice={key,watch,at:Date.now()+10,changes:[{message:'Assignee added'},{message:'Newly spotted PR reference',pr:74}]};
+    await t.action(internal.mail.send,notice);
+    expect(http).toHaveBeenCalledTimes(1);
+    const [endpoint,request]=http.mock.calls[0];
+    expect(endpoint).toBe('https://api.resend.com/emails');
+    expect(request.headers['Idempotency-Key']).toBe('watch-'+watch+'-'+notice.at);
+    const body=JSON.parse(request.body);
+    expect(body.to).toEqual(['reader@example.org']);
+    expect(body.text).toContain('Assignee added');
+    expect(body.text).toContain('#74');
+    expect(body.text).toContain('https://patchpick.himanshu748.com/tracker.html');
+    await a.mutation(api.account.alerts,{enabled:false});
+    await t.action(internal.mail.send,notice);
+    expect(http).toHaveBeenCalledTimes(1);
+  }finally{vi.unstubAllGlobals();vi.unstubAllEnvs()}
+});
