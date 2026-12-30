@@ -1,3 +1,4 @@
+import {historyOf,evidence} from './contributions.mjs';
 import {visibleText,activeClaims,held} from './signals.mjs';
 import {repoPattern,references} from './core.mjs';
 
@@ -37,7 +38,7 @@ export function profile(login,repos,prs) {
     past.set(repo,prev);
   }
   const sorted=m=>[...m].sort((a,b)=>b[1]-a[1]);
-  return {login,owned:owned.length,prCount:prs.length,langs:sorted(counts).slice(0,4).map(([lang,count])=>({lang,count})),
+  return {login,history:historyOf(login,owned,prs),owned:owned.length,prCount:prs.length,langs:sorted(counts).slice(0,4).map(([lang,count])=>({lang,count})),
     prior:[...past.values()].sort((a,b)=>b.merged-a.merged||b.count-a.count),topics:sorted(topics).slice(0,12).map(([word])=>word)};
 }
 
@@ -64,7 +65,7 @@ export function funding(row,comments){
 }
 
 export function stats(closed,comments,issue,discussion) {
-  const decided=(Array.isArray(closed)?closed:[]).filter(p=>human(p)&&p.state==='closed'&&'merged_at' in p)||[];
+  const decided=(Array.isArray(closed)?closed:[]).filter(p=>human(p)&&!team(p)&&p.state==='closed'&&'merged_at' in p)||[];
   const merges=decided.filter(p=>p.merged_at).length;
   const threads=new Set(),active=new Set();
   for(const c of Array.isArray(comments)?comments:[]){
@@ -79,15 +80,18 @@ export function stats(closed,comments,issue,discussion) {
 
 export function screen(row,timeline,open,closed,comments) {
   if(!Array.isArray(timeline)||!Array.isArray(open))return {skip:'incomplete'};
-  if(timeline.some(e=>e?.source?.issue?.pull_request&&e.source.issue.state!=='closed'))return {skip:'overlap'};
+  const cross=timeline.find(e=>e?.source?.issue?.pull_request&&e.source.issue.state!=='closed')?.source.issue;
+  if(cross)return {skip:'overlap',reference:cross.html_url};
   if(timeline.some(e=>!e||typeof e.event!=='string')||open.some(p=>!p||typeof p.title!=='string'&&typeof p.body!=='string'))return {skip:'incomplete'};
   const events=timeline.filter(c=>c.event==='commented');
   if(timeline.length>=100||events.length<row.comments)return {skip:'incomplete'};
   for(const [bad,good] of [['closed','reopened'],['locked','unlocked'],['assigned','unassigned']]){
     if(timeline.filter(e=>[bad,good].includes(e.event)).at(-1)?.event===bad)return {skip:'incomplete'};
   }
-  if(open.some(pr=>references((pr.title||'')+' '+(pr.body||''),row.repo,row.number)))return {skip:'overlap'};
-  if(activeClaims(events).length)return {skip:'interest'};
+  const related=open.find(pr=>references((pr.title||'')+' '+(pr.body||''),row.repo,row.number));
+  if(related)return {skip:'overlap',reference:related.html_url};
+  const claim=activeClaims([row,...events])[0];
+  if(claim)return {skip:'interest',reference:claim===row?row.html_url:row.html_url+'#issuecomment-'+claim.id};
   const reward=funding(row,events);
   if(reward?.level==='withdrawn')return {skip:'withdrawn'};
   return {reward,health:stats(closed,comments,row,events),prsChecked:open.length,discussion:events.length};
@@ -100,21 +104,28 @@ export function fit(row,profile,lang,now){
   const reasons=[];
   let score=0;
   if(prior){score+=32+(prior.merged?8:0);reasons.push('You opened '+prior.count+' recent '+(prior.count===1?'PR':'PRs')+' here'+(prior.merged?' ('+prior.merged+' merged)':'')+'.')}
+  const proof=evidence(row,profile);
+  if(proof){
+    score+=proof.name==='documentation'?9:proof.merged?28:proof.number?21:14;
+    reasons.unshift('This issue shares a topic with '+(proof.number?(proof.merged?'your merged PR ':'your PR ')+proof.repo+'#'+proof.number:'your project '+proof.repo)+' ('+proof.name+').');
+  }
   if(language){
     score+=Math.max(9,25-5*profile.langs.indexOf(language));
     reasons.push(language.count?language.lang+' is the primary language of '+language.count+' of your sampled repositories.':'Matches your '+language.lang+' preference.');
   }
-  if(topic){score+=8;reasons.push('Your projects also use the “'+topic+'” topic.')}
+  if(topic&&lower(topic)!==lower(proof?.name)){score+=8;reasons.push('Your projects also use the “'+topic+'” topic.')}
   if(!reasons.length&&profile.langs.length)return null;
+  if(/\b(?:translation|translate|locali[sz]ation|native speakers? only)\b|readme\.[a-z]{2}(?:-[a-z]{2})?\.md|(?:bengali|spanish|french|urdu|chinese|indonesian|vietnamese|bahasa|hindi|japanese|korean|portuguese|arabic)\b.{0,38}\b(?:readme|docs?|guide)/i.test(text))return null;
   if(!prior&&!topic&&/\b(?:real (?:board|hardware|device)|hardware required|physical device|on.device test|native speakers? only)\b/.test(text))return null;
   if(/\b(?:tests?|pytest|unit tests?|test coverage)\b/.test(text))reasons.push('The task focuses on automated tests.');
   else if(/\b(?:documentation|docs|readme)\b/.test(text))reasons.push('The task focuses on documentation.');
   if(now-Date.parse(row.updated_at)>180*day)return null;
   if(labels.test(row.labels.join(' '))){score+=10;reasons.push('The project invites outside contributions on this issue.')}
+  if(!reasons.length&&!profile.langs.length)reasons.push('Open issue in the current project sample.');
   if(!reasons.length)return null;
   const age=Math.max(0,(now-Date.parse(row.updated_at))/day);
   score+=Math.max(0,10-Math.floor(age/5))+Math.max(0,8-row.comments*2);
-  return {score,reasons};
+  return {score,reasons,proof};
 }
 export function finalScore(item){
   const h=item.health;

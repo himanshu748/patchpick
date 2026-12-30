@@ -1,7 +1,7 @@
 import {validPick,validBatch,searchKey,parseKey,historyEntries,sameKey,remember} from './shortlist.mjs';
 import {languages} from './match.mjs';
 import {discover,dayKey,json} from './discover.mjs';
-import {card} from './pick-card.mjs';
+import {card,comparison,copyText} from './pick-card.mjs';
 import {esc} from './details.mjs';
 const $=id=>document.getElementById(id);
 const form=$('searchPicks'),fields=form.elements,results=$('results'),status=$('progress'),savedButton=$('savedPicks');
@@ -12,9 +12,10 @@ function write(key,data){
   try{localStorage.setItem(key,JSON.stringify(data))}
   catch{status.textContent='Your browser blocked storage. These changes will only last on this page.'}
 }
+let selected=0;
 let saved=read(bookmarks,[]), batch=null, example=false, shelf=false, generation=0;
 saved=Array.isArray(saved)?saved.filter(validPick):[];
-let historyList=historyEntries(read(last)), active, fallback=false;
+let historyList=historyEntries(read(last)).filter(r=>r.data.version===3), active, fallback=false;
 window.addEventListener('storage',e=>{
   if(e.key===last){historyList=historyEntries(read(last));recent()}
   if(e.key===bookmarks){
@@ -27,7 +28,7 @@ const stamp=at=>new Date(at).toLocaleString('en-GB',{dateStyle:'medium',timeStyl
 function recent(){
   $('recent').innerHTML=historyList.length?'<span>Recent searches</span>'+historyList.map(r=>{
     const q=parseKey(r.hash);
-    const label=[q.login?'@'+q.login:'',q.language,q.mode==='starter'?'Starter':q.mode==='bounty'?'Bounties':''].filter(Boolean).join(' · ');
+    const label=[q.login?'@'+q.login:'',q.language,q.mode==='firecrawl'?'Firecrawl':q.mode==='starter'?'Starter':q.mode==='bounty'?'Bounties':''].filter(Boolean).join(' · ');
     return '<a href="#'+esc(q.hash)+'">'+esc(label)+'</a>';
   }).join('')+'<button id="clearRecent">Clear history</button>':'';
 }
@@ -47,6 +48,18 @@ recent();
 function cards(rows){
   return rows.map((o,i)=>card(o,i+1,{saved:saved.some(x=>x.key===o.key),example:shelf?o.example:example,historical:shelf||fallback||example})).join('');
 }
+function rejected(rows){
+  const groups=['overlap','interest'].map(reason=>{
+    const group=rows.filter(o=>o?.reason===reason&&/^https:\/\/github\.com\/[a-z0-9-]+\/[a-z0-9_.-]+\/(?:pull|issues)\/[1-9]\d*(?:#issuecomment-\d+)?$/i.test(o.reference));
+    if(!group.length)return '';
+    return '<div><strong>'+group.length+(reason==='overlap'?' with a PR reference':' with signs of interest')+'</strong>'+group.map(o=>{
+      const ref=o.reference.match(/\/pull\/(\d+)$/);
+      const label=ref?'PR #'+ref[1]:o.reference.includes('issuecomment')?'Comment':'Issue description';
+      return '<a href="'+esc(o.reference)+'" rel="noopener noreferrer" target="_blank"><span>'+esc(String(o.key).replace('firecrawl/firecrawl','Issue '))+'</span><b>'+label+' ↗</b></a>';
+    }).join('')+'</div>';
+  });
+  return groups.some(Boolean)?'<section id="skipped" class="excluded"><h3>Why we skipped these</h3><p>A reference or a comment can signal work in progress. Check the source before deciding.</p>'+groups.join('')+'</section>':'';
+}
 function render(){
   savedButton.textContent='Saved ('+saved.length+')';
   savedButton.setAttribute('aria-pressed',String(shelf));
@@ -59,17 +72,26 @@ function render(){
     return;
   }
   const {person:p,counts:c,picks,notes,scanned:s}=batch;
-  const title=example?'Example shortlist':p.login?'Picks for @'+esc(p.login):esc(p.langs[0]?.lang)+' picks';
-  const sampled=p.langs.map(x=>esc(x.lang)+(x.count?' · '+x.count:'')).join(' &nbsp; / &nbsp; ');
+  const title=batch.mode==='firecrawl'?(example?'9 Firecrawl issues. 1 to explore.':'Firecrawl shortlist'):example?'Example shortlist':p.login?'Picks for @'+esc(p.login):esc(p.langs[0]?.lang)+' picks';
+  const sampled=batch.mode==='firecrawl'?'Firecrawl Alexandria · '+s.firecrawl+' issues in the daily feed':p.langs.map(x=>esc(x.lang)+(x.count?' · '+x.count:'')).join(' &nbsp; / &nbsp; ');
+  const skipped=rejected(Array.isArray(batch.exclusions)?batch.exclusions.slice(0,9):[]);
+  const side=(picks.length>1?comparison(picks,selected):'')+skipped;
+  const menu=picks.length?'<div class="workspace'+(side?'':' onlyPick')+'">'+(side?'<div class="sideBySide">'+side+'</div>':'')+'<div id="focusPick" tabindex="-1" aria-live="polite">'+selectedCard()+'</div></div>':'';
   results.innerHTML='<div class="summaryBox"><div class="eyelabel">'+(example?'SAVED EXAMPLE':fallback?'PREVIOUS RESULTS':batch.partial?'PARTIAL RESULTS':'DAILY PICKS')+' · '+stamp(batch.at)+'</div>'+
-    '<h2>'+title+'</h2><p>'+(example?'A saved search for a contributor with Python and JavaScript projects. ':p.login?p.owned+' original public repos · '+p.prCount+' recent PRs · ':'')+
+    '<h2>'+title+'</h2><p>'+(example?(batch.mode==='firecrawl'?'':'Saved search for @himanshu748 · '):p.login?p.owned+' original public repos · '+p.prCount+' recent PRs · ':'')+
     (sampled||'Limited profile history. Try a language for more targeted picks.')+'</p>'+
-    '<div class="funnel"><b>'+c.screened+' candidates</b><span>→</span><b>'+c.checked+' checked in depth</b><span>→</span><b>'+picks.length+' picks</b></div>'+
-    '<details><summary>What did we check?</summary><p>Excluded during detailed checks · '+c.overlap+' open PR matches, '+c.interest+' likely claims, '+c.withdrawn+' withdrawn offers, '+(c.changed||0)+' changed issues, '+(c.unsubstantiated||0)+' unsupported rewards and '+c.incomplete+' inconclusive results. Up to five top matches appear here, one per project.</p>'+
-    '<p>Source pools available alongside GitHub search · '+s.firecrawl+' Firecrawl issues, '+s.projects+' project listings, '+s.rewards+' bounty leads and '+s.community+' discussion links. Only a subset is checked for your profile.</p></details>'+
-    (example?'<p>These results are dated. Start your own search above for current matches.</p>':'<div class="searchActions"><button data-refresh>Refresh now</button><button data-clear>Clear search</button><span>Updates on your next visit each UTC day.</span></div>')+'</div>'+
+    '<div class="funnel"><b>'+c.screened+' candidates</b><span>→</span><b>'+c.checked+' checked in depth</b><span>→</span><b>'+picks.length+(picks.length===1?' pick':' picks')+'</b>'+(skipped?'<button type="button" data-skips>See exclusions ↓</button>':'')+'</div>'+
+    '<details><summary>What did we check?</summary><p>Excluded during detailed checks · '+c.overlap+' open PR matches, '+c.interest+' signs of interest, '+c.withdrawn+' withdrawn offers, '+(c.changed||0)+' changed issues, '+(c.unsubstantiated||0)+' unsupported rewards and '+c.incomplete+' inconclusive results. Up to five picks appear here. Only Firecrawl mode allows multiple issues from one repository.</p>'+
+    '<p>Source pools available alongside GitHub search · '+s.firecrawl+' Firecrawl issues, '+s.projects+' project listings, '+s.rewards+' bounty leads and '+s.community+' discussion links. Only a subset is checked for your profile. Shared language searches used · '+(s.indexed||0)+'.</p></details>'+
+    (example?(batch.mode==='firecrawl'?'<div class="searchActions"><a class="primary btn" href="#mode=firecrawl">Run live checks →</a></div>':'<p>These results are dated. Start your own search above for current matches.</p>'):'<div class="searchActions"><button data-refresh>Refresh now</button><button data-clear>Clear search</button><span>Updates on your next visit each UTC day.</span></div>')+'</div>'+
     (notes.length?'<div class="notice">'+esc(notes.join(' '))+'</div>':'')+
-    (picks.length?cards(picks):'<div class="notice"><h2>No picks cleared the checks</h2><p>Try another language or Best matches. We leave out known overlaps, likely claims and failed checks.</p><a href="daily.html">Browse the daily feed →</a></div>');
+    (picks.length?menu:'<div class="notice"><h2>No picks cleared the checks</h2><p>Try another language or Best matches. We leave out known overlaps, likely claims and failed checks.</p><a href="daily.html">Browse the daily feed →</a></div>'+skipped);
+}
+function selectedCard(){
+  const o=batch.picks[selected];
+  const name=selected===0?'Top match':'Alternative '+(selected+1);
+  return '<div class="focusLabel"><span>'+name+'</span><span>'+esc(o.brief?.kind||'Issue')+'</span></div>'+
+    card(o,selected+1,{saved:saved.some(x=>x.key===o.key),example,historical:fallback||example});
 }
 function setBusy(on){
   $('cancelSearch').hidden=!on;
@@ -89,6 +111,30 @@ savedButton.onclick=()=>{shelf=!shelf;render()};
 results.onclick=e=>{
   const b=e.target.closest('button');
   if(!b)return;
+  if(b.hasAttribute('data-skips')){$('skipped')?.scrollIntoView({block:'start'});return}
+  if(b.hasAttribute('data-select')){
+    selected=Number(b.dataset.select);
+    for(const btn of results.querySelectorAll('[data-select]'))btn.setAttribute('aria-pressed',String(btn===b));
+    const panel=$('focusPick');
+    panel.innerHTML=selectedCard();
+    if(matchMedia('(max-width: 860px)').matches)panel.scrollIntoView({block:'start'});
+    return;
+  }
+  if(b.dataset.copy){
+    const item=(shelf?saved:batch.picks).find(x=>x.key===b.dataset.copy);
+    const output=b.closest('.gamePlan').querySelector('[role=status]');
+    if(!item)return;
+    const value=copyText(item);
+    (async()=>{
+      try{await navigator.clipboard.writeText(value);output.textContent='Plan copied'}
+      catch{
+        const area=document.createElement('textarea');
+        area.readOnly=true;area.value=value;area.setAttribute('aria-label','Copy this plan');
+        output.replaceChildren(area);area.select();
+      }
+    })();
+    return;
+  }
   if(b.hasAttribute('data-clear')){
     clearSearch(false);return;
   }
@@ -113,7 +159,7 @@ async function route(force=false){
   historyList=historyEntries(historyList);
   recent();
   const hash=location.hash.slice(1)||historyList[0]?.hash||'';
-  shelf=false;example=hash==='demo';batch=null;fallback=false;status.textContent='';setBusy(false);form.reset();
+  shelf=false;selected=0;example=hash==='demo'||hash==='firecrawl-demo';batch=null;fallback=false;status.textContent='';setBusy(false);form.reset();
   if(!hash||hash==='new'||hash==='language'){render();if(hash==='language')fields.language.focus();return}
   let previous,timer;
   try{
@@ -123,19 +169,20 @@ async function route(force=false){
       fields.language.value=args.language;
       fields.mode.value=args.mode;
       previous=historyList.find(r=>sameKey(r.hash,args.hash))?.data;
-      if(!force&&previous?.checkedCurrent&&dayKey(previous.at)===dayKey()){
+      if(!force&&previous?.version===3&&previous.checkedCurrent&&dayKey(previous.at)===dayKey()){
         batch=previous;render();return;
       }
     }
-    results.innerHTML='<div class="loadingBar" aria-hidden="true"></div>';setBusy(true);
+    results.innerHTML='<div class="loadingBar" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>';setBusy(true);
     timer=setTimeout(()=>control.abort(Error('The search timed out. Try again later.')),55000);
     const signal=control.signal;
-    const value=example?await json('picks-example.json',{signal}):await discover({
+    const value=example?await json(hash==='firecrawl-demo'?'firecrawl-example.json':'picks-example.json',{signal}):await discover({
       ...args,signal,progress:text=>{if(id===generation)status.textContent=text}
     });
     if(id!==generation)return;
     if(!validBatch(value))throw Error('The search returned incomplete data.');
     status.textContent='';batch=value;
+    if(hash==='firecrawl-demo')fields.mode.value='firecrawl';
     if(!example){
       // Never replace a complete cached batch with an interrupted run.
       if(!value.partial||!previous){
@@ -144,6 +191,7 @@ async function route(force=false){
       }
     }
     render();
+    if(example)results.scrollIntoView({block:'start'});
   }catch(err){
     if(id!==generation)return;
     const msg=err.name==='AbortError'?'Search cancelled.':err.message;

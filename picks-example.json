@@ -1,5 +1,31 @@
 {
+  "version": 3,
+  "exclusions": [
+    {
+      "key": "AnkushSinghGandhi/lenscheck-semantic-reviewer#102",
+      "reason": "interest",
+      "reference": "https://github.com/AnkushSinghGandhi/lenscheck-semantic-reviewer/issues/102#issuecomment-8163529320"
+    },
+    {
+      "key": "brunnojob/patchscope#198",
+      "reason": "interest",
+      "reference": "https://github.com/brunnojob/patchscope/issues/198#issuecomment-8209638113"
+    },
+    {
+      "key": "Django-CRM/Django-CRM#1123",
+      "reason": "interest",
+      "reference": "https://github.com/Django-CRM/Django-CRM/issues/1123"
+    },
+    {
+      "key": "nodejs/node#51236",
+      "reason": "overlap",
+      "reference": "https://github.com/nodejs/node/pull/63310"
+    }
+  ],
+  "checkedCurrent": true,
+  "partial": false,
   "person": {
+    "login": "himanshu748",
     "owned": 39,
     "prCount": 40,
     "langs": [
@@ -23,14 +49,17 @@
   },
   "mode": "all",
   "counts": {
-    "overlap": 0,
-    "interest": 2,
+    "changed": 0,
+    "unsubstantiated": 0,
+    "overlap": 1,
+    "interest": 3,
     "incomplete": 1,
     "withdrawn": 0,
     "checked": 9,
-    "screened": 136
+    "screened": 126
   },
   "scanned": {
+    "indexed": 2,
     "projects": 450,
     "rewards": 54,
     "community": 43,
@@ -39,95 +68,39 @@
   "notes": [],
   "picks": [
     {
-      "repo": "srpadmanabhuni/agentest",
-      "key": "srpadmanabhuni/agentest#1746",
-      "number": 1746,
-      "title": "Tests: add a second-domain pass/fail trace pair for NT-009 (flight status response mapping)",
-      "updated": "2026-12-30T04:39:13Z",
-      "lang": "Python",
-      "source": "GitHub",
-      "via": "",
-      "starter": true,
-      "reasons": [
-        "Python is the primary language of 17 of the sampled repositories.",
-        "The project invites outside contributions on this issue."
-      ],
-      "reward": null,
-      "health": {
-        "closed": 20,
-        "merged": 20,
-        "threads": 24,
-        "teamThreads": 23,
-        "replyHours": null
-      },
-      "prsChecked": 43,
-      "discussion": 0
-    },
-    {
-      "repo": "Django-CRM/Django-CRM",
-      "key": "Django-CRM/Django-CRM#1121",
-      "number": 1121,
-      "title": "Second ticket is left unassigned when a new round-robin rule gets two at once",
-      "updated": "2026-12-30T04:39:27Z",
-      "lang": "Python",
-      "source": "GitHub",
-      "via": "",
-      "starter": false,
-      "reasons": [
-        "Python is the primary language of 17 of the sampled repositories.",
-        "The project invites outside contributions on this issue."
-      ],
-      "reward": null,
-      "health": {
-        "closed": 20,
-        "merged": 19,
-        "threads": 25,
-        "teamThreads": 0,
-        "replyHours": null
-      },
-      "prsChecked": 0,
-      "discussion": 1
-    },
-    {
-      "repo": "ssmurfgg04-gif/context-m",
-      "key": "ssmurfgg04-gif/context-m#7",
-      "number": 7,
-      "title": "docs(examples): add minimal stdio MCP smoke example",
-      "updated": "2026-12-30T04:38:43Z",
-      "lang": "Python",
-      "source": "GitHub",
-      "via": "",
-      "starter": true,
-      "reasons": [
-        "Python is the primary language of 17 of the sampled repositories.",
-        "The sampled projects also use the “mcp” topic.",
-        "The project invites outside contributions on this issue."
-      ],
-      "reward": null,
-      "health": {
-        "closed": 0,
-        "merged": 0,
-        "threads": 0,
-        "teamThreads": 0,
-        "replyHours": null
-      },
-      "prsChecked": 0,
-      "discussion": 0
-    },
-    {
       "repo": "cnusrini/excipio",
       "key": "cnusrini/excipio#11",
       "number": 11,
       "title": "performance: avoid full-product materialization and per-candidate queries in alternatives",
       "updated": "2026-12-30T04:35:52Z",
+      "proof": {
+        "name": "performance",
+        "repo": "supabase/supabase-js",
+        "number": 3177,
+        "merged": false
+      },
+      "brief": {
+        "kind": "performance",
+        "plan": [
+          "Check src/excipio/substitution.py and src/excipio/engine.py from the issue. Capture a baseline using a fixed input and environment.",
+          "Compare repeated runs on the same input and verify the output is unchanged."
+        ],
+        "paths": [
+          "src/excipio/substitution.py",
+          "src/excipio/engine.py"
+        ],
+        "proposal": false
+      },
       "lang": "Python",
-      "source": "GitHub",
+      "source": "GitHub daily index",
       "via": "",
       "starter": false,
       "reasons": [
-        "Python is the primary language of 17 of the sampled repositories.",
+        "This issue shares a topic with your PR supabase/supabase-js#3177 (performance).",
+        "Python is the primary language of 17 of your sampled repositories.",
         "The project invites outside contributions on this issue."
       ],
+      "score": 74,
       "reward": null,
       "health": {
         "closed": 1,
@@ -137,33 +110,169 @@
         "replyHours": null
       },
       "prsChecked": 0,
-      "discussion": 0
+      "discussion": 0,
+      "rules": [],
+      "note": {
+        "url": "https://github.com/cnusrini/excipio/blob/dev/CONTRIBUTING.md",
+        "summary": "Target dev. Keep regression tests offline and use public or clearly labeled synthetic fixtures."
+      }
     },
     {
-      "repo": "microsoft/MLOS",
-      "key": "microsoft/MLOS#955",
-      "number": 955,
-      "title": "Feature: Add support for Optuna Optimizer",
-      "updated": "2026-12-30T04:40:30Z",
-      "lang": "Python",
-      "source": "GitHub",
+      "repo": "Aditya-galaxy/neuron-lab",
+      "key": "Aditya-galaxy/neuron-lab#2",
+      "number": 2,
+      "title": "Update the GitHub Actions versions",
+      "updated": "2026-12-30T04:22:18Z",
+      "proof": {
+        "name": "CI",
+        "repo": "AnkushSinghGandhi/lenscheck-semantic-reviewer",
+        "number": 106,
+        "merged": true
+      },
+      "brief": {
+        "kind": "CI",
+        "plan": [
+          "Check .github/workflows/checks.yml from the issue. Identify the runner versions that the workflow supports.",
+          "Make a focused workflow change and verify the relevant job with a minimal example."
+        ],
+        "paths": [
+          ".github/workflows/checks.yml"
+        ],
+        "proposal": false
+      },
+      "lang": "JavaScript",
+      "source": "GitHub daily index",
       "via": "",
-      "starter": false,
+      "starter": true,
       "reasons": [
-        "Python is the primary language of 17 of the sampled repositories.",
+        "This issue shares a topic with your merged PR AnkushSinghGandhi/lenscheck-semantic-reviewer#106 (CI).",
+        "JavaScript is the primary language of 8 of your sampled repositories.",
         "The project invites outside contributions on this issue."
       ],
+      "score": 76,
       "reward": null,
       "health": {
         "closed": 0,
         "merged": 0,
-        "threads": 13,
-        "teamThreads": 11,
+        "threads": 1,
+        "teamThreads": 1,
+        "replyHours": null,
+        "at": 1798607581469
+      },
+      "prsChecked": 0,
+      "discussion": 0,
+      "rules": [
+        {
+          "rule": "Comment on the issue before starting work.",
+          "comment": null
+        }
+      ],
+      "note": {
+        "url": "https://github.com/Aditya-galaxy/neuron-lab/blob/main/CONTRIBUTING.md",
+        "summary": "The web checks require Chrome. Run npm --prefix web run check before opening a PR."
+      }
+    },
+    {
+      "repo": "ssmurfgg04-gif/context-m",
+      "key": "ssmurfgg04-gif/context-m#7",
+      "number": 7,
+      "title": "docs(examples): add minimal stdio MCP smoke example",
+      "updated": "2026-12-30T04:38:43Z",
+      "proof": {
+        "name": "MCP",
+        "repo": "anthropics/claude-agent-sdk-python",
+        "number": 1758,
+        "merged": false
+      },
+      "brief": {
+        "kind": "MCP",
+        "plan": [
+          "Check examples/mcp_smoke.py and examples/README.md from the issue. Identify the affected tool and its input schema.",
+          "Exercise a minimal client request and check the returned content and error handling."
+        ],
+        "paths": [
+          "examples/mcp_smoke.py",
+          "examples/README.md"
+        ],
+        "proposal": false
+      },
+      "lang": "Python",
+      "source": "GitHub daily index",
+      "via": "",
+      "starter": true,
+      "reasons": [
+        "This issue shares a topic with your PR anthropics/claude-agent-sdk-python#1758 (MCP).",
+        "Python is the primary language of 17 of your sampled repositories.",
+        "The task focuses on documentation.",
+        "The project invites outside contributions on this issue."
+      ],
+      "score": 74,
+      "reward": null,
+      "health": {
+        "closed": 0,
+        "merged": 0,
+        "threads": 0,
+        "teamThreads": 0,
         "replyHours": null
       },
-      "prsChecked": 28,
-      "discussion": 1
+      "prsChecked": 0,
+      "discussion": 0,
+      "rules": [],
+      "note": null
+    },
+    {
+      "repo": "Yagnik-Trivedi/sitetailor",
+      "key": "Yagnik-Trivedi/sitetailor#7",
+      "number": 7,
+      "title": "Test the setup guide on Mac or Linux",
+      "updated": "2026-12-30T04:41:41Z",
+      "proof": {
+        "name": "documentation",
+        "repo": "AnkushSinghGandhi/lenscheck-semantic-reviewer",
+        "number": 106,
+        "merged": true
+      },
+      "brief": {
+        "kind": "Setup guide",
+        "plan": [
+          "Check docs/setup.md from the issue. Follow the guide from a clean environment and note the first ambiguous step.",
+          "Record OS and tool versions, then verify the instructions in a second clean setup."
+        ],
+        "paths": [
+          "docs/setup.md"
+        ],
+        "proposal": false
+      },
+      "lang": "Python",
+      "source": "GitHub daily index",
+      "via": "",
+      "starter": true,
+      "reasons": [
+        "This issue shares a topic with your merged PR AnkushSinghGandhi/lenscheck-semantic-reviewer#106 (documentation).",
+        "Python is the primary language of 17 of your sampled repositories.",
+        "The task focuses on automated tests.",
+        "The project invites outside contributions on this issue."
+      ],
+      "score": 62,
+      "reward": null,
+      "health": {
+        "closed": 0,
+        "merged": 0,
+        "threads": 0,
+        "teamThreads": 0,
+        "replyHours": null,
+        "at": 1798607581469
+      },
+      "prsChecked": 0,
+      "discussion": 0,
+      "rules": [
+        {
+          "rule": "Ask for assignment and wait for confirmation before you start.",
+          "comment": null
+        }
+      ],
+      "note": null
     }
   ],
-  "at": "2026-12-30T04:44:07.910Z"
+  "at": "2026-12-30T05:17:59.222Z"
 }

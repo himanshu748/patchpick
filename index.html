@@ -23,29 +23,29 @@
 <section class="sky">
 <div class="vista"><img src="landscape.webp" fetchpriority="high" width="2172" height="724" alt=""><i class="beacon"></i></div>
 <div class="pitch">
-<a href="#explore" class="made"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> Daily feed powered by Firecrawl Alexandria</a>
+<a href="picks.html#firecrawl-demo" class="made"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> Replay 9 checks from Firecrawl Alexandria →</a>
 <h1>Find your next<br><em>contribution.</em></h1>
-<p>Enter your GitHub username for up to five open-source issues a day, matched to your skills and checked for competing pull requests.</p>
+<p>Enter your GitHub username to find up to five open-source issues. Check for competing pull requests and get a plan for your first change.</p>
 <form class="checker finder" action="picks.html" method="get">
   <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
   <input name="user" aria-label="GitHub username" placeholder="GitHub username" maxlength="40" autocapitalize="off" required autocomplete="off" spellcheck="false">
   <button class="primary"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.1" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Find issues</button>
 </form>
-<div class="examples"><a href="picks.html#demo">See example picks</a><a href="picks.html#language">Browse by language</a></div>
+<div class="examples"><a href="#try">Try the demo</a><a href="picks.html#language">Browse by language</a></div>
 <div class="privacy">Public data only <span>·</span> No sign-in <span>·</span> Nothing posted</div>
 </div></section>
-<section class="demo wrap introPicks" aria-labelledby="findTitle">
+<section class="demo wrap introPicks" id="try" aria-labelledby="findTitle">
   <div class="explain">
     <span class="eyelabel"><i></i> YOUR DAILY PICKS</span>
-    <h2 id="findTitle">Why these issues fit you</h2>
+    <h2 id="findTitle">Which issue would you pick?</h2>
     <ol class="matchSteps">
-      <li><strong>Start with your work</strong><p>Your public repositories, topics and recent pull requests tell us which languages and projects to look for. You can also choose a language yourself.</p></li>
+      <li><strong>Start with your work</strong><p>Choose a sample to see which past pull request or project connects you to the task. Use your username for personal results.</p></li>
       <li><strong>Skip work already in progress</strong><p>We look across repositories and exclude assigned issues, open pull request matches and signs that someone has claimed the task.</p></li>
-      <li><strong>Compare the evidence</strong><p>See recent merge rates, team replies and the source of any bounty offer. Save promising issues in your browser and check them again before coding.</p></li>
+      <li><strong>Compare the evidence</strong><p>Compare outside contributions and team replies, then copy a plan with the files mentioned in the issue and a suggested check.</p></li>
     </ol>
     <a class="watch" href="guide.html">How the ranking works →</a>
   </div>
-  <div class="sample"><div class="eyelabel">EXAMPLE PICK · 30 DEC 2026</div><div id="onePick"><p><a href="picks.html#demo">Open the example shortlist →</a></p></div></div>
+  <div class="sample"><div class="eyelabel">SAVED SEARCH · 30 DEC 2026</div><div id="options" role="group" aria-label="Example issues"></div><div id="onePick" aria-live="polite"><p><a href="picks.html#demo">Open the example shortlist →</a></p></div></div>
 </section>
 <section class="demo wrap secondary" id="examples" aria-labelledby="demoTitle">
   <div class="explain">
@@ -76,9 +76,9 @@
     <article>
       <span class="eyelabel">DAILY FEED · FIRECRAWL REPOSITORY</span>
       <h3>See what changed recently</h3>
-      <p>Firecrawl Alexandria fetches up to 60 recently updated open issues and pull requests each day. Filter by assignment or references, then run a wider GitHub check on any issue.</p>
+      <p>Firecrawl Alexandria fetches up to 60 recently updated open issues and pull requests each day. Look for new PR references between samples, then check the best candidates against GitHub.</p>
       <div class="sourceNote" id="feedSummary">Open the feed to see the last update.</div>
-      <a href="daily.html">Browse the daily feed <span aria-hidden="true">→</span></a>
+      <a href="picks.html#mode=firecrawl">Find Firecrawl issues →</a> <a href="daily.html">Browse the daily feed <span aria-hidden="true">→</span></a>
     </article>
     <article>
       <span class="eyelabel">ISSUE RADAR · 30 DEC 2026 SNAPSHOT</span>

@@ -1,0 +1,114 @@
+{
+  "version": 3,
+  "exclusions": [
+    {
+      "key": "firecrawl/firecrawl#4235",
+      "reason": "interest",
+      "reference": "https://github.com/firecrawl/firecrawl/issues/4235#issuecomment-8162516844"
+    },
+    {
+      "key": "firecrawl/firecrawl#5926",
+      "reason": "overlap",
+      "reference": "https://github.com/firecrawl/firecrawl/pull/5932"
+    },
+    {
+      "key": "firecrawl/firecrawl#5930",
+      "reason": "overlap",
+      "reference": "https://github.com/firecrawl/firecrawl/pull/5933"
+    },
+    {
+      "key": "firecrawl/firecrawl#6670",
+      "reason": "overlap",
+      "reference": "https://github.com/firecrawl/firecrawl/pull/6715"
+    },
+    {
+      "key": "firecrawl/firecrawl#6749",
+      "reason": "interest",
+      "reference": "https://github.com/firecrawl/firecrawl/issues/6749#issuecomment-8156758681"
+    },
+    {
+      "key": "firecrawl/firecrawl#6758",
+      "reason": "interest",
+      "reference": "https://github.com/firecrawl/firecrawl/issues/6758#issuecomment-8156854797"
+    },
+    {
+      "key": "firecrawl/firecrawl#6798",
+      "reason": "overlap",
+      "reference": "https://github.com/firecrawl/firecrawl/pull/6821"
+    },
+    {
+      "key": "firecrawl/firecrawl#6800",
+      "reason": "interest",
+      "reference": "https://github.com/firecrawl/firecrawl/issues/6800#issuecomment-8199809822"
+    }
+  ],
+  "checkedCurrent": true,
+  "partial": false,
+  "person": {
+    "login": "",
+    "owned": 0,
+    "prCount": 0,
+    "langs": []
+  },
+  "mode": "firecrawl",
+  "counts": {
+    "changed": 0,
+    "unsubstantiated": 0,
+    "overlap": 4,
+    "interest": 4,
+    "incomplete": 0,
+    "withdrawn": 0,
+    "checked": 9,
+    "screened": 9
+  },
+  "scanned": {
+    "indexed": 0,
+    "projects": 0,
+    "rewards": 0,
+    "community": 0,
+    "firecrawl": 28
+  },
+  "notes": [],
+  "picks": [
+    {
+      "repo": "firecrawl/firecrawl",
+      "key": "firecrawl/firecrawl#6774",
+      "number": 6774,
+      "title": "[Feat] Opt-in self-hosted PDF OCR hook/engine for scanned PDFs",
+      "updated": "2026-12-29T03:06:58Z",
+      "brief": {
+        "kind": "OCR",
+        "plan": [
+          "Compare a scanned document with one containing selectable text. Use synthetic samples.",
+          "Check the opt-in behavior, the default path and the fallback when the OCR engine is absent.",
+          "For API changes, run pnpm test:core from apps/api and record the result."
+        ],
+        "paths": [],
+        "proposal": false
+      },
+      "source": "Firecrawl Alexandria",
+      "via": "daily.html",
+      "starter": false,
+      "reasons": [
+        "Open issue in the current project sample."
+      ],
+      "score": 18,
+      "reward": null,
+      "health": {
+        "closed": 4,
+        "merged": 1,
+        "threads": 36,
+        "teamThreads": 0,
+        "replyHours": null
+      },
+      "prsChecked": 50,
+      "discussion": 0,
+      "rules": [],
+      "note": {
+        "url": "https://github.com/firecrawl/firecrawl/blob/main/CONTRIBUTING.md",
+        "summary": "Describe the behavior change and checks you ran. Include evidence when it helps reviewers verify the result."
+      }
+    }
+  ],
+  "at": "2026-12-30T05:17:59.596Z"
+}

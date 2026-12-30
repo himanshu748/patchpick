@@ -17,8 +17,8 @@ export function searchKey({login='',language='',mode='all'}){
   if(login.trim())args.set('user',username(login));
   if(language&&!languages.includes(language))throw Error('Select a supported language.');
   if(language)args.set('language',language);
-  if(!args.size)throw Error('Enter a GitHub username or select a language.');
-  if(!['all','starter','bounty'].includes(mode))throw Error('Choose a search type.');
+  if(!args.size&&mode!=='firecrawl')throw Error('Enter a GitHub username or select a language.');
+  if(!['all','starter','bounty','firecrawl'].includes(mode))throw Error('Choose a search type.');
   if(mode!=='all')args.set('mode',mode);
   return args.toString();
 }

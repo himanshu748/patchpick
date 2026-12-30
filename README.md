@@ -7,13 +7,26 @@
 
 Find up to five open-source issues a day from a public GitHub username or preferred language. This independent project by Himanshu uses Firecrawl Alexandria for a daily source of candidates and GitHub to verify current work.
 
+## A reproducible example
+
+[Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo) opens a dated example with no live API calls. On December 30, 2026, a Firecrawl Alexandria sample contained 28 issues. Of nine candidates checked against GitHub, four had PR references and four had comments indicating interest. One remained for further review. A comment is not an assignment. Every exclusion in this example links to the relevant public evidence.
+
+[Run a current check](https://patchpick.vercel.app/picks.html#mode=firecrawl) uses only that day's Firecrawl candidates. The mode allows multiple issues in a repository. Results change over time. No public search can prove that nobody else is working on an issue.
+
+## What changed
+
+- A comparison view pairs a selected issue with its evidence. A matching project or external PR links back to the GitHub history behind a recommendation. Keyword overlap and merged PRs are signals, not an assessment of skill.
+- The copyable plan uses issue paths and task templates. Rules come from the issue and visible team comments. Three contribution guides were read with Firecrawl on December 30, 2026. The guide notes in contributions.mjs are dated summaries with source links. They do not refresh daily.
+- The daily index in server/board.mjs fetches four fixed public language searches and samples project activity for up to two repositories per language. It stores only compact metadata and aggregate statistics in a separate private Blob. The browser uses the CDN endpoint /api/board and falls back to GitHub on a missing or expired shard. The shared index never receives a username. Each refresh still checks issue state, timeline and, for candidates that pass, open PRs.
+- The existing UTC cron refreshes both stores independently. It keeps Firecrawl usage at a single reserved daily query. Newly refreshed Firecrawl samples include topic tags and changes from the previous page when available.
+
 ## Daily discovery
 
 1. Enter a username or choose a language. Filter for starter issues or bounty leads if desired.
 2. Compare the reasons, recent merge samples and visible team participation. Open Evidence for source links and the limits of each check.
 3. Save issues locally. Use Recheck before claiming work. Open the same search on a new UTC day for a fresh batch.
 
-The browser queries public GitHub endpoints without a token. We sample 60 repositories and 40 authored pull requests. Search covers up to two leading languages, selected previous projects, community and project indexes, bounty leads and the Firecrawl repository. One candidate per repository enters a shortlist of up to nine. Each gets timeline and open PR checks. Ranking uses skill overlap, contribution history, freshness, starter labels, discussion, team response, recent merged PR share and reward evidence. Read [the methodology](https://patchpick.vercel.app/guide.html) for details. Search is sampled. Missing matches cannot prove an issue is available.
+The browser queries public GitHub endpoints without a token. We sample 60 repositories and 40 authored pull requests. Search covers up to two leading languages, selected previous projects, community and project indexes, bounty leads and the Firecrawl repository. Outside Firecrawl mode, one candidate per repository enters a shortlist of up to nine. Each gets timeline and open PR checks. Ranking uses skill overlap, contribution history, freshness, starter labels, discussion, team response, recent merged PR share and reward evidence. Read [the methodology](https://patchpick.vercel.app/guide.html) for details. Search is sampled. Missing matches cannot prove an issue is available.
 
 Public API limits, search indexing and changes to third-party sources can reduce coverage. A new search may use up to six GitHub searches and several dozen API requests. The client limits GitHub concurrency to three, respects rate reset times, and cancels superseded requests. It stores up to three recent searches and separate bookmarks in the browser. Same-day results can be reused, and a failed refresh can show a labeled earlier batch for that exact search for up to seven days. Clearing history leaves bookmarks intact. The browser sends the username to GitHub. The directory and Firecrawl functions only take fixed upstream queries. Daily results refresh when revisited. There is no background email. A bot listing or project team offer is evidence of a stated reward, with no guarantee of funding or payment.
 

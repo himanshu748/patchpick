@@ -95,3 +95,18 @@ test('public example is a separate sanitized fallback',async()=>{
    assert.equal('body' in row || 'user' in row,false);
  }
 });
+test('daily comparison distinguishes new references from unchanged samples',async()=>{
+ const f=setup();
+ await f.go();
+ const send=async()=>{
+   const doc=result();
+   doc.data.alexandria[0].data.issues.push({...issue,number:99,title:'Fix MCP tests'}, {...issue,number:125,is_pull_request:true,body:'Resolves #12'});
+   return Response.json(doc);
+ };
+ await f.go({now:later,send});
+ const data=publicFeed(await f.store.read(),later);
+ assert.equal(data.comparedTo,date.toISOString());
+ assert.equal(data.issues[0].change,'New PR reference');
+ assert.equal(data.issues[1].change,'First seen in sample');
+ assert.deepEqual(data.issues[1].skills,['MCP','testing']);
+});

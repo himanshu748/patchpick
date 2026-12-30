@@ -1,7 +1,6 @@
 import {get,put} from '@vercel/blob';
 
-const path = 'radar/state-v1.json';
-export const store = {
+const bucket=path=>({
   async read() {
     const result = await get(path,{access:'private',useCache:false});
     if (!result) return null;
@@ -17,4 +16,6 @@ export const store = {
     });
     return result.etag;
   }
-};
+});
+export const store=bucket('radar/state-v1.json');
+export const boardStore=bucket('radar/board-v1.json');

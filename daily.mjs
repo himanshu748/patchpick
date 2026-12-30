@@ -11,16 +11,16 @@ export const readFeed = async () => {
 };
 function draw(feed) {
   const date = new Date(feed.refreshedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'});
-  host.innerHTML = '<div class="feedinfo"><strong>'+(feed.status==='sample'?'Saved example · Automatic refresh unavailable':feed.status==='stale'?'Last successful refresh':'Updated')+' · '+esc(date)+' UTC</strong><p>'+feed.issues.length+' issues and '+feed.pullRequestsScanned+' pull requests in this sample. Use Check issue to search GitHub more broadly.</p></div>'+
-    '<div class="bar"><label class="search"><input type="search" aria-label="Search daily issues" placeholder="Search by title or number"></label><select aria-label="Filter daily issues"><option>All issues</option><option>Unassigned</option><option>PR references</option><option>Assigned</option></select></div><div class="list" id="dailyList"></div>';
+  host.innerHTML = '<div class="feedinfo"><strong>'+(feed.status==='sample'?'Saved example · Automatic refresh unavailable':feed.status==='stale'?'Last successful refresh':'Updated')+' · '+esc(date)+' UTC</strong><p>'+feed.issues.length+' issues and '+feed.pullRequestsScanned+' pull requests in this sample. <a href="picks.html#mode=firecrawl">Check the best candidates →</a></p></div>'+
+    '<div class="bar"><label class="search"><input type="search" aria-label="Search daily issues" placeholder="Search by title or number"></label><select aria-label="Filter daily issues"><option>All issues</option><option>Unassigned</option><option>PR references</option><option>Assigned</option><option>Changed in sample</option></select></div><div class="list" id="dailyList"></div>';
   const input = host.querySelector('input'),select = host.querySelector('select');
   function filter() {
-    const matches = feed.issues.filter(i=>[true,!i.assignees,i.prs.length>0,i.assignees>0][select.selectedIndex] &&
+    const matches = feed.issues.filter(i=>[true,!i.assignees,i.prs.length>0,i.assignees>0,!!i.change][select.selectedIndex] &&
       ('#'+i.number+' '+i.title).toLowerCase().includes(input.value.trim().toLowerCase()));
     host.querySelector('#dailyList').innerHTML=matches.map(i=>{
       const url='https://github.com/'+repo;
       const prs=i.prs.map(n=>'<a href="'+url+'/pull/'+Number(n)+'">PR #'+Number(n)+'</a>').join(' · ');
-      return '<article><div><div class="meta"><a href="'+url+'/issues/'+Number(i.number)+'">#'+Number(i.number)+'</a> · '+(i.assignees?'Assigned':'Unassigned')+' · '+esc(i.updated_at.slice(0,10))+'</div><h2>'+esc(i.title)+'</h2><p>'+(prs||'No PR match in this sample')+'</p></div><a class="outline" href="check.html?ref='+encodeURIComponent(repo+'#'+i.number)+'">Check issue</a></article>';
+      return '<article><div><div class="meta"><a href="'+url+'/issues/'+Number(i.number)+'">#'+Number(i.number)+'</a> · '+(i.assignees?'Assigned':'Unassigned')+' · '+esc(i.updated_at.slice(0,10))+(i.change?" · "+esc(i.change):"")+'</div><h2>'+esc(i.title)+'</h2><p>'+esc((i.skills||[]).slice(0,3).join(' · '))+'</p><p>'+(prs||'No PR match in this sample')+'</p></div><a class="outline" href="check.html?ref='+encodeURIComponent(repo+'#'+i.number)+'">Check issue</a></article>';
     }).join('')||'<p class="empty">No issues match these filters.</p>';
   }
   input.oninput=select.onchange=filter;

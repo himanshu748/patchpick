@@ -1,3 +1,4 @@
+import {tags} from '../contributions.mjs';
 import {normalize, references} from '../core.mjs';
 import {timingSafeEqual} from 'node:crypto';
 
@@ -34,7 +35,7 @@ export function summarize(payload, timestamp) {
     if (item.is_pull_request) {
       pulls.push({number:row.number, text:row.title+' '+String(item.body??'')});
     } else {
-      issues.push({...row, title:row.title.slice(0,350), labels:row.labels.slice(0,20).map(s=>s.slice(0,80))});
+      issues.push({...row, skills:tags(row.title+' '+String(item.body||'').slice(0,1500)), title:row.title.slice(0,350), labels:row.labels.slice(0,20).map(s=>s.slice(0,80))});
     }
   }
   if (!issues.length) throw Error('No issue records');
@@ -72,6 +73,14 @@ export async function run({store,key,now=new Date(),send,bootstrap=false}) {
     return 'paused';
   }
   const feed = summarize(data,now.toISOString());
+  if(reserved.feed){
+    feed.comparedTo=reserved.feed.refreshedAt;
+    for(const row of feed.issues){
+      const old=reserved.feed.issues.find(i=>i.number===row.number);
+      row.change=!old?'First seen in sample':row.prs.some(n=>!old.prs.includes(n))?'New PR reference':
+        row.assignees!==old.assignees?'Assignment changed':row.updated_at!==old.updated_at?'Updated':'';
+    }
+  }
   if (!await store.write({...reserved,feed},tag)) throw Error('Stale reservation');
   return 'updated';
 }

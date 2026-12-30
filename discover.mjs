@@ -1,3 +1,4 @@
+import {brief,rulesFor} from './contributions.mjs';
 import {normalize,repoPattern} from './core.mjs';
 import {getJSON} from './requests.mjs';
 import {username,profile,fit,eligible,screen,finalScore,languages,stats} from './match.mjs';
@@ -20,10 +21,12 @@ export const json=getJSON;
 const list=data=>Array.isArray(data)?data.filter(item=>item&&typeof item==='object'):[];
 const infoCache=new Map();
 export async function discover({login='',language='',mode='all',now=Date.now(),progress=()=>{},load=json,signal}={}){
+  signal?.throwIfAborted();
   if(login)login=username(login);
-  if(!['all','starter','bounty'].includes(mode))throw Error('Unknown search type.');
+  if(!['all','starter','bounty','firecrawl'].includes(mode))throw Error('Unknown search type.');
   if(language&&!languages.includes(language))throw Error('Choose a language in the list.');
-  if(!login&&!language)throw Error('Enter a username or choose a language.');
+  const focused=mode==='firecrawl';
+  if(!login&&!language&&!focused)throw Error('Enter a username or choose a language.');
   const cache=new Map(),notes=new Set(),counts={changed:0,unsubstantiated:0,overlap:0,interest:0,incomplete:0,withdrawn:0,checked:0,screened:0};
   let failed=false, limited=false;
   const request=async path=>{
@@ -47,11 +50,12 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
   };
   const optional=(path,msg)=>request(path).catch(()=>{notes.add(msg);return null});
   progress('Reading public repositories and contributions…');
-  const [repos,prs,feed,dir]=await Promise.all([
+  const [repos,prs,feed,dir,board]=await Promise.all([
     login?gh('users/'+login+'/repos?sort=pushed&per_page=60'):[],
     login?gh('search/issues?q='+encodeURIComponent('is:pr author:'+login)+'&sort=created&order=desc&per_page=40'):{items:[]},
     optional('/api/radar','Firecrawl feed unavailable.'),
-    optional('/api/directory','External directories unavailable.')
+    focused?null:optional('/api/directory','External directories unavailable.'),
+    mode==='all'?load('/api/board',{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(2400)]):AbortSignal.timeout(2400)}).catch(()=>null):null
   ]);
   signal?.throwIfAborted();
   if(!Array.isArray(repos))throw Error('GitHub could not load public repositories. Try again later or browse the saved example.');
@@ -81,6 +85,7 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
     try{row={...raw,...normalize(repo,raw)}}catch{return}
     if(!eligible(row,login)||!Number.isInteger(row.comments)||(language&&lower(lang)!==lower(language)))return;
     const match=fit(row,person,lang,now);
+    if(focused&&match)match.score+=/bounty|proposal|reward/i.test(row.title)?-25:10;
     if(!match)return;
     const id=lower(row.key);
     if(source==='Good First Issue'||source==='Project guide')match.score+=12;
@@ -110,11 +115,20 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
     }
   };
   const filter=mode==='bounty'?'label:"💎 Bounty",bounty,"💰 bounty","reward"':mode==='starter'?'label:"good first issue"':friendly;
-  for(const lang of targets)tasks.push(query('language:"'+lang+'" '+filter,lang));
-  if(!targets.length)tasks.push(query(filter));
-  if(scoped.length)tasks.push(query(scoped.map(r=>'repo:'+r).join(' ')+' '+filter));
-  if(prior.length&&!language)tasks.push(query(prior.map(r=>'repo:'+r).join(' ')+' '+(mode==='all'?'':filter)));
-  if(mode==='all'&&targets.length)tasks.push(query('language:"'+targets[0]+'" label:bounty,"💎 Bounty","reward"',targets[0]));
+  let indexed=0;
+  if(!focused){
+    for(const lang of targets){
+      const slice=board?.shards?.[lang];
+      if(slice&&Number.isFinite(slice.at)&&now>=slice.at-60000&&now-slice.at<26*3600000&&Array.isArray(slice.rows)&&slice.rows.length){
+        indexed++;
+        for(const raw of slice.rows)add(raw,lang,'GitHub daily index');
+      }else tasks.push(query('language:"'+lang+'" '+filter,lang));
+    }
+    if(!targets.length)tasks.push(query(filter));
+    if(scoped.length)tasks.push(query(scoped.map(r=>'repo:'+r).join(' ')+' '+filter));
+    if(prior.length&&!language)tasks.push(query(prior.map(r=>'repo:'+r).join(' ')+' '+(mode==='all'?'':filter)));
+    if(mode==='all'&&targets.length)tasks.push(query('language:"'+targets[0]+'" label:bounty,"💎 Bounty","reward"',targets[0]));
+  }
   const external=[];
   if(dir){
     const rewards=list(dir.rewards).filter(r=>matches(r.lang)||previous.includes(lower(r.repo)));
@@ -128,10 +142,16 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
     for(const r of fc){
       const explicit=languages.filter(l=>l.length>1&&lower(r.title).split(/[^a-z0-9#+]+/).includes(lower(l)));
       r.lang=explicit.find(matches)||(!explicit.length&&matches('TypeScript')?'TypeScript':null);
+      if(!r.lang&&focused&&!langs.length)r.lang=explicit[0];
     }
-    fc=fc.filter(x=>(x.lang||previous.includes(lower(x.repo)))&&(mode!=='bounty'||/bounty|reward/i.test(x.title)));
-    for(const r of fc.slice(0,2))external.push({...r,source:'Firecrawl Alexandria',via:'daily.html'});
-  }
+    for(const r of fc){
+      if(!focused&&!r.lang&&!previous.includes(lower(r.repo)))continue;
+      if(!focused&&/bounty proposal|proposal|awaiting maintainer/i.test(r.title)&&mode!=='bounty')continue;
+      if(focused&&langs.length&&!r.lang&&!previous.includes(lower(r.repo)))continue;
+      const repo='firecrawl/firecrawl';
+      add({...r,repository_url:'https://api.github.com/repos/'+repo,html_url:'https://github.com/'+repo+'/issues/'+r.number},r.lang,'Firecrawl Alexandria','daily.html');
+    }
+  }else if(focused)throw Error('A fresh Firecrawl feed is unavailable. Check the daily feed for the last sample.');
   for(const x of external){
     if(typeof x.repo!=='string'||!repoPattern.test(x.repo)||!Number.isSafeInteger(x.number)||x.number<1)continue;
     const path='repos/'+x.repo;
@@ -147,15 +167,20 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
   const chosen=[],seen=new Set();
   for(const o of ordered){
     const name=lower(o.row.repo);
-    if(seen.has(name))continue;
+    if(!focused&&seen.has(name))continue;
     seen.add(name);chosen.push(o);
   }
-  const picks=[];
+  const picks=[],exclusions=[];
+  function exclude(row,result){
+    counts[result.skip]++;
+    if(!['interest','overlap'].includes(result.skip))return;
+    const valid=/^https:\/\/github\.com\/[a-z0-9-]+\/[a-z0-9_.-]+\/(?:pull|issues)\/[1-9]\d*(?:#issuecomment-\d+)?$/i;
+    exclusions.push({key:row.key,reason:result.skip,reference:valid.test(result.reference)?result.reference:row.html_url});
+  }
   async function evaluate(o){
     const r=o.row,path='repos/'+r.repo;
-    const [timeline,open,current]=await Promise.all([
+    const [timeline,current]=await Promise.all([
       gh(path+'/issues/'+r.number+'/timeline?per_page=100'),
-      gh(path+'/pulls?state=open&sort=updated&direction=desc&per_page=50'),
       gh(path+'/issues/'+r.number)
     ]);
     signal?.throwIfAborted();
@@ -171,14 +196,23 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
     const match=fit(live,person,o.lang,now);
     if(!eligible(live,login)||!match||mode==='starter'&&!starter){counts.changed++;return}
     if(!Number.isInteger(live.comments)||live.comments<0){counts.incomplete++;return}
+    const initial=screen(live,timeline,[]);
+    if(initial.skip)return exclude(live,initial);
+    const open=await gh(path+'/pulls?state=open&sort=updated&direction=desc&per_page=50');
     const result=screen(live,timeline,open);
-    if(result.skip){counts[result.skip]++;return}
-    if(mode==='bounty'&&!result.reward){counts.unsubstantiated++;return}
+    if(result.skip)return exclude(live,result);
+    if((mode==='bounty'&&!result.reward)||(mode!=='bounty'&&result.reward?.level==='mention'&&brief(live).proposal)){counts.unsubstantiated++;return}
     const item={repo:r.repo,key:r.key,number:r.number,title:live.title.slice(0,240),updated:live.updated_at,
-      lang:o.lang,source:o.source,via:o.via,starter,reasons:match.reasons,score:match.score,...result};
+      proof:match.proof,brief:brief(live),lang:o.lang,source:o.source,via:o.via,starter,reasons:match.reasons,score:match.score,...result};
     const discussion=timeline.filter(c=>c.event==='commented');
+    Object.assign(item,rulesFor(live,discussion));
     const priorStats=load===json&&infoCache.get(path);
-    if(priorStats&&now-priorStats.at<30*60000){
+    const shared=board?.health?.[r.repo];
+    if(Number.isFinite(shared?.at)&&now>=shared.at-60000&&now-shared.at<26*3600000&&
+      ['closed','merged','teamThreads','threads'].every(k=>Number.isSafeInteger(shared[k])&&shared[k]>=0)&&
+      shared.closed<=20&&shared.merged<=shared.closed&&shared.threads<=50&&shared.teamThreads<=shared.threads){
+      item.health={...shared,replyHours:result.health.replyHours};
+    }else if(priorStats&&now-priorStats.at<30*60000){
       item.health={...priorStats.health,replyHours:result.health.replyHours};
     }else{
       const [closed,comments]=await Promise.all([
@@ -203,6 +237,6 @@ export async function discover({login='',language='',mode='all',now=Date.now(),p
   signal?.throwIfAborted();
   if(!picks.length&&failed)throw Error([...notes].join(' ')||'The search could not be completed.');
   picks.sort((a,b)=>finalScore(b)-finalScore(a)||a.key.localeCompare(b.key));
-  const scanned={projects:list(dir?.projects).length,rewards:list(dir?.rewards).length,community:list(dir?.community).length,firecrawl:fresh?feed.issues.length:0};
-  return {checkedCurrent:true,partial:failed,person:{login,owned:person.owned,prCount:person.prCount,langs:person.langs},mode,counts,scanned,notes:[...notes],picks:picks.slice(0,5),at:new Date(now).toISOString()};
+  const scanned={indexed,projects:list(dir?.projects).length,rewards:list(dir?.rewards).length,community:list(dir?.community).length,firecrawl:fresh?feed.issues.length:0};
+  return {version:3,exclusions:exclusions.sort((a,b)=>a.key.localeCompare(b.key)),checkedCurrent:true,partial:failed,person:{login,owned:person.owned,prCount:person.prCount,langs:person.langs},mode,counts,scanned,notes:[...notes],picks:picks.slice(0,5),at:new Date(now).toISOString()};
 }
