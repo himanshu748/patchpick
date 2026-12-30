@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-30T03:33:08Z
-- **Last updated:** 2026-12-30T14:43:00Z
+- **Last updated:** 2026-12-30T14:46:38Z
 
 ## Partner evidence
 
@@ -38,3 +38,7 @@ Added a public interactive walkthrough with eight GitHub evidence links, a separ
 ### 2026-12-30 - d343fbc
 
 Linked the two open pull requests we found for Firecrawl #5926 and added a live recheck next to the saved example. One issue may have several proposed fixes. The shortlist counts issues and preserves one example link per issue. See index.html and examples/firecrawl.md.
+
+### 2026-12-30 - 524f214
+
+Added a Markdown checklist for issue reviews with complete results and no signs of competing work. The checker now shows real examples in OmniDev and DevSwarm. Mobile layout checklists can use the screen widths in the issue. Verified the two live checks and clipboard flow across six viewport sizes. The Firecrawl Alexandria daily sample remains separate from these public GitHub checks (check.mjs, pick-card.mjs, contributions.mjs, test.mjs).
