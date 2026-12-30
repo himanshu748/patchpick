@@ -16,7 +16,7 @@ if (document.body.classList.contains('home')) {
 }
 
 // Share only normalized public references in URLs. Discard copied query strings.
-const form = document.querySelector('.checker');
+const form = document.querySelector('.checker:not(.finder)');
 if (form) {
   const ref = form.elements.ref;
   ref.addEventListener('input', () => ref.setCustomValidity(''));

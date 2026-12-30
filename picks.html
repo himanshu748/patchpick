@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your issue picks · Patchpick</title>
+<meta name="description" content="Find open issues that fit your GitHub contributions or preferred language. Compare recent activity and save a shortlist.">
+<meta property="og:title" content="Patchpick · Your issue picks">
+<meta property="og:description" content="Find open issues that fit your GitHub contributions or preferred language. Compare recent activity and save a shortlist.">
+<meta property="og:image" content="https://patchpick.vercel.app/landscape.webp">
+<link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="icon" href="mark.svg">
+<script defer src="site.js"></script></head>
+<body class="pickpage"><header><nav>
+<a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
+<div class="navlinks" id="navlinks">
+<a aria-current="page" href="picks.html">Find issues</a>
+<a href="check.html">Check issue</a>
+<a href="daily.html">Daily feed</a>
+<a href="radar.html">Issue radar</a>
+<a href="guide.html">How it works</a>
+</div><div class="navright"><a class="git" href="https://github.com/himanshu748/patchpick" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub</a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
+</nav></header>
+<main class="wrap matches">
+<div class="between pickHeading"><div><div class="eyelabel"><i></i> OPEN SOURCE DISCOVERY</div><h1>Find your next issue</h1></div><button id="savedPicks" aria-pressed="false">Saved (0)</button></div>
+<form id="searchPicks">
+  <label>GitHub username<input name="user" maxlength="40" autocapitalize="off" placeholder="e.g. octocat" spellcheck="false" autocomplete="off"></label>
+  <label>Language<select name="language"><option value="">From profile</option></select></label>
+  <label>Looking for<select name="mode"><option value="all">Best matches</option><option value="starter">Good first issues</option><option value="bounty">Bounty leads</option></select></label>
+  <button class="primary">Find issues</button>
+</form>
+<div class="helpLine"><span>Use a username or choose a language. Public GitHub data only.</span><a href="#demo">See example picks</a></div>
+<div id="progress" role="status"></div>
+<section id="results" aria-label="Recommendations"></section>
+<div class="bottomLinks"><a href="guide.html">How we rank and check issues →</a><a href="check.html">Already have an issue? Check it →</a></div>
+</main>
+<script type="module" src="picks.mjs"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>
+<div><a href="picks.html">Find issues</a><a href="check.html">Check an issue</a><a href="daily.html">Daily feed</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>

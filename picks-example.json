@@ -1,0 +1,169 @@
+{
+  "person": {
+    "owned": 39,
+    "prCount": 40,
+    "langs": [
+      {
+        "lang": "Python",
+        "count": 17
+      },
+      {
+        "lang": "JavaScript",
+        "count": 8
+      },
+      {
+        "lang": "TypeScript",
+        "count": 6
+      },
+      {
+        "lang": "HTML",
+        "count": 5
+      }
+    ]
+  },
+  "mode": "all",
+  "counts": {
+    "overlap": 0,
+    "interest": 2,
+    "incomplete": 1,
+    "withdrawn": 0,
+    "checked": 9,
+    "screened": 136
+  },
+  "scanned": {
+    "projects": 450,
+    "rewards": 54,
+    "community": 43,
+    "firecrawl": 28
+  },
+  "notes": [],
+  "picks": [
+    {
+      "repo": "srpadmanabhuni/agentest",
+      "key": "srpadmanabhuni/agentest#1746",
+      "number": 1746,
+      "title": "Tests: add a second-domain pass/fail trace pair for NT-009 (flight status response mapping)",
+      "updated": "2026-12-30T04:39:13Z",
+      "lang": "Python",
+      "source": "GitHub",
+      "via": "",
+      "starter": true,
+      "reasons": [
+        "Python is the primary language of 17 of the sampled repositories.",
+        "The project invites outside contributions on this issue."
+      ],
+      "reward": null,
+      "health": {
+        "closed": 20,
+        "merged": 20,
+        "threads": 24,
+        "teamThreads": 23,
+        "replyHours": null
+      },
+      "prsChecked": 43,
+      "discussion": 0
+    },
+    {
+      "repo": "Django-CRM/Django-CRM",
+      "key": "Django-CRM/Django-CRM#1121",
+      "number": 1121,
+      "title": "Second ticket is left unassigned when a new round-robin rule gets two at once",
+      "updated": "2026-12-30T04:39:27Z",
+      "lang": "Python",
+      "source": "GitHub",
+      "via": "",
+      "starter": false,
+      "reasons": [
+        "Python is the primary language of 17 of the sampled repositories.",
+        "The project invites outside contributions on this issue."
+      ],
+      "reward": null,
+      "health": {
+        "closed": 20,
+        "merged": 19,
+        "threads": 25,
+        "teamThreads": 0,
+        "replyHours": null
+      },
+      "prsChecked": 0,
+      "discussion": 1
+    },
+    {
+      "repo": "ssmurfgg04-gif/context-m",
+      "key": "ssmurfgg04-gif/context-m#7",
+      "number": 7,
+      "title": "docs(examples): add minimal stdio MCP smoke example",
+      "updated": "2026-12-30T04:38:43Z",
+      "lang": "Python",
+      "source": "GitHub",
+      "via": "",
+      "starter": true,
+      "reasons": [
+        "Python is the primary language of 17 of the sampled repositories.",
+        "The sampled projects also use the “mcp” topic.",
+        "The project invites outside contributions on this issue."
+      ],
+      "reward": null,
+      "health": {
+        "closed": 0,
+        "merged": 0,
+        "threads": 0,
+        "teamThreads": 0,
+        "replyHours": null
+      },
+      "prsChecked": 0,
+      "discussion": 0
+    },
+    {
+      "repo": "cnusrini/excipio",
+      "key": "cnusrini/excipio#11",
+      "number": 11,
+      "title": "performance: avoid full-product materialization and per-candidate queries in alternatives",
+      "updated": "2026-12-30T04:35:52Z",
+      "lang": "Python",
+      "source": "GitHub",
+      "via": "",
+      "starter": false,
+      "reasons": [
+        "Python is the primary language of 17 of the sampled repositories.",
+        "The project invites outside contributions on this issue."
+      ],
+      "reward": null,
+      "health": {
+        "closed": 1,
+        "merged": 1,
+        "threads": 1,
+        "teamThreads": 0,
+        "replyHours": null
+      },
+      "prsChecked": 0,
+      "discussion": 0
+    },
+    {
+      "repo": "microsoft/MLOS",
+      "key": "microsoft/MLOS#955",
+      "number": 955,
+      "title": "Feature: Add support for Optuna Optimizer",
+      "updated": "2026-12-30T04:40:30Z",
+      "lang": "Python",
+      "source": "GitHub",
+      "via": "",
+      "starter": false,
+      "reasons": [
+        "Python is the primary language of 17 of the sampled repositories.",
+        "The project invites outside contributions on this issue."
+      ],
+      "reward": null,
+      "health": {
+        "closed": 0,
+        "merged": 0,
+        "threads": 13,
+        "teamThreads": 11,
+        "replyHours": null
+      },
+      "prsChecked": 28,
+      "discussion": 1
+    }
+  ],
+  "at": "2026-12-30T04:44:07.910Z"
+}

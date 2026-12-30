@@ -7,21 +7,34 @@
 <meta property="og:description" content="Watch a short walkthrough of Patchpick and learn to interpret GitHub issue activity.">
 <meta property="og:image" content="https://patchpick.vercel.app/landscape.webp">
 <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="icon" href="mark.svg">
 <script defer src="site.js"></script></head>
 <body class="guide"><header><nav>
 <a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
 <div class="navlinks" id="navlinks">
+<a href="picks.html">Find issues</a>
+<a href="check.html">Check issue</a>
 <a href="daily.html">Daily feed</a>
 <a href="radar.html">Issue radar</a>
 <a aria-current="page" href="guide.html">How it works</a>
-<a href="report.html">Field report</a>
 </div><div class="navright"><a class="git" href="https://github.com/himanshu748/patchpick" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub</a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
 </nav></header>
 <main class="article">
-<div class="eyelabel">WALKTHROUGH &nbsp; / &nbsp; 32 SECONDS</div>
+<div class="eyelabel">DISCOVERY &amp; ISSUE CHECKS</div>
 <h1>How Patchpick works</h1>
-<p class="lead">Follow a real issue from its “good first issue” label to two open pull requests that already address it.</p>
+<p class="lead">Get up to five matches a day from your public GitHub work. You can also skip the profile and pick a language.</p>
+<div class="articleText">
+<h2>What shapes your shortlist</h2>
+<p>We count primary languages and topics across your 60 most recently pushed public repositories, excluding forks and archived projects. We also look at up to 40 recent pull requests you opened, giving extra weight to projects outside your own account where you have contributed. A language override narrows the search. If your profile has little history, try a language on its own.</p>
+<p>We search GitHub for open, unassigned issues, focusing on your top two languages, familiar repositories and beginner-friendly labels. We also check the daily Firecrawl Alexandria sample, a rotating set of projects from <a href="https://goodfirstissue.dev/">Good First Issue</a>, selected project guides, <a href="https://news.ycombinator.com/">Hacker News</a> discussions and <a href="https://github.com/krishi-shah/dailybugbounties">public bounty listings</a>. External mentions are checked against GitHub. Sources can be unavailable.</p>
+<h2>What gets filtered out</h2>
+<p>Language, prior pull requests, topic overlap, contributor labels, freshness and fewer comments help choose a candidate per repository. We take a closer look at up to nine. We check up to 100 timeline events and 50 recently updated open pull requests per project. We drop known overlaps, likely claims, withdrawn offers and issues where these checks fail. Indirect references, private work, older pull requests and claims in other languages can slip through.</p>
+<p>To rank the finalists we give extra weight to recent team participation, replies within 72 hours and merge history. A merge rate is the merged share of up to 20 recently updated closed pull requests from human accounts. Team activity counts discussions with an owner, member or collaborator among the last 50 repository comments, including pull requests. Reply time measures the first visible team comment by someone other than the issue author. Small samples and bot activity can skew these numbers. They cannot predict acceptance.</p>
+<p>A project member’s explicit bounty command or an identified platform bot’s listing carries more weight than a title. We link the evidence. An offer may change and we cannot confirm escrow, eligibility or payment. Confirm terms with the maintainers before working.</p>
+<h2>Your data and daily refresh</h2>
+<p>Your browser requests public data directly from GitHub. Patchpick keeps your latest successful search for the UTC day and your saved picks in this browser. Return to the same search to get a new batch each day. You can clear the search and remove saved picks. There are no account changes or automatic emails.</p>
+<a class="btn primary" href="picks.html">Find issues</a>
+<h2>Check an issue in 32 seconds</h2><p>See how two pull requests referenced the same unassigned Kestra issue.</p></div>
 <div class="film">
 <canvas id="movie" width="1280" height="720" aria-label="Captioned walkthrough of Kestra issue 24029. A text alternative follows."></canvas>
 <div class="controls"><button id="play">Play</button><input type="range" min="0" max="32" step=".01" value="0" aria-label="Video position"><span id="time">0:00 / 0:32</span><button id="full">Full screen</button></div>
@@ -36,6 +49,6 @@
 <p>If you find a bounty proposal, check whether a maintainer has approved its scope, amount and eligibility. A dollar amount in a title is only a lead.</p>
 <h2 id="limits">What the checker can miss</h2>
 <p>Each live check sends up to three public requests to GitHub. It examines up to 100 search results and 100 comments. An unlinked patch, a draft on a fork or a comment in another language can go unnoticed. English phrase matching can flag quotes and old comments. Confirm everything in the source thread.</p>
-<p>The <a href="radar.html">issue radar</a> uses a saved Firecrawl Alexandria sample. Live checks use GitHub directly. No account or API key is required. Only your saved issue references stay in browser storage.</p>
+<p>The <a href="radar.html">issue radar</a> uses a saved Firecrawl Alexandria sample. Live checks use GitHub directly. No account or API key is required. </p>
 <a href="check.html" class="btn primary">Check an issue</a></div></main><script type="module" src="player.mjs"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>
-<div><a href="check.html">Check an issue</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>
+<div><a href="picks.html">Find issues</a><a href="check.html">Check an issue</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>

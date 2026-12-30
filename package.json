@@ -6,7 +6,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "test": "node --test test.mjs server/test.mjs"
+    "test": "node --test test.mjs server/test.mjs discovery.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "2.6.1"

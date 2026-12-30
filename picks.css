@@ -1,0 +1,120 @@
+.navlinks{gap:clamp(14px,2.1vw,31px)}
+.home .pitch h1{font-size:clamp(64px,6.6vw,108px)}
+.finder{max-width:600px}
+.matches,.demo,.pickCard,.pickTop,.pickRepo,.track>div,#searchPicks label{min-width:0}
+.pickpage{background:linear-gradient(180deg,#edf7ff, #f8faff 490px)}
+.pickpage header{background:#ffffffaa}
+.matches{max-width:940px;margin:54px auto 92px;min-height:60vh}
+.pickHeading{margin-bottom:26px}
+.matches h1{font-size:clamp(34px,4vw,52px)}
+.pickHeading button,.pickTop button{white-space:nowrap;border-radius:10px;color:#1a478d}
+.pickpage button[aria-pressed=true]{background:#edf4ff;border-color:#91b2fa;color:#1547cf}
+#searchPicks{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;gap:12px;align-items:end;padding:22px;background:white;border:1px solid #d5e2ef;box-shadow:0 6px 28px #22396108;border-radius:18px}
+#searchPicks label{font-size:13px;font-weight:bold;color:#3d516e}
+#searchPicks input,#searchPicks select,#searchPicks button{display:block;width:100%;border-radius:10px;font-size:15px;height:46px;font-weight:600;padding:8px 12px}
+#searchPicks input,#searchPicks select{background:#f8fbff;border:1px solid #ccdae8;margin-top:6px;color:var(--ink)}
+#searchPicks button{padding-inline:22px}
+button:disabled{cursor:progress;opacity:.58}
+.helpLine,.bottomLinks,.pickTop,.pickRepo,.badges,.track,.pickActions,.funnel,.searchActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.helpLine,.bottomLinks,.pickTop{justify-content:space-between}
+.helpLine{font-size:13px;color:#475c74;margin:13px 4px 0}
+.bottomLinks{margin-top:34px;font-size:14px;font-weight:bold}
+#progress:not(:empty){margin:32px 0 14px;font-weight:700;color:#1642a2}
+.loadingBar{height:5px;background:linear-gradient(90deg,#b7d3fe,#1550ed,#b7d3fe);border-radius:5px;background-size:200%;animation:sweep 1.6s linear infinite}
+@keyframes sweep{to{background-position:200%}}
+#results{margin-top:32px}
+#results h2{font-size:clamp(25px,3vw,34px);overflow-wrap:anywhere;margin-bottom:9px}
+#results p{line-height:1.6}
+.notice,.summaryBox{padding:26px 28px;border-radius:18px;background:#eaf3ff;margin-bottom:18px}
+.notice a{font-weight:bold}
+.notice p{margin:10px 0}
+.summaryBox p,.notice{font-size:15px}
+.summaryBox .eyelabel{color:#2050a9}
+.funnel{margin:16px 0;font-size:14px}
+.funnel span{color:#7396bd}
+.searchActions{margin-top:17px;font-size:13px;color:#435773}
+.searchActions button{font-size:13px;padding:6px 12px}
+.searchActions span{margin-left:auto}
+.matches summary{cursor:pointer;font-size:14px;font-weight:700;color:#164fc4}
+.matches details p{font-size:14px;margin:10px 0}
+.pickCard{background:#fff;border-radius:19px;border:1px solid var(--edge);padding:28px;margin:20px 0;box-shadow:0 4px 20px #263b5505;overflow-wrap:anywhere}
+.pickRepo{flex-wrap:nowrap;gap:10px}
+.pickRepo b{color:#1d58ef;background:#eaf2ff;border-radius:7px;padding:7px;font:700 13px monospace}
+.pickRepo a{font-size:14px;font-weight:600;color:#465c78}
+.pickCard h3{font-size:clamp(20px,2.1vw,25px);letter-spacing:-.75px;line-height:1.34;margin:15px 0}
+.badges{gap:6px}
+.pill{font-size:12px;letter-spacing:.01em;font-weight:bold;background:#f0f3f6;color:#425979;border-radius:7px;padding:4px 9px}
+.pill.clear{color:#08624d;background:#e0f8ef}
+.pill.lang{background:#edf3ff;color:#184ebc}
+.pickCard .reason{font-size:16px;margin:18px 0;color:#384e6b;line-height:1.62}
+.track{padding:17px 0;border-top:1px solid #e2eaf3;border-bottom:1px solid #e2eaf3;margin:19px 0;display:grid;grid-template-columns:repeat(3,1fr);align-items:start}
+.track>div{display:grid;gap:3px}
+.track>div+div{border-left:1px solid #d8e3ed;padding-left:18px}
+.track small,.track span{font-size:13px;color:#506581}
+.track strong{font-size:19px;letter-spacing:-.7px}
+.pickCard .reward{font-size:14px;padding:14px 16px;border-radius:10px;background:#fff5df;color:#72441e;margin:14px 0}
+.pickActions{font-weight:700;font-size:14px;gap:20px}
+.pickActions details{margin-left:auto}
+.pickActions details[open]{width:100%;font-weight:400}
+.pickCard.mini{border:0;margin:0;box-shadow:none;border-radius:0}
+.mini h3{font-size:21px}
+.mini .track strong{font-size:16px}
+.mini .track>div+div{padding-left:10px}
+.mini .track small,.mini .track span{font-size:12px}
+.matchSteps{padding:0;list-style:none;counter-reset:steps}
+.matchSteps li{counter-increment:steps;position:relative;padding-left:44px;margin-top:23px}
+.matchSteps li:before{content:counter(steps);position:absolute;left:0;top:0;border-radius:10px;background:#eaf2ff;color:var(--blue);padding:4px 11px;font-weight:bold}
+.matchSteps strong{font-size:17px;color:var(--ink)}
+.matchSteps li p{margin:5px 0 0;font-size:15px;line-height:1.58}
+.introPicks .explain>.watch{margin:6px 0 0 44px}
+.secondary{border-top:1px solid var(--edge)}
+.secondary .checker{padding:6px;gap:8px;margin:18px auto}
+.secondary .checker svg{display:none}
+.secondary .checker input{padding-left:8px}
+.secondary .checker button{padding:12px 15px;font-size:14px}
+@media(max-width:970px){
+ .navlinks{gap:12px}.navlinks a{font-size:13px}
+ .pickCard{padding:21px}
+ .mini .track{gap:8px}
+ #searchPicks{grid-template-columns:1fr 1fr}
+ .pickTop{flex-wrap:nowrap}
+}
+@media(max-width:790px){
+ .navlinks{gap:0}.navlinks a{font-size:16px}
+ .home .pitch h1{font-size:clamp(38px,11.2vw,68px)}
+ .matches{margin-top:34px}
+ .pickHeading{flex-wrap:wrap;margin-bottom:17px}
+ .pickHeading button{padding:7px 10px}
+ .summaryBox,.notice,#searchPicks{padding:17px}
+ #searchPicks input,#searchPicks select{font-size:16px}
+ .searchActions span{width:100%}
+ .track>div+div{padding-left:10px}
+ .funnel{gap:7px}
+ .pickActions{gap:12px}
+}
+@media(max-width:550px){
+ .pickHeading h1{font-size:31px}
+ .pickHeading .eyelabel{font-size:10px}
+ #searchPicks label:first-child,#searchPicks button{grid-column:1/-1}
+ #searchPicks select{font-size:14px;padding:6px}
+ .pickCard{padding:16px}
+ .track,.mini .track{grid-template-columns:1fr;gap:9px}
+ .track>div,.track>div+div,.mini .track>div+div{border:0;padding:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+ .track small,.mini .track small{font-size:13px;margin-right:auto}
+ .track span,.mini .track span{font-size:12px}
+ .track strong,.mini .track strong{font-size:14px;letter-spacing:0}
+ .pickCard .reason{font-size:15px}
+ .pickRepo a{font-size:12px}
+ .pickTop button{font-size:12px;padding:6px 9px}
+ .pickActions .btn{padding:9px 11px}
+ .funnel span{display:none}
+ .funnel b{background:#ffffffb8;padding:5px 8px;border-radius:7px;font-size:12px}
+ .helpLine{gap:6px}
+ .bottomLinks{display:grid}
+ .mini .watch{font-size:14px}
+}
+@media(max-width:380px){
+ #searchPicks{grid-template-columns:1fr}
+ .pickActions details{margin-left:0}
+ .secondary .checker button{padding:9px}
+}

@@ -1,13 +1,25 @@
 # Patchpick
 
-[Check an issue](https://patchpick.vercel.app/) · [Watch the walkthrough](https://patchpick.vercel.app/guide.html) · [Open the radar](https://patchpick.vercel.app/radar.html) · [Read the field report](https://patchpick.vercel.app/report.html)
+[Find issues](https://patchpick.vercel.app/) · [Example picks](https://patchpick.vercel.app/picks.html#demo) · [Check an issue](https://patchpick.vercel.app/check.html) · [Watch the walkthrough](https://patchpick.vercel.app/guide.html) · [Open the radar](https://patchpick.vercel.app/radar.html) · [Read the field report](https://patchpick.vercel.app/report.html)
 
 ![Patchpick mountain observatory](landscape.webp)
 
 
-Check a public GitHub issue for duplicate work. This independent demo by Himanshu uses Firecrawl Alexandria for the issue sample and GitHub to check pull requests and comments.
+Find up to five open-source issues a day from a public GitHub username or preferred language. This independent project by Himanshu uses Firecrawl Alexandria for a daily source of candidates and GitHub to verify current work.
 
-## A one-minute demo
+## Daily discovery
+
+1. Enter a username or choose a language. Filter for starter issues or bounty leads if desired.
+2. Compare the reasons, recent merge samples and visible team participation. Open Evidence for source links and the limits of each check.
+3. Save issues locally. Use Recheck before claiming work. Open the same search on a new UTC day for a fresh batch.
+
+The browser queries public GitHub endpoints without a token. We sample 60 repositories and 40 authored pull requests. Search covers up to two leading languages, selected previous projects, community and project indexes, bounty leads and the Firecrawl repository. One candidate per repository enters a shortlist of up to nine. Each gets timeline and open PR checks. Ranking uses skill overlap, contribution history, freshness, starter labels, discussion, team response, recent merged PR share and reward evidence. Read [the methodology](https://patchpick.vercel.app/guide.html) for details. Search is sampled. Missing matches cannot prove an issue is available.
+
+Public API limits, search indexing and changes to third-party sources can reduce coverage. A new search may use up to six GitHub searches and several dozen API requests. Results and saved picks are stored in this browser. The browser sends the username to GitHub. The directory and Firecrawl functions only take fixed upstream queries. Daily results refresh when revisited. There is no background email. A bot listing or project team offer is evidence of a stated reward, with no guarantee of funding or payment.
+
+The directory caches links from [Good First Issue](https://goodfirstissue.dev/), [Hacker News via Algolia](https://hn.algolia.com/) and the non-security GitHub issue portion of [dailybugbounties](https://github.com/krishi-shah/dailybugbounties) for six hours. GitHub rechecks each selected external lead. Selected project guides supply repository references. The server skips failed sources and never uses user-provided URLs. The December example is a dated, sanitized search result, available separately from the live engine.
+
+## Explore the original field study
 
 1. Go to **Issue radar** and select **Unassigned**. Twenty issues in this sample have no assignee.
 2. Select **PR overlap**. Twelve of the twenty already had an open PR referencing them on 30 December 2026.
@@ -39,6 +51,9 @@ Open http://127.0.0.1:8080. Saved issues use local storage. CSV export reflects 
 
 | File | Purpose |
 | --- | --- |
+| discover.mjs and match.mjs | Public data discovery, candidate scoring, claim filtering and evidence rules |
+| api/directory.js and server/directory.mjs | Fixed public reference sources and cache policy |
+| picks.mjs and pick-card.mjs | Search controls, local results, save and recheck actions |
 | core.mjs | Shared normalization, exact reference checks, evidence rules and GitHub calls |
 | replay.mjs | Offline replay and optional Alexandria refresh |
 | check.mjs | Compares live GitHub results with the dated snapshot |
