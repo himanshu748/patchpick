@@ -12,6 +12,7 @@
 <body class="guide"><header><nav>
 <a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
 <div class="navlinks" id="navlinks">
+<a href="daily.html">Daily feed</a>
 <a href="radar.html">Issue radar</a>
 <a aria-current="page" href="guide.html">How it works</a>
 <a href="report.html">Field report</a>
@@ -25,7 +26,8 @@
 <canvas id="movie" width="1280" height="720" aria-label="Captioned walkthrough of Kestra issue 24029. A text alternative follows."></canvas>
 <div class="controls"><button id="play">Play</button><input type="range" min="0" max="32" step=".01" value="0" aria-label="Video position"><span id="time">0:00 / 0:32</span><button id="full">Full screen</button></div>
 </div>
-<div class="articleText"><h2>Start with the issue</h2>
+<div class="articleText"><h2>Browse recent work</h2><p>The <a href="daily.html">daily feed</a> uses Firecrawl Alexandria to fetch one page of recent open issues and pull requests from firecrawl/firecrawl. It checks for references within that page. Older pull requests can fall outside the sample. The update time on the page tells you when the sample was collected.</p>
+<h2>Start with the issue</h2>
 <p>Paste a public GitHub issue URL into the <a href="check.html">checker</a>. Patchpick reads the assignment and labels, searches open pull requests for exact references, and looks for signs of contributor interest in the comments.</p>
 <h2>Read the pull requests</h2>
 <p>On December 30, <a href="radar.html?issue=kestra-io%2Fkestra%2324029">Kestra #24029</a> had a “good first issue” label and no assignee. Both <a href="https://github.com/kestra-io/kestra/pull/24030">#24030</a> and <a href="https://github.com/kestra-io/kestra/pull/24112">#24112</a> referenced the same bug with spaces and special characters in file paths. Compare their changes and tests before offering a third fix.</p>

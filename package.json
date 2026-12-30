@@ -1,0 +1,14 @@
+{
+  "name": "patchpick",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test test.mjs server/test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.6.1"
+  }
+}

@@ -132,3 +132,14 @@ nav{height:68px;display:flex;width:91%}.brand{font-size:22px;gap:8px}.brand img{
 @media(min-width:1551px){.sky{min-height:calc(590px + 18vw)}}
 @media(min-width:790px) and (max-width:1050px){.sky{min-height:calc(553px + 17vw)}}
 @media(max-width:380px){.radar .bar select{font-size:12px;padding-left:5px}}
+.daily{max-width:970px;min-height:64vh}
+.feedinfo{padding:22px;background:#e9f1ff;border-radius:16px;font-size:15px}
+.feedinfo p{margin-top:6px}
+#dailyList article{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:22px}
+#dailyList article+article{border-top:1px solid var(--edge)}
+#dailyList article h2{font-size:18px;letter-spacing:-.4px;margin:7px 0}
+#dailyList article p{font-size:14px}
+#dailyList .meta{flex-wrap:wrap;gap:6px}
+#fresh .bar select{max-width:none;grid-column:1/-1}
+@media(max-width:1000px){.navlinks{gap:14px}nav{width:94%}.navlinks a{font-size:13px}}
+@media(max-width:790px){.navlinks a{font-size:16px}.daily .outline{display:inline-block;margin-top:12px}#dailyList article{display:block;padding:16px}}

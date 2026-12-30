@@ -40,7 +40,7 @@ test('HTML output treats titles as text',()=>{
  assert.ok(html.includes('&lt;example&gt; &amp; &quot;test&quot;'));
 });
 test('all pages reference existing local files',()=>{
- for(const file of ['index','radar','report','check','guide']){
+ for(const file of ['index','radar','report','check','guide','daily']){
   const html=readFileSync(file+'.html','utf8');
   for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
    const target=m[1].split(/[?#]/)[0];

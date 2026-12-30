@@ -20,7 +20,7 @@ Check a public GitHub issue for duplicate work. This independent demo by Himansh
 Use Node 20+ for the tests and the offline report. Any local static HTTP server works for the dashboard.
 
 ```sh
-node --test test.mjs
+npm test
 node replay.mjs
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
@@ -46,4 +46,14 @@ Open http://127.0.0.1:8080. Saved issues use local storage. CSV export reflects 
 | breakdown.mjs | Recomputes counts by repository for the report |
 | walkthrough.mjs and player.mjs | Captioned animation generated locally from a deterministic timeline |
 
-The static site needs no server functions, database or paid service to display the snapshot. Manrope is bundled under the SIL Open Font License in OFL-Manrope.txt. The landscape is AI-generated. This is an independent project with no affiliation to GitHub or Firecrawl.
+The saved study needs no server functions or paid service. Manrope is bundled under the SIL Open Font License in OFL-Manrope.txt. The landscape is AI-generated. This is an independent project with no affiliation to GitHub or Firecrawl.
+
+## Daily production feed
+
+[Daily feed](https://patchpick.vercel.app/daily.html) consumes /api/radar. The Vercel server calls Firecrawl Alexandria with a fixed github-com / repositories/issues query for up to 60 recent open items in firecrawl/firecrawl, including pull requests. PR matching uses this single page. Results can differ from the wider GitHub search on the checker. Historical counts in the field report remain frozen.
+
+- Configure a dedicated, credit-limited FIRECRAWL_API_KEY, a random CRON_SECRET of at least 16 characters, and a private Vercel Blob store providing BLOB_READ_WRITE_TOKEN. Keep these server-side. Redeploy after changing credentials.
+- The first read can initialize an empty store. After initialization, only an authorized daily Vercel cron job can refresh it. The schedule targets the 01:00 UTC hour. Private storage uses an ETag reservation before the call. Network failures keep the previous data and consume that day's slot.
+- One Firecrawl call per UTC day at most. Missing or unexpected cost receipts above five credits pause later updates. This check happens after the provider call. Use the provider's key-level quota for an absolute credit ceiling. No automatic purchase or retry is implemented. The separate local replay --refresh option uses its own credentials and does not use this quota.
+- The CDN caches the public response for 15 minutes. Older data is marked stale after 26 hours. The public API returns selected issue metadata only. Browser searches, saves and filters never choose what the server fetches.
+- Test with npm test. For a static local preview with no functions, the daily feed displays an unavailable notice. The original study, walkthrough and direct GitHub checks still work.

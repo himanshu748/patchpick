@@ -38,3 +38,21 @@ if (ref) {
 } else {
   box.innerHTML='<div class="diff"><h2>Try the Kestra example</h2><p>Issue #24029 had no assignee when we checked it in December. Two open pull requests mentioned it. Compare that record with GitHub today.</p><a href="radar.html?issue=kestra-io%2Fkestra%2324029">Open the saved example</a></div>';
 }
+
+// This shared server-side sample never accepts a user-supplied repo or issue number.
+if(ref) {
+  try {
+    const [repo,number]=parseIssue(ref);
+    if(repo.toLowerCase()==='firecrawl/firecrawl'){
+      const {readFeed}=await import('./daily.mjs');
+      const feed=await readFeed();
+      const record=feed.issues.find(i=>i.number===number);
+      if(record){
+        const info=document.createElement('div');
+        info.className='diff';
+        info.innerHTML='<span class="eyelabel">FIRECRAWL ALEXANDRIA · '+esc(feed.refreshedAt.slice(0,10))+'</span><p>The daily sample found '+record.prs.length+' matching open PRs among '+feed.pullRequestsScanned+' recently updated pull requests. The GitHub search covers a different set.</p><a href="daily.html">See the daily feed</a>';
+        box.append(info);
+      }
+    }
+  } catch { /* Independent live checks stay available during feed outages. */ }
+}
