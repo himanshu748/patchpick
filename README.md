@@ -105,7 +105,7 @@ To use your own backend, run `npx convex dev --once` to configure a development 
 | breakdown.mjs | Recomputes counts by repository for the report |
 | walkthrough.mjs and player.mjs | Captioned animation generated locally from a deterministic timeline |
 
-The saved study needs no server functions or paid service. Manrope is bundled under the SIL Open Font License in OFL-Manrope.txt. The landscape is AI-generated. This is an independent project with no affiliation to GitHub or Firecrawl.
+The saved study needs no server functions or paid service. The site bundles variable Latin fonts from Fontsource 6.0.1. Plus Jakarta Sans is used for headings, Geist for text and Geist Mono for issue labels. See OFL-Plus-Jakarta-Sans.txt and OFL-Geist.txt for the SIL Open Font Licenses. The landscape is AI-generated. This is an independent project with no affiliation to GitHub or Firecrawl.
 
 ## Daily production feed
 

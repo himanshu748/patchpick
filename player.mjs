@@ -5,7 +5,7 @@ const container=canvas.parentNode;
 const play=document.querySelector('#play'),scrub=container.querySelector('input'),time=document.querySelector('#time');
 const load=async src=>{ const image=new Image();image.src=src;await image.decode();return image; };
 play.disabled=true;
-const [landscape,mark]=await Promise.all([load('landscape.webp'),load('mark.svg'),document.fonts.load('700 30px Manrope')]);
+const [landscape,mark]=await Promise.all([load('landscape.webp'),load('mark.svg'),document.fonts.load('700 30px Geist'),document.fonts.load('700 48px "Plus Jakarta Sans"')]);
 let t=0,playing=false,base=0,id;
 function draw(){
  frame(ctx,t,landscape,mark);

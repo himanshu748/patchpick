@@ -8,7 +8,7 @@ export function frame(ctx,t,landscape,mark) {
    ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
  };
  const text=(s,x,y,size,color=ink,align='left',weight=700)=>{
-   ctx.textAlign=align;ctx.fillStyle=color;ctx.font=weight+' '+size+'px Manrope, sans-serif';
+   ctx.textAlign=align;ctx.fillStyle=color;ctx.font=weight+' '+size+(size>=42?'px "Plus Jakarta Sans", sans-serif':'px Geist, sans-serif');
    ctx.fillText(s,x,y);
  };
  const mid=(s,y,size,color=ink)=>text(s,640,y,size,color,'center');
