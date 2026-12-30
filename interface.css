@@ -243,3 +243,52 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.015em;color:#18
 #firecrawl .prExample + .prExample{margin-top:-5px}
 #firecrawl .prExample:hover{border-color:#88a9ec}
 @media(max-width:380px){#firecrawl .prExample{padding:11px}.prExample span{font-size:12px}}
+
+/* Product tour */
+html:has(#productTour[open]){overflow:hidden}
+#productTour{width:min(930px,94vw);max-width:94vw;max-height:92dvh;height:fit-content;margin:auto;padding:25px 32px 23px;border:0;border-radius:26px;background:white;box-shadow:0 32px 110px #00143154;overflow:auto;overscroll-behavior:contain;color:var(--ink)}
+#productTour::backdrop{background:#09204691;backdrop-filter:blur(5px)}
+#productTour [hidden]{display:none}
+.tourTop,.tourTop span,.tourNav,.tourRow,.tourFoot,.tourStages{display:flex;align-items:center}
+.tourTop,.tourRow,.tourFoot{justify-content:space-between}
+.tourTop span{font-size:21px;font-weight:790;letter-spacing:-.055em;gap:9px}
+#productTour button{font-size:14px;line-height:1.35;min-height:40px;font-weight:670;padding:8px 15px;cursor:pointer;border-radius:10px}
+#productTour .closeTour{font-size:24px;line-height:1;width:40px;padding:0;border:0;background:#f1f5fc}
+.tourNav{gap:4px;margin:18px 0 24px;border-radius:14px;background:#edf3fc;padding:5px}
+#productTour .tourNav button{border:1px solid transparent;background:transparent;color:#435779;flex:1}
+#productTour button[aria-pressed=true]{background:white;color:#124ddb;border-color:#ccdbf6;box-shadow:0 2px 4px #09264d12}
+#productTour button:hover:not([disabled]):not(.primary){color:#1743c0;background:#f8fbff}
+.tourBody{display:grid;grid-template-columns:42% 1fr;gap:4%;align-items:center}
+.tourLead{padding:12px 0}
+.tourBody small{font:600 12px/1.5 var(--mono);color:#2253be;letter-spacing:.04em}
+#productTour .tourTitle{font-size:clamp(32px,3.1vw,43px);line-height:1.08;letter-spacing:-.05em;margin:12px 0 16px}
+.tourLead p,.tourSheet p,.tourChecklist{font-size:16px;line-height:1.6;color:#39516c;margin:0}
+#productTour a,.tourJoin,.stageRead{display:inline-block;color:#184fc8;font-size:15px;font-weight:690;margin-top:17px}
+.tourCanvas{display:grid;place-items:center;padding:26px;min-height:389px;min-width:0;background:radial-gradient(#bed5f17a .9px,transparent 1px) 0 0/15px 15px,linear-gradient(135deg,#edf6ff,#cfe5ff);border-radius:19px}
+.tourSheet{box-shadow:0 12px 33px #00396617;animation:rise .22s ease-out;background:white;border:1px solid #cbdcf0;border-radius:16px;padding:22px;width:100%;overflow-wrap:anywhere}
+.tourSheet strong{display:block;font-size:21px;letter-spacing:-.035em;line-height:1.24;margin:6px 0}
+.tourSheet p,.tourChecklist{font-size:14px;line-height:1.48;margin-top:9px}
+.tourJoin{display:block;margin:14px 0;color:#087653}
+.tourRow,#productTour a.tourRow{display:flex;gap:8px;border-top:1px solid #e3ebf4;padding:12px 0 0;margin:12px 0 0;font-weight:600;font-size:14px}
+.tourRow b{color:#1253bb;white-space:nowrap}.tourRow .amber{color:#aa4c05}
+.tourChecklist{padding-left:21px}.tourChecklist li{margin:7px 0}.tourChecklist li::marker{font-weight:700;color:#1553db}
+.tourStages{display:grid;grid-template-columns:1fr 1fr;margin-top:17px;gap:6px}
+#productTour .tourStages button[aria-pressed=true],#productTour .tourCopy{background:#154ff2;color:white;border:1px solid #1653ee}
+#productTour .tourCopy{margin-top:9px}
+.tourCopied{font-size:13px;color:#036f54;margin-left:6px}
+.tourCopied textarea{width:100%;height:80px}
+.tourFoot{margin-top:20px}
+#productTour button:disabled{opacity:.4;cursor:default}
+#productTour .nextTour{min-width:108px}
+@media(max-width:760px){
+ #productTour{padding:14px;border-radius:18px;max-height:94dvh}
+ .tourTop span{font-size:18px}
+ .tourNav{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 14px;gap:2px}
+ #productTour .tourNav button,#productTour .tourStages button{padding:6px 4px;font-size:13px;min-height:34px}
+ .tourBody{display:block}.tourLead{padding:0 1px 14px}
+ #productTour .tourTitle{font-size:26px;margin:5px 0 7px}.tourLead p{font-size:14px;line-height:1.45}
+ .tourCanvas{padding:11px;min-height:0}.tourSheet{padding:14px}
+ .tourSheet strong{font-size:18px}.tourSheet p,.tourChecklist{font-size:13px}
+ #productTour a,.tourJoin,.stageRead{font-size:14px;margin-top:9px}
+ .tourFoot{margin-top:12px;position:sticky;bottom:-14px;padding:10px 0;background:white}
+}

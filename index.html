@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find GitHub issues worth your time · Patchpick</title>
-<meta name="description" content="Find GitHub issues that match your skills. Check for open pull requests and offers to help before you start coding. Built with Firecrawl Alexandria.">
+<meta name="description" content="Match GitHub issues to your past work, compare projects, check for existing fixes, plan your contribution and track changes. Built with Firecrawl Alexandria.">
 <meta property="og:title" content="Patchpick · Find an issue worth your time">
-<meta property="og:description" content="Find GitHub issues that match your skills. Check for open pull requests and offers to help before you start coding. Built with Firecrawl Alexandria.">
+<meta property="og:description" content="Match GitHub issues to your past work, compare projects, check for existing fixes, plan your contribution and track changes. Built with Firecrawl Alexandria.">
 <link rel="canonical" href="https://patchpick.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://patchpick.vercel.app/">
@@ -42,7 +42,7 @@
   <div class="launch">
     <a href="#firecrawl" class="built"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> Built with <strong>Firecrawl Alexandria</strong> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="m9 6 6 6-6 6"/></svg></a>
     <h1 id="heroTitle">Find an issue<br><em>worth your time.</em></h1>
-    <p id="modeHint">Find GitHub issues that match your past work. See if someone’s already working on a fix before you start.</p>
+    <p id="modeHint">Turn your GitHub history into a shortlist. Compare projects, check for existing fixes and track your work from first test to merged PR.</p>
     <div class="launchTools">
       <div role="group" aria-label="Search by" class="modes">
         <button type="button" data-mode="user" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>Username</button>
@@ -56,7 +56,7 @@
         <input name="ref" aria-label="GitHub issue URL or owner/repo#123" placeholder="Paste an issue URL" maxlength="250" autocomplete="off" spellcheck="false" autocapitalize="off" disabled hidden required>
         <button class="primary"><span>Find issues</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </form>
-      <div class="underSearch"><a href="#firecrawl"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>See a real example</a><span>No sign-in needed</span></div>
+      <div class="underSearch"><a id="openTour" href="guide.html" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>Take the product tour</a><span>No sign-in to explore</span></div>
     </div>
   </div>
 </section>
@@ -139,5 +139,60 @@
   <p>Patchpick checks up to 100 open pull request results and the first 100 comments. It can miss work in progress. Read the contribution guide and confirm any bounty with a maintainer.</p>
   <a href="guide.html#limits">See how Patchpick checks the evidence <span aria-hidden="true">→</span></a>
 </section>
-</main><script type="module" src="home.mjs"></script><script type="module" src="spotlights.mjs"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>
+</main>
+<dialog id="productTour" aria-label="Patchpick product tour">
+ <div class="tourTop"><span><img src="mark.svg" width="30" height="30" alt="">Patchpick</span><button type="button" class="closeTour" aria-label="Close tour">×</button></div>
+ <div class="tourNav" role="group" aria-label="Explore Patchpick"></div>
+ <div class="tourBody">
+  <div class="tourLead" aria-live="polite">
+   <small class="tourPosition"></small><h2 class="tourTitle"></h2><p class="tourDesc"></p><a class="tourGo"></a>
+  </div>
+  <div class="tourCanvas">
+   <div class="tourSheet" hidden>
+    <small>MERGED PR · LENSCHECK #106</small>
+    <strong>SETUP.md</strong><p>@himanshu748 updated a setup guide.</p>
+    <div class="tourJoin">↓ &nbsp; Documentation match</div>
+    <small>SITETAILOR #7</small><strong>Test the setup guide on Mac or Linux</strong>
+    <a href="https://github.com/AnkushSinghGandhi/lenscheck-semantic-reviewer/pull/106/files" target="_blank" rel="noopener">See the matching change ↗</a>
+   </div>
+   <div class="tourSheet" hidden>
+    <small>EXAMPLE SHORTLIST · 30 DEC</small><strong>Outside PRs merged</strong>
+    <div class="tourRow">agentest #1746<b>19 of 19</b></div>
+    <div class="tourRow">excipio #11<b>1 of 1</b></div>
+    <div class="tourRow">sitetailor #7<b>No sample</b></div>
+    <p>Counts cover the closed outside PRs in each sample.</p>
+   </div>
+   <div class="tourSheet" hidden>
+    <small>GITHUB CHECKS · 30 DEC</small><strong>sitetailor #7</strong>
+    <div class="tourRow">Saved shortlist<b>Unassigned</b></div>
+    <div class="tourRow">Later check<b class="amber">Assigned</b></div>
+    <p>Another issue looked available too. OmniDev #50 had no assignee, but a fix was up for review.</p>
+    <a href="check.html?ref=himanshu748%2Fomnidev%2350">Check OmniDev #50 →</a>
+   </div>
+   <div class="tourSheet" hidden>
+    <small>DEVSWARM #130</small><strong>Contribution checklist</strong>
+    <ol class="tourChecklist"></ol>
+    <button type="button" class="tourCopy">Copy checklist</button><span class="tourCopied" role="status"></span>
+   </div>
+   <div class="tourSheet" hidden>
+    <small>TRACKER PREVIEW · TRY A STAGE</small><strong>DevSwarm #130</strong>
+    <p>Show per-call duration and token counts on mobile trace rows</p>
+    <div class="tourStages" role="group" aria-label="Preview a progress update">
+     <button data-stage>Saved</button><button data-stage>Working</button><button data-stage>PR opened</button><button data-stage>Merged</button>
+    </div>
+    <b class="stageRead" aria-live="polite"></b><p>This example leaves your account and GitHub unchanged.</p>
+   </div>
+   <div class="tourSheet" hidden>
+    <small>EXPLORE PATCHPICK</small><strong>Choose a starting point</strong>
+    <a class="tourRow" href="today.html#follow">Watch up to six repos <b>→</b></a>
+    <a class="tourRow" href="daily.html">Firecrawl Alexandria feed <b>→</b></a>
+    <a class="tourRow" href="radar.html">Issue radar &amp; CSV export <b>→</b></a>
+    <a class="tourRow" href="report.html">Read the field report <b>→</b></a>
+   </div>
+  </div>
+ </div>
+ <div class="tourFoot"><button type="button" class="backTour">← Back</button><button type="button" class="nextTour primary">Next →</button></div>
+</dialog>
+<script type="module" src="tour.mjs"></script>
+<script type="module" src="home.mjs"></script><script type="module" src="spotlights.mjs"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>
 <div><a href="today.html">Today</a><a href="picks.html">Find issues</a><a href="check.html">Check an issue</a><a href="daily.html">Daily feed</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="tracker.html">Tracker</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>

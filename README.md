@@ -1,11 +1,13 @@
 # Patchpick
 
-[Today](https://patchpick.vercel.app/today.html) · [Find issues](https://patchpick.vercel.app/) · [Example picks](https://patchpick.vercel.app/picks.html#demo) · [Check an issue](https://patchpick.vercel.app/check.html) · [Watch the walkthrough](https://patchpick.vercel.app/guide.html) · [Open the radar](https://patchpick.vercel.app/radar.html) · [Read the field report](https://patchpick.vercel.app/report.html)
+[Product tour](https://patchpick.vercel.app/#tour) · [Today](https://patchpick.vercel.app/today.html) · [Find issues](https://patchpick.vercel.app/) · [Example picks](https://patchpick.vercel.app/picks.html#demo) · [Check an issue](https://patchpick.vercel.app/check.html) · [Watch the walkthrough](https://patchpick.vercel.app/guide.html) · [Open the radar](https://patchpick.vercel.app/radar.html) · [Read the field report](https://patchpick.vercel.app/report.html)
 
 ![Patchpick mountain observatory](landscape.webp)
 
 
-Find a GitHub issue that fits your skills. See if someone is already working on it before you start coding.
+Find issues that fit your GitHub history. Compare projects, check for work in progress, copy a contribution checklist and track your progress from a saved issue to a merged PR.
+
+[Take the six-step tour](https://patchpick.vercel.app/#tour) without an account. A merged [documentation PR](https://github.com/AnkushSinghGandhi/lenscheck-semantic-reviewer/pull/106/files) helped match a contributor to [a setup guide issue](https://github.com/Yagnik-Trivedi/sitetailor/issues/7). The saved shortlist showed it as unassigned. A later check on December 30 found an assignee. The tour also lets you copy a DevSwarm checklist, preview progress updates and explore the daily feed and CSV export. The preview never changes your account or GitHub.
 
 [Firecrawl #5926](https://github.com/firecrawl/firecrawl/issues/5926) was open and unassigned when we checked it. [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932) opened with “Closes #5926.” [PR #5992](https://github.com/firecrawl/firecrawl/pull/5992) opened with “Fixes #5926.” [Recheck the issue](https://patchpick.vercel.app/check.html?ref=firecrawl%2Ffirecrawl%235926) before writing a third fix.
 
