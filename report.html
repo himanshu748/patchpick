@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field report · Patchpick</title>
+<meta name="description" content="12 of 20 unassigned GitHub issues in a small sample already had linked work. Inspect the evidence and reproduce the counts.">
+<meta property="og:title" content="Patchpick · Field report">
+<meta property="og:description" content="12 of 20 unassigned GitHub issues in a small sample already had linked work. Inspect the evidence and reproduce the counts.">
+<meta property="og:image" content="https://patchpick.vercel.app/landscape.webp">
+<link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="icon" href="mark.svg">
+<script defer src="site.js"></script></head>
+<body class="report"><header><nav>
+<a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
+<div class="navlinks" id="navlinks">
+<a href="radar.html">Issue radar</a>
+<a href="guide.html">How it works</a>
+<a aria-current="page" href="report.html">Field report</a>
+</div><div class="navright"><a class="git" href="https://github.com/himanshu748/patchpick" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub</a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
+</nav></header>
+<main class="article">
+<div class="eyelabel">FIELD REPORT &nbsp; / &nbsp; 30 DEC 2026</div>
+<h1>Who’s working on the unassigned issues?</h1>
+<p class="lead">Of 20 unassigned issues in our sample, 12 already had at least one open pull request referencing them.</p>
+<section class="chart paper"><div class="between"><h2>What we found</h2><strong>41 issues</strong></div>
+<div class="blocks" aria-label="21 assigned, 12 unassigned with PR matches, 8 unassigned with no matching PR"><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="taken"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="found"></i><i class="other"></i><i class="other"></i><i class="other"></i><i class="other"></i><i class="other"></i><i class="other"></i><i class="other"></i><i class="other"></i></div>
+<a href="radar.html?filter=Assigned"><i class="taken"></i>Assigned, PR search skipped<b>21</b></a>
+<a href="radar.html?filter=PR%20overlap"><i class="found"></i>Unassigned with PR matches<b>12</b></a>
+<a href="radar.html?filter=No%20PR%20match"><i class="other"></i>Unassigned with no PR match<b>8</b></a>
+</section>
+<div class="articleText">
+<h2>Two fixes for one issue</h2><p>Fourteen distinct PRs referenced twelve issues. For example, <a href="radar.html?issue=kestra-io%2Fkestra%2324029">Kestra #24029</a> had two competing fixes. In <a href="radar.html?issue=kestra-io%2Fkestra%2323450">#23450</a>, one PR addressed a single validation message while another covered all three reported problems. A match can still leave room for work.</p>
+<h2>Seven bounty proposals already had a PR</h2><p>Eleven titles mentioned money or bounties. Seven of these issues were also among the twelve with PR matches. We kept the funding status unverified for all eleven. <a href="radar.html?filter=Bounty%20mentions">Inspect the proposals</a>.</p>
+<h2>How we collected the sample</h2><p>Eight Firecrawl Alexandria calls to <code>github-com / repositories/issues</code> queried six repositories. Four calls requested recent updates and four filtered for “good first issue”. Two filtered calls returned no issues. The provider excluded 62 pull request entries. We deduplicated 42 issue records by repository and number.</p>
+<div id="breakdown"></div>
+<p>We searched open PR titles and descriptions on GitHub for references to each unassigned issue and checked the returned links. We also recorded selected discussion links. These results describe this sample only. Repository selection, label conventions and timing all affect the counts.</p>
+<h2>Reproduce the counts</h2>
+<p>Clone the <a href="https://github.com/himanshu748/patchpick">public repository</a> and run the offline report with Node.js 20 or newer. No API keys are required for the saved data.</p>
+<pre>git clone https://github.com/himanshu748/patchpick
+cd patchpick
+node --test test.mjs
+node replay.mjs</pre>
+<p><a href="calls.json">Alexandria queries</a> · <a href="snapshot.json">Issue records</a> · <a href="evidence.json">Evidence links</a> · <a href="replay.mjs" download>Replay script</a></p>
+</div></main><script type="module" src="breakdown.mjs"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>
+<div><a href="check.html">Check an issue</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>

@@ -1,0 +1,66 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {classify,inspect,unique,normalize,parseIssue,references} from './core.mjs';
+const json=f=>JSON.parse(readFileSync(f+'.json'));
+const pages=json('snapshot'),proof=json('evidence'),all=unique(pages).map(i=>classify(i,proof[i.key]));
+test('reconcile sample counts',()=>{
+ assert.equal(json('calls').length,8);assert.equal(pages.flatMap(p=>p.issues).length,42);
+ assert.equal(pages.reduce((a,p)=>a+p.pull_requests_excluded,0),62);
+ assert.equal(all.length,41);assert.equal(all.filter(i=>!i.assignees).length,20);
+ assert.equal(all.filter(i=>i.prs.length).length,12);assert.equal(new Set(all.flatMap(i=>i.prs)).size,14);
+ assert.equal(all.filter(i=>i.bounty).length,11);assert.equal(all.filter(i=>i.bounty&&i.prs.length).length,7);
+});
+test('traceability and scope',()=>{for(const i of all){
+ assert.equal(!!i.ev,!i.assignees);
+ assert.ok(i.prs.every(u=>u.startsWith('https://github.com/'+i.repo+'/pull/')));
+ assert.ok(i.interest.every(u=>u.startsWith(i.source_url+'#issuecomment-')));
+}});
+const raw={html_url:'https://github.com/org/repo/issues/12',number:12,labels:[],assignees:[],title:'Title',comments:0,state:'open',locked:false,updated_at:'2026-12-29T00:00:00Z'};
+const row=normalize('org/repo',raw);
+test('exclude closed items and PRs',()=>assert.equal(unique([{repo:row.repo,issues:[{...raw,state:'closed'},{...raw,pull_request:{}},{...raw,is_pull_request:true}]}]).length,0));
+test('repo and number define identity',()=>assert.equal(unique(['org/repo','org/Repo','org/other'].map(repo=>({repo,issues:[raw]}))).length,2));
+test('missing assignees cannot silently count as free',()=>assert.throws(()=>normalize(row.repo,{...raw,assignees:null})));
+for(const [t,expected] of [['fix #12',true],['https://github.com/org/repo/issues/12.',true],['closes org/repo#12',true],['org/other#12',false],['#123',false],['ticket 12',false],['https://github.com/other/repo/issues/12',false]])test(t,()=>assert.equal(references(t,'org/repo',12),expected));
+test('parse supported issue links',()=>assert.deepEqual(parseIssue(raw.html_url+'#issuecomment-123'),['org/repo',12]));
+for(const t of ['https://example.com/org/repo/issues/12','org/repo#0','org/..#12','org/repo/pull/12'])test('reject '+t,()=>assert.throws(()=>parseIssue(t)));
+test('no evidence cannot count as clear',()=>assert.equal(classify(row).status,'Incomplete'));
+test('proposals never confer payment',()=>assert.equal(classify({...row,title:'$50 proposal'},{}).status,'Verify funding'));
+test('assignment wins over a reference',()=>assert.equal(classify({...row,assignees:1},{prs:['x']}).status,'Assigned'));
+test('partial search',async()=>assert.equal((await inspect(row.key,async p=>p.startsWith('search')?Promise.reject(Error()):p.includes('comments')?[]:raw)).status,'Incomplete'));
+test('pagination cap',async()=>assert.equal((await inspect(row.key,async p=>p.startsWith('search')?{items:[],total_count:110}:p.includes('comments')?[]:raw)).status,'Incomplete'));
+test('specific overlap',async()=>assert.deepEqual((await inspect(row.key,async p=>p.startsWith('search')?{items:[{number:34,body:'Fixes #12'},{number:35,title:'Other #123'}],total_count:2}:p.includes('comments')?[]:raw)).prs,['https://github.com/org/repo/pull/34']));
+test('interest',async()=>assert.equal((await inspect(row.key,async p=>p.startsWith('search')?{items:[],total_count:0}:p.includes('comments')?[{body:'The fix is ready',id:20}]:{...raw,comments:1})).status,'Interest'));
+test('reject PRs',async()=>await assert.rejects(inspect(row.key,async()=>({...raw,pull_request:{}}))));
+
+import {detail} from './details.mjs';
+import {existsSync} from 'node:fs';
+test('HTML output treats titles as text',()=>{
+ const html=detail(classify({...row,title:'<example> & "test"'},{prs:[],interest:[]}));
+ assert.ok(html.includes('&lt;example&gt; &amp; &quot;test&quot;'));
+});
+test('all pages reference existing local files',()=>{
+ for(const file of ['index','radar','report','check','guide']){
+  const html=readFileSync(file+'.html','utf8');
+  for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+   const target=m[1].split(/[?#]/)[0];
+   if(target&&!target.startsWith('https://')) assert.ok(existsSync(target),target);
+  }
+ }
+});
+test('report groups reconcile with unique records',()=>{
+ const unmatched=all.filter(i=>!i.assignees&&i.ev&&!i.ev.partial&&!i.prs.length);
+ assert.equal(unmatched.length,8);
+ assert.equal(all.filter(i=>i.assignees).length+all.filter(i=>i.prs.length).length+unmatched.length,41);
+});
+test('Kestra case study preserves both references',()=>{
+ const example=all.find(i=>i.key==='kestra-io/kestra#24029');
+ assert.deepEqual(example.prs.map(x=>x.split('/').pop()).sort(),['24030','24112']);
+});
+test('partial results show warnings alongside a positive reference',()=>{
+ const html=detail(classify(row,{partial:true,prs:['https://github.com/org/repo/pull/15']}),true);
+ assert.ok(html.includes('Partial results')&&html.includes('#15'));
+});
+test('pasted URL query and fragments are excluded from the reference',()=>{
+ assert.deepEqual(parseIssue(raw.html_url+'?ref=view#comment'),['org/repo',12]);
+});

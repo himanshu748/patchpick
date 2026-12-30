@@ -1,0 +1,725 @@
+[
+  {
+    "repo": "firecrawl/firecrawl",
+    "observed_at_ms": 1798601085344,
+    "pull_requests_excluded": 11,
+    "issues": [
+      {
+        "number": 6813,
+        "title": "[BOUNTY][Docs] Proposal by Panzerboy agent: Indonesian (Bahasa Indonesia) Go SDK README — US$50, awaiting maintainer confirmation",
+        "state": "open",
+        "updated_at": "2026-12-30T02:51:58Z",
+        "created_at": "2026-12-30T02:35:57Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 1,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6813",
+        "is_pull_request": false
+      },
+      {
+        "number": 6798,
+        "title": "[Bounty proposal: $100 USD] Python example: llms.txt consistency checker using Firecrawl Map",
+        "state": "open",
+        "updated_at": "2026-12-29T23:19:33Z",
+        "created_at": "2026-12-29T16:18:21Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 1,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6798",
+        "is_pull_request": false
+      },
+      {
+        "number": 6791,
+        "title": "[Bounty Proposal $100] TypeScript example: extract job listings from a careers page into structured JSON",
+        "state": "open",
+        "updated_at": "2026-12-29T22:10:04Z",
+        "created_at": "2026-12-29T10:31:21Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 1,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6791",
+        "is_pull_request": false
+      },
+      {
+        "number": 6804,
+        "title": "[BOUNTY][Docs] Spanish (es) contributing guide (CONTRIBUTING.es.md) — US$50 proposal",
+        "state": "open",
+        "updated_at": "2026-12-29T21:57:08Z",
+        "created_at": "2026-12-29T21:45:27Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 0,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6804",
+        "is_pull_request": false
+      },
+      {
+        "number": 6761,
+        "title": "[Bounty Proposal $100] Go SDK: runnable examples for scrape, crawl, map, search, and batch scrape (apps/go-sdk/examples)",
+        "state": "open",
+        "updated_at": "2026-12-29T21:57:02Z",
+        "created_at": "2026-12-28T14:38:41Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 3,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6761",
+        "is_pull_request": false
+      },
+      {
+        "number": 6783,
+        "title": "[Bounty Proposal $100] TypeScript example: turn an events page into a subscribable .ics calendar",
+        "state": "open",
+        "updated_at": "2026-12-29T21:48:13Z",
+        "created_at": "2026-12-29T07:11:36Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 1,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6783",
+        "is_pull_request": false
+      },
+      {
+        "number": 6772,
+        "title": "[Bounty Proposal $100] Python example: help-center FAQ pages to a validated Q&A JSONL dataset",
+        "state": "open",
+        "updated_at": "2026-12-29T21:46:34Z",
+        "created_at": "2026-12-29T01:18:37Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 2,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6772",
+        "is_pull_request": false
+      },
+      {
+        "number": 6780,
+        "title": "[Bounty Proposal $100] Python example: changelog watcher — scrape a releases page, diff vs snapshot, emit a Markdown digest",
+        "state": "open",
+        "updated_at": "2026-12-29T21:45:07Z",
+        "created_at": "2026-12-29T05:34:57Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 1,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6780",
+        "is_pull_request": false
+      },
+      {
+        "number": 6800,
+        "title": "[Bounty Proposal $100] Python example: crawl-to-RAG pipeline with chunking, SQLite FTS5 retrieval, and cited answers",
+        "state": "open",
+        "updated_at": "2026-12-29T21:03:46Z",
+        "created_at": "2026-12-29T19:46:40Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 1,
+        "source_url": "https://github.com/firecrawl/firecrawl/issues/6800",
+        "is_pull_request": false
+      }
+    ]
+  },
+  {
+    "repo": "kestra-io/kestra",
+    "observed_at_ms": 1798601085295,
+    "pull_requests_excluded": 16,
+    "issues": [
+      {
+        "number": 23791,
+        "title": "Every flow save still reads every flow with its source after #22727 (database load, not memory)",
+        "state": "open",
+        "updated_at": "2026-12-29T19:36:36Z",
+        "created_at": "2026-12-15T10:05:02Z",
+        "labels": [
+          "area/backend",
+          "kind/performance"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 5,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23791",
+        "is_pull_request": false
+      },
+      {
+        "number": 24120,
+        "title": "[Autocomplete] No suggestions for inputs, outputs and vars inside a function call or after an operator",
+        "state": "open",
+        "updated_at": "2026-12-29T19:16:12Z",
+        "created_at": "2026-12-22T21:41:02Z",
+        "labels": [
+          "area/frontend",
+          "good first issue"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 3,
+        "source_url": "https://github.com/kestra-io/kestra/issues/24120",
+        "is_pull_request": false
+      },
+      {
+        "number": 23071,
+        "title": "StatefulTriggerService swallows KV store errors and lets stateTtl expire hits that still match",
+        "state": "open",
+        "updated_at": "2026-12-29T16:33:30Z",
+        "created_at": "2026-11-24T10:28:38Z",
+        "labels": [
+          "area/backend",
+          "area/plugin"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 6,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23071",
+        "is_pull_request": false
+      },
+      {
+        "number": 23585,
+        "title": "[Repositories] MySQL sorts every row of a list before paging, so the sort index is never used",
+        "state": "open",
+        "updated_at": "2026-12-29T16:07:54Z",
+        "created_at": "2026-12-08T09:12:15Z",
+        "labels": [
+          "area/backend",
+          "kind/performance"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 5,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23585",
+        "is_pull_request": false
+      }
+    ]
+  },
+  {
+    "repo": "CapSoftware/Cap",
+    "observed_at_ms": 1798601085326,
+    "pull_requests_excluded": 18,
+    "issues": [
+      {
+        "number": 6504,
+        "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) CONTRIBUTING guide — US$75",
+        "state": "open",
+        "updated_at": "2026-12-30T01:35:38Z",
+        "created_at": "2026-12-27T13:02:04Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 8,
+        "source_url": "https://github.com/CapSoftware/Cap/issues/6504",
+        "is_pull_request": false
+      },
+      {
+        "number": 6570,
+        "title": "[Bounty Proposal][Docs] Simplified Chinese (zh-CN) CLI README (apps/cli/README.zh-CN.md) — US$50",
+        "state": "open",
+        "updated_at": "2026-12-29T21:43:20Z",
+        "created_at": "2026-12-29T03:21:35Z",
+        "labels": [],
+        "assignees": 0,
+        "locked": false,
+        "comments": 2,
+        "source_url": "https://github.com/CapSoftware/Cap/issues/6570",
+        "is_pull_request": false
+      }
+    ]
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "observed_at_ms": 1798601085436,
+    "pull_requests_excluded": 17,
+    "issues": [
+      {
+        "number": 10578,
+        "title": "Dependency Dashboard",
+        "state": "open",
+        "updated_at": "2026-12-30T01:45:46Z",
+        "created_at": "2024-03-25T17:34:22Z",
+        "labels": [
+          "internal"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 0,
+        "source_url": "https://github.com/astral-sh/ruff/issues/10578",
+        "is_pull_request": false
+      },
+      {
+        "number": 7401,
+        "title": "pydocstyle: Ignore matching functions",
+        "state": "open",
+        "updated_at": "2026-12-29T23:21:37Z",
+        "created_at": "2023-09-15T06:25:12Z",
+        "labels": [
+          "docstring",
+          "needs-decision"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 5,
+        "source_url": "https://github.com/astral-sh/ruff/issues/7401",
+        "is_pull_request": false
+      },
+      {
+        "number": 30533,
+        "title": "False-negative of `import-private-name` (PLC2701) related to import style",
+        "state": "open",
+        "updated_at": "2026-12-29T15:28:04Z",
+        "created_at": "2026-11-18T14:07:45Z",
+        "labels": [
+          "bug",
+          "rule",
+          "preview"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 2,
+        "source_url": "https://github.com/astral-sh/ruff/issues/30533",
+        "is_pull_request": false
+      }
+    ]
+  },
+  {
+    "repo": "kestra-io/kestra",
+    "observed_at_ms": 1798601114998,
+    "pull_requests_excluded": 0,
+    "issues": [
+      {
+        "number": 24120,
+        "title": "[Autocomplete] No suggestions for inputs, outputs and vars inside a function call or after an operator",
+        "state": "open",
+        "updated_at": "2026-12-29T19:16:12Z",
+        "created_at": "2026-12-22T21:41:02Z",
+        "labels": [
+          "area/frontend",
+          "good first issue"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 3,
+        "source_url": "https://github.com/kestra-io/kestra/issues/24120",
+        "is_pull_request": false
+      },
+      {
+        "number": 23249,
+        "title": "Dashboards, chart exports, and executions density timeline break OR filter groups and multi-value label filters",
+        "state": "open",
+        "updated_at": "2026-12-29T14:45:53Z",
+        "created_at": "2026-11-27T15:21:16Z",
+        "labels": [
+          "area/backend",
+          "area/frontend",
+          "good first issue"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 3,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23249",
+        "is_pull_request": false
+      },
+      {
+        "number": 23450,
+        "title": "[UX] Three errors a new user meets early show a regex, a Java class name, or a missing space",
+        "state": "open",
+        "updated_at": "2026-12-29T14:24:50Z",
+        "created_at": "2026-12-03T13:48:55Z",
+        "labels": [
+          "area/backend",
+          "area/frontend",
+          "good first issue"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 7,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23450",
+        "is_pull_request": false
+      },
+      {
+        "number": 989,
+        "title": "Investigate our usage of @PluginProperty(additionalProperties)",
+        "state": "open",
+        "updated_at": "2026-12-29T13:43:15Z",
+        "created_at": "2023-02-16T08:16:10Z",
+        "labels": [
+          "area/backend",
+          "kind/cooldown",
+          "good first issue"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 7,
+        "source_url": "https://github.com/kestra-io/kestra/issues/989",
+        "is_pull_request": false
+      },
+      {
+        "number": 24029,
+        "title": "read() fails on a namespace file with a space in its name, # reads another file",
+        "state": "open",
+        "updated_at": "2026-12-29T12:42:34Z",
+        "created_at": "2026-12-18T19:46:59Z",
+        "labels": [
+          "area/backend",
+          "good first issue"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 4,
+        "source_url": "https://github.com/kestra-io/kestra/issues/24029",
+        "is_pull_request": false
+      },
+      {
+        "number": 18439,
+        "title": "[Bash2.0][UI] News tab renders text and hover weird on screen resize",
+        "state": "open",
+        "updated_at": "2026-12-29T07:43:24Z",
+        "created_at": "2026-08-21T14:00:45Z",
+        "labels": [
+          "area/frontend",
+          "good first issue"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 10,
+        "source_url": "https://github.com/kestra-io/kestra/issues/18439",
+        "is_pull_request": false
+      },
+      {
+        "number": 24183,
+        "title": "KV expiration e2e spec times out when the edit drawer opens within 500 ms",
+        "state": "open",
+        "updated_at": "2026-12-28T13:50:27Z",
+        "created_at": "2026-12-24T16:27:57Z",
+        "labels": [
+          "area/frontend",
+          "good first issue",
+          "area/qa"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 2,
+        "source_url": "https://github.com/kestra-io/kestra/issues/24183",
+        "is_pull_request": false
+      },
+      {
+        "number": 23944,
+        "title": "Exporting selected flows downloads the unpublished draft, not the live flow",
+        "state": "open",
+        "updated_at": "2026-12-26T09:57:59Z",
+        "created_at": "2026-12-17T21:28:52Z",
+        "labels": [
+          "area/backend",
+          "good first issue"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 4,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23944",
+        "is_pull_request": false
+      },
+      {
+        "number": 24153,
+        "title": "[Playground] Values of inputs inside a FORM are lost on the next run",
+        "state": "open",
+        "updated_at": "2026-12-25T13:50:58Z",
+        "created_at": "2026-12-23T22:08:38Z",
+        "labels": [
+          "area/frontend",
+          "good first issue"
+        ],
+        "assignees": 0,
+        "locked": false,
+        "comments": 3,
+        "source_url": "https://github.com/kestra-io/kestra/issues/24153",
+        "is_pull_request": false
+      },
+      {
+        "number": 23064,
+        "title": "Loop fails when booleans or nested lists are passed as YAML values",
+        "state": "open",
+        "updated_at": "2026-12-24T18:37:29Z",
+        "created_at": "2026-11-24T08:30:42Z",
+        "labels": [
+          "area/backend",
+          "good first issue"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 7,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23064",
+        "is_pull_request": false
+      },
+      {
+        "number": 23604,
+        "title": "Flows search: fix spacing, alignment and link contrast of the \"flows matched\" line",
+        "state": "open",
+        "updated_at": "2026-12-24T12:21:24Z",
+        "created_at": "2026-12-08T14:18:16Z",
+        "labels": [
+          "area/frontend",
+          "good first issue"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 4,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23604",
+        "is_pull_request": false
+      },
+      {
+        "number": 23889,
+        "title": "[Bug]: MySQL batched PurgeLogs and PurgeMetrics run all batches inside a single transaction",
+        "state": "open",
+        "updated_at": "2026-12-21T18:04:25Z",
+        "created_at": "2026-12-16T18:33:55Z",
+        "labels": [
+          "area/backend",
+          "good first issue"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 6,
+        "source_url": "https://github.com/kestra-io/kestra/issues/23889",
+        "is_pull_request": false
+      }
+    ]
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "observed_at_ms": 1798601114610,
+    "pull_requests_excluded": 0,
+    "issues": []
+  },
+  {
+    "repo": "microsoft/vscode",
+    "observed_at_ms": 1798601114839,
+    "pull_requests_excluded": 0,
+    "issues": [
+      {
+        "number": 256854,
+        "title": "Review AsyncIterableObject usage: potential memory leaks and migration to AsyncIterableProducer",
+        "state": "open",
+        "updated_at": "2026-11-30T22:26:57Z",
+        "created_at": "2025-07-19T14:14:43Z",
+        "labels": [
+          "help wanted",
+          "freeze-slow-crash-leak",
+          "debt",
+          "good first issue",
+          "perf"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 39,
+        "source_url": "https://github.com/microsoft/vscode/issues/256854",
+        "is_pull_request": false
+      },
+      {
+        "number": 132085,
+        "title": "Editor hint in new file can't be reached by tabbing",
+        "state": "open",
+        "updated_at": "2026-11-23T08:10:48Z",
+        "created_at": "2021-09-01T22:06:34Z",
+        "labels": [
+          "bug",
+          "accessibility",
+          "good first issue",
+          "workbench-untitled-editors"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 21,
+        "source_url": "https://github.com/microsoft/vscode/issues/132085",
+        "is_pull_request": false
+      },
+      {
+        "number": 108757,
+        "title": "Git - Removing a folder from multi-root workspace does not remove repo",
+        "state": "open",
+        "updated_at": "2026-11-20T13:53:13Z",
+        "created_at": "2020-10-15T21:04:34Z",
+        "labels": [
+          "bug",
+          "help wanted",
+          "git",
+          "good first issue",
+          "team-low-hanging"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 15,
+        "source_url": "https://github.com/microsoft/vscode/issues/108757",
+        "is_pull_request": false
+      },
+      {
+        "number": 143956,
+        "title": "Better path presentation in quick open window",
+        "state": "open",
+        "updated_at": "2026-11-07T11:41:49Z",
+        "created_at": "2022-02-25T12:05:39Z",
+        "labels": [
+          "feature-request",
+          "good first issue",
+          "quick-open"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 22,
+        "source_url": "https://github.com/microsoft/vscode/issues/143956",
+        "is_pull_request": false
+      },
+      {
+        "number": 52210,
+        "title": "Add prompt to \"test on insiders\" to issue reporter",
+        "state": "open",
+        "updated_at": "2026-10-31T00:28:16Z",
+        "created_at": "2018-06-18T15:31:38Z",
+        "labels": [
+          "feature-request",
+          "good first issue",
+          "issue-reporter"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 15,
+        "source_url": "https://github.com/microsoft/vscode/issues/52210",
+        "is_pull_request": false
+      },
+      {
+        "number": 244138,
+        "title": "Disabled and enabled (workspace) extension Disable button dropdown contains both \"Disable\" and \"Disable (Workspace)\" items",
+        "state": "open",
+        "updated_at": "2026-10-18T18:20:23Z",
+        "created_at": "2025-03-20T16:57:02Z",
+        "labels": [
+          "bug",
+          "help wanted",
+          "good first issue",
+          "extensions"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 42,
+        "source_url": "https://github.com/microsoft/vscode/issues/244138",
+        "is_pull_request": false
+      },
+      {
+        "number": 231076,
+        "title": "VS Code is ignoring the environment setting for node js --max-old-space-size",
+        "state": "open",
+        "updated_at": "2026-09-01T07:09:44Z",
+        "created_at": "2024-10-11T01:44:04Z",
+        "labels": [
+          "bug",
+          "help wanted",
+          "good first issue",
+          "windows",
+          "terminal-process"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 11,
+        "source_url": "https://github.com/microsoft/vscode/issues/231076",
+        "is_pull_request": false
+      },
+      {
+        "number": 232381,
+        "title": "Go to symbol in workspace shortcut in Codespaces (browser) is CTRL-T.",
+        "state": "open",
+        "updated_at": "2026-09-01T07:09:36Z",
+        "created_at": "2024-10-28T03:01:10Z",
+        "labels": [
+          "help wanted",
+          "feature-request",
+          "good first issue",
+          "quick-open"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 33,
+        "source_url": "https://github.com/microsoft/vscode/issues/232381",
+        "is_pull_request": false
+      },
+      {
+        "number": 182795,
+        "title": "Simple browser will be opened multiple times with race",
+        "state": "open",
+        "updated_at": "2026-08-21T20:41:03Z",
+        "created_at": "2023-05-17T18:40:48Z",
+        "labels": [
+          "bug",
+          "help wanted",
+          "good first issue",
+          "webview"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 15,
+        "source_url": "https://github.com/microsoft/vscode/issues/182795",
+        "is_pull_request": false
+      },
+      {
+        "number": 151151,
+        "title": "Image stays broken when re-executing Markdown cell",
+        "state": "open",
+        "updated_at": "2026-08-21T14:47:01Z",
+        "created_at": "2022-05-30T11:07:49Z",
+        "labels": [
+          "bug",
+          "help wanted",
+          "good first issue",
+          "notebook"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 16,
+        "source_url": "https://github.com/microsoft/vscode/issues/151151",
+        "is_pull_request": false
+      },
+      {
+        "number": 141754,
+        "title": "Clone from Github doesn't rank org repos highly",
+        "state": "open",
+        "updated_at": "2026-06-25T10:11:02Z",
+        "created_at": "2022-01-28T19:15:48Z",
+        "labels": [
+          "bug",
+          "help wanted",
+          "good first issue",
+          "github"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 11,
+        "source_url": "https://github.com/microsoft/vscode/issues/141754",
+        "is_pull_request": false
+      },
+      {
+        "number": 107090,
+        "title": "Add selection to next Find match does not work with Regex Find Mode",
+        "state": "open",
+        "updated_at": "2026-04-16T15:13:15Z",
+        "created_at": "2020-09-20T04:27:57Z",
+        "labels": [
+          "bug",
+          "help wanted",
+          "good first issue",
+          "editor-find",
+          "editor-multicursor"
+        ],
+        "assignees": 1,
+        "locked": false,
+        "comments": 8,
+        "source_url": "https://github.com/microsoft/vscode/issues/107090",
+        "is_pull_request": false
+      }
+    ]
+  },
+  {
+    "repo": "pandas-dev/pandas",
+    "observed_at_ms": 1798601114617,
+    "pull_requests_excluded": 0,
+    "issues": []
+  }
+]

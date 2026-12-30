@@ -1,0 +1,102 @@
+[
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "firecrawl/firecrawl",
+      "per_page": 20,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false
+    }
+  },
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "kestra-io/kestra",
+      "per_page": 20,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false
+    }
+  },
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "CapSoftware/Cap",
+      "per_page": 20,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false
+    }
+  },
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "astral-sh/ruff",
+      "per_page": 20,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false
+    }
+  },
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "kestra-io/kestra",
+      "per_page": 12,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false,
+      "labels": [
+        "good first issue"
+      ]
+    }
+  },
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "astral-sh/ruff",
+      "per_page": 12,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false,
+      "labels": [
+        "good first issue"
+      ]
+    }
+  },
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "microsoft/vscode",
+      "per_page": 12,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false,
+      "labels": [
+        "good first issue"
+      ]
+    }
+  },
+  {
+    "provider": "github-com",
+    "capability": "repositories/issues",
+    "options": {
+      "repo": "pandas-dev/pandas",
+      "per_page": 12,
+      "sort": "updated",
+      "state": "open",
+      "include_pull_requests": false,
+      "labels": [
+        "good first issue"
+      ]
+    }
+  }
+]
