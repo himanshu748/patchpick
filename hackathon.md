@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-30T03:33:08Z
-- **Last updated:** 2026-12-30T14:46:38Z
+- **Last updated:** 2026-12-30T15:07:20Z
 
 ## Partner evidence
 
@@ -42,3 +42,7 @@ Linked the two open pull requests we found for Firecrawl #5926 and added a live 
 ### 2026-12-30 - 524f214
 
 Added a Markdown checklist for issue reviews with complete results and no signs of competing work. The checker now shows real examples in OmniDev and DevSwarm. Mobile layout checklists can use the screen widths in the issue. Verified the two live checks and clipboard flow across six viewport sizes. The Firecrawl Alexandria daily sample remains separate from these public GitHub checks (check.mjs, pick-card.mjs, contributions.mjs, test.mjs).
+
+### 2026-12-30 - 937eb04
+
+Added an [interactive product tour](https://patchpick.vercel.app/#tour) for profile matching, project comparisons, live checks, testing checklists, progress tracking and daily discovery. The tour traces a documentation match from Lenscheck #106 to SiteTailor #7 and shows how its assignment changed after the saved search. The DevSwarm example copies a checklist and previews progress without modifying an account. Tested at six viewport widths and verified the Issue radar CSV export.
