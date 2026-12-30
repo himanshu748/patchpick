@@ -1,6 +1,13 @@
 # Would you start work on Firecrawl #5926?
 
-[Issue #5926](https://github.com/firecrawl/firecrawl/issues/5926) proposed a sitemap switch for the CLI. Our sample of recent open pull requests returned no match. A wider GitHub search found [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932). Before writing code, I’d read that diff and ask which behavior still needs work.
+[Issue #5926](https://github.com/firecrawl/firecrawl/issues/5926) proposed a sitemap switch for the CLI. Our sample of recent open pull requests returned no match. A wider GitHub search found [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932). A [single-issue check](https://patchpick.vercel.app/check.html?ref=firecrawl%2Ffirecrawl%235926) later returned two open pull requests while the issue was unassigned.
+
+| Open pull request on December 30 | First line |
+| --- | --- |
+| [#5932](https://github.com/firecrawl/firecrawl/pull/5932) | “Closes #5926.” |
+| [#5992](https://github.com/firecrawl/firecrawl/pull/5992) | “Fixes #5926.” |
+
+The saved shortlist keeps one example link per issue. Both pull requests mention the same issue, so they count as one issue with a PR mention. Read both diffs and ask which behavior still needs work before opening another PR.
 
 [Explore the Firecrawl example](https://patchpick.vercel.app/#firecrawl) · [See the latest daily sample](https://patchpick.vercel.app/daily.html)
 

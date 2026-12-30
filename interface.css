@@ -240,5 +240,6 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.015em;color:#18
 #firecrawl .prExample{display:flex;align-items:center;justify-content:space-between;background:#f2f6ff;border:1px solid #d5e3ff;border-radius:12px;width:100%;margin:16px 0 12px;padding:13px 16px;gap:6px 14px;flex-wrap:wrap}
 .prExample q{color:var(--ink);font:600 clamp(14px,1.18vw,17px) var(--mono)}
 .prExample span{font-size:14px}
-.prExample:hover{border-color:#88a9ec}
+#firecrawl .prExample + .prExample{margin-top:-5px}
+#firecrawl .prExample:hover{border-color:#88a9ec}
 @media(max-width:380px){#firecrawl .prExample{padding:11px}.prExample span{font-size:12px}}

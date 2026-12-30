@@ -7,7 +7,7 @@
 
 Find a GitHub issue that fits your skills. See if someone is already working on it before you start coding.
 
-[Firecrawl issue #5926](https://github.com/firecrawl/firecrawl/issues/5926) was still open when [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932) proposed the fix. Its opening line was “Closes #5926.”
+[Firecrawl #5926](https://github.com/firecrawl/firecrawl/issues/5926) was open and unassigned when we checked it. [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932) opened with “Closes #5926.” [PR #5992](https://github.com/firecrawl/firecrawl/pull/5992) opened with “Fixes #5926.” [Recheck the issue](https://patchpick.vercel.app/check.html?ref=firecrawl%2Ffirecrawl%235926) before writing a third fix.
 
 Patchpick matches up to five issues to your GitHub history or preferred language. You can also paste a single issue URL to check assignments, pull requests and offers to help. Firecrawl Alexandria supplies daily issues and pull requests from the Firecrawl repository.
 
