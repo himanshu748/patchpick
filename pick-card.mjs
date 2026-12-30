@@ -1,7 +1,7 @@
 import {esc} from './details.mjs';
 import {repoPattern} from './core.mjs';
 export const dateText=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-export function card(o,rank,{mini=false,saved=false,example=false}={}){
+export function card(o,rank,{mini=false,saved=false,example=false,historical=false}={}){
   if(!repoPattern.test(o.repo)||!Number.isSafeInteger(o.number)||o.number<1)return '';
   const repo='https://github.com/'+o.repo,issue=repo+'/issues/'+o.number;
   const h=o.health;
@@ -14,7 +14,8 @@ export function card(o,rank,{mini=false,saved=false,example=false}={}){
   return '<article class="pickCard'+(mini?' mini':'')+'">'+
     '<div class="pickTop"><div class="pickRepo"><b>'+String(rank).padStart(2,'0')+'</b><a href="'+issue+'" target="_blank" rel="noopener noreferrer">'+esc(o.repo)+' #'+o.number+'</a></div>'+
     (mini?'':'<button type="button" data-bookmark="'+esc(o.key)+'" aria-pressed="'+saved+'">'+(saved?'✓ Saved':'+ Save')+'</button>')+'</div>'+
-    '<h3>'+esc(o.title)+'</h3><div class="badges">'+(o.lang?badge(o.lang,'lang'):'')+badge('Unassigned')+badge('No PR match found','clear')+(o.starter?badge('Good first issue','lang'):'')+'</div>'+
+    (historical&&o.checkedAt?'<div class="note">Saved check · '+dateText(o.checkedAt)+' UTC</div>':'')+
+    '<h3>'+esc(o.title)+'</h3><div class="badges">'+(o.lang?badge(o.lang,'lang'):'')+badge(historical?'Unassigned when checked':'Unassigned')+badge(historical?'No PR match at the time':'No PR match found',historical?'':'clear')+(o.starter?badge('Good first issue','lang'):'')+'</div>'+
     '<p class="reason"><b>'+(example?'Example fit':'Why it fits')+' · </b>'+esc(o.reasons.join(' '))+'</p>'+
     '<div class="track"><div><small>Merge rate</small><strong>'+rate+'</strong><span>'+(h.closed?h.merged+' of '+h.closed+' closed PRs':'No eligible PRs')+'</span></div>'+
     '<div><small>Team activity</small><strong>'+(h.threads?h.teamThreads+' of '+h.threads:'No sample')+'</strong><span>recent threads</span></div>'+

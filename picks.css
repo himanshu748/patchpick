@@ -118,3 +118,10 @@ button:disabled{cursor:progress;opacity:.58}
  .pickActions details{margin-left:0}
  .secondary .checker button{padding:9px}
 }
+#recent:not(:empty),.progressLine{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:13px}
+#recent:not(:empty){margin:16px 4px;color:var(--gray)}
+#recent a{padding:5px 10px;border-radius:8px;border:1px solid #c5d8ef;background:#fff;color:#174cba;font-weight:600;overflow-wrap:anywhere;max-width:100%}
+#clearRecent{margin-left:auto;background:none;color:#445e7d;border:none;font-size:13px;padding:6px}
+#clearRecent:hover{text-decoration:underline}
+.progressLine #progress:not(:empty){font-size:15px;margin:18px 0 0;flex:1;min-width:min(290px,100%)}
+#cancelSearch{padding:7px 11px;color:#344c67}

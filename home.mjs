@@ -9,5 +9,5 @@ form.addEventListener('submit',event=>{
   catch(error){field.setCustomValidity(error.message);field.reportValidity()}
 });
 fetch('picks-example.json').then(r=>r.json()).then(data=>{
-  document.querySelector('#onePick').innerHTML=card(data.picks[0],1,{mini:true,example:true});
+  document.querySelector('#onePick').innerHTML=card(data.picks[0],1,{mini:true,example:true,historical:true});
 }).catch(()=>{ /* the link remains usable */ });

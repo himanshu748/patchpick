@@ -62,6 +62,7 @@ const fake=async url=>{
  if(url==='/api/directory')return {};
  if(url==='/api/radar')return {status:'stale'};
  if(url.includes('/search/issues?'))return {items:Array.from({length:12},(_,n)=>({...row,assignees:[],repository_url:'https://api.github.com/repos/ref/r'+n,html_url:'https://github.com/ref/r'+n+'/issues/23'}))};
+ if(url.endsWith('/issues/23'))return {...row,assignees:[],html_url:url.replace('api.github.com/repos/','github.com/')};
  if(url.includes('/r0/issues/23/timeline'))return [{...note,body:'/claim'}];
  if(url.includes('pulls?state=open')&&url.includes('/r1/'))return [{title:'fix #23'}];
  return [];
@@ -75,9 +76,111 @@ test('repeated sources deduplicate and screen up to nine candidates to output fi
 });
 test('bounty filter never manufactures results and errors do not become free issues',async()=>{
  assert.equal((await discover({language:'Go',mode:'bounty',load:fake})).picks.length,0);
- assert.equal((await discover({language:'Go',load:async path=>{if(path.includes('/timeline'))throw Error();return fake(path)}})).picks.length,0);
+ await assert.rejects(discover({language:'Go',load:async path=>{if(path.includes('/timeline'))throw Error();return fake(path)}}),/failed/);
  await assert.rejects(discover({login:'wrong',load:async()=>{throw {status:404}}}),/username/);
 });
 test('render user-controlled strings as text',()=>{
  assert.doesNotMatch(card({...row,health:stats([],[],row,[]),title:'<svg onload=alert()>',reasons:['<img>'],via:'javascript:alert(1)'},1),/<svg|<img|javascript:/);
+});
+
+import {activeClaims,visibleText,held} from './signals.mjs';
+import {queue,retryTime,getJSON} from './requests.mjs';
+import {parseKey,historyEntries,remember,searchKey,validBatch,validPick} from './shortlist.mjs';
+import {readFileSync} from 'node:fs';
+test('quotes, fenced examples, inline code and hidden templates are not active claims',()=>{
+  const ticks=String.fromCharCode(96).repeat(3);
+  for(const body of [' > /claim','<!--\nI am working on this\n-->','    /attempt 23','~~~\n/claim\n~~~',ticks+'md\n/claim\n'+ticks,String.fromCharCode(96)+'/claim'+String.fromCharCode(96)]){
+    assert.equal(activeClaims([{...note,body}]).length,0,body);
+    assert.equal(funding(row,[{...note,body:body.replace('/claim','/bounty $50')}]),null);
+  }
+  assert.equal(visibleText('> /claim\nReal reply').trim(),'Real reply');
+});
+test('a release clears only the comment author’s own claim',()=>{
+  const one={...note,body:'/claim'},two={...note,id:123,user,body:"I'll take this"};
+  const release={...note,body:'I am stepping away'};
+  assert.deepEqual(activeClaims([one,two,release]),[two]);
+  assert.equal(activeClaims([one,release]).length,0);
+  assert.equal(activeClaims([release,one]).length,1);
+});
+test('reward wording is not proof, comment-only leads link to their source',()=>{
+  assert.equal(funding({...row,title:'Reward model training'},[]),null);
+  for(const body of ['Would we offer a bounty of $30?','Example offer\n/bounty $25','Bounty is approved for $40?']){
+    const f=funding(row,[{...note,body}]);
+    assert.equal(f.level,'mention');assert.equal(f.url,row.html_url+'#issuecomment-120');
+  }
+});
+test('status labels are normalized, independent assignment and lock events are preserved',()=>{
+  for(const x of ['status: in-progress','State / Blocked','wont_fix','has PR','needs-triage'])assert.ok(held([x]),x);
+  assert.equal(held(['good first issue','unassigned']),false);
+  assert.equal(screen(row,[{event:'assigned'},{event:'unlocked'}],[]).skip,'incomplete');
+  assert.equal(screen(row,[{event:'locked'},{event:'reopened'}],[]).skip,'incomplete');
+  assert.equal(screen(row,[{event:'locked'},{event:'unlocked'}],[]).skip,undefined);
+  assert.equal(screen(row,[{}],[]).skip,'incomplete');
+  assert.equal(screen(row,[],[null]).skip,'incomplete');
+});
+test('stale search hits are checked against the current issue before recommending',async()=>{
+  const variants=[{state:'closed'},{assignees:[user]},{labels:['in-progress']},{locked:true},{pull_request:{}},{html_url:'https://github.com/moved/new/issues/23'},{number:42},{labels:[null]}];
+  const out=await discover({language:'Python',now,load:async url=>{
+    const r=await fake(url),m=/ref\/r(\d+)\/issues\/23$/.exec(url);
+    return m?{...r,...variants[Number(m[1])%variants.length]}:r;
+  }});
+  assert.equal(out.picks.length,0);assert.equal(out.counts.checked,9);
+  assert.equal(out.counts.changed+out.counts.incomplete,9);
+});
+test('optional feeds fail independently, stale or malformed records do not stop discovery',async()=>{
+ const out=await discover({language:'Python',now,load:async url=>{
+   if(url==='/api/directory')return {rewards:'wrong',community:[null],projects:{length:1}};
+   if(url==='/api/radar')return {status:'ready',issues:[null],refreshedAt:'2025-01-02'};
+   return fake(url);
+ }});
+ assert.equal(out.picks.length,5);assert.equal(out.scanned.firecrawl,0);
+ assert.equal(out.scanned.rewards,0);assert.equal(out.scanned.community,0);
+});
+test('age, fresh assignments and hardware-only work affect eligibility',()=>{
+ const p=profile('test',[{language:'Python'}],[]);
+ assert.equal(fit({...row,updated_at:'2024-08-01'},p,'Python',now),null);
+ assert.equal(fit({...row,title:'Measure performance on a real board'},p,'Python',now),null);
+ assert.equal(eligible({...row,assignee:user},'test'),false);
+});
+test('time-limited request queue prevents bursts and drops cancelled work',async()=>{
+ const run=queue(2),hold=Promise.withResolvers(),control=new AbortController();
+ let active=0,max=0;
+ const job=async()=>{active++;max=Math.max(active,max);await hold.promise;active--};
+ const work=Array.from({length:6},()=>run(job));
+ const cancelled=run(()=>assert.fail('cancelled work ran'),control.signal);
+ control.abort();hold.resolve();await Promise.all(work);await assert.rejects(cancelled,{name:'AbortError'});
+ assert.equal(max,2);
+});
+test('user cancellation stops discovery without caching incomplete recommendations',async()=>{
+ const controller=new AbortController();let calls=0;controller.abort();
+ await assert.rejects(discover({language:'Go',signal:controller.signal,load:async()=>{calls++}}),{name:'AbortError'});
+ assert.equal(calls,0);
+});
+test('rate windows follow server retry and reset times and stop further traffic',async()=>{
+ assert.equal(retryTime(new Headers({'retry-after':'100'}),now),now+101000);
+ assert.equal(retryTime(new Headers({'x-ratelimit-remaining':'0','x-ratelimit-reset':String(now/1000+200)}),now),now+201000);
+ let hits=0;
+ const send=async()=>{hits++;return new Response(null,{status:429,headers:{'retry-after':'90'}})};
+ for(let i=0;i<2;i++)await assert.rejects(getJSON('https://api.github.com/repos/x/y',{send}),{status:429});
+ assert.equal(hits,1);
+ const local=await getJSON('/api/radar',{send:async()=>Response.json({ok:true})});
+ assert.equal(local.ok,true);
+});
+test('bounded history preserves distinct searches, rejects unrelated, expired or corrupt data',()=>{
+ const demo=JSON.parse(readFileSync('picks-example.json','utf8'));
+ assert.ok(validBatch(demo));assert.ok(validPick(demo.picks[0]));
+ assert.equal(validPick({...demo.picks[0],health:null}),false);
+ assert.equal(validBatch({...demo,notes:null}),false);
+ assert.equal(validBatch({...demo,counts:{...demo.counts,screened:'wrong'}}),false);
+ assert.equal(searchKey({login:' @me ',language:'C#'}),'user=me&language=C%23');
+ assert.throws(()=>parseKey('user=name&mode=nonsense'));
+ assert.throws(()=>parseKey('user=../other'));
+ let history=[];
+ for(const login of ['a','b','c','d'])history=remember(history,'user='+login,{...demo,person:{...demo.person,login}});
+ const t=Date.parse(demo.at)+1000;
+ assert.equal(historyEntries(history,t).length,3);
+ assert.equal(historyEntries(history[0],t).length,1);
+ assert.equal(historyEntries({...history[0],hash:'user=stranger'},t).length,0);
+ assert.equal(historyEntries(history,t+8*86400000).length,0);
+ assert.equal(historyEntries([{},null,{hash:'user=x',data:'test'}],t).length,0);
 });

@@ -1,7 +1,10 @@
+import {activeClaims,held} from './signals.mjs';
+import {getJSON} from './requests.mjs';
 // Shared by the browser, live GitHub checks and Node tests.
 export const repoPattern=/^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100}$/i;
 export function normalize(repo,i){
  if(!repoPattern.test(repo)||['.','..'].includes(repo.split('/')[1])||!Number.isSafeInteger(i.number)||i.number<1||typeof i.title!=='string')throw Error('Invalid GitHub issue');
+ if(i.labels?.some?.(l=>typeof l!=='string'&&typeof l?.name!=='string'))throw Error('Issue labels incomplete');
  const key=repo+'#'+i.number;
  const assignees=Array.isArray(i.assignees)?i.assignees.length:i.assignees;
  if(!Number.isInteger(assignees)||assignees<0||typeof i.locked!=='boolean'||!Array.isArray(i.labels)||!Number.isFinite(Date.parse(i.updated_at)))throw Error('Issue metadata incomplete');
@@ -18,7 +21,7 @@ export function unique(pages){
 }
 export function classify(i,ev){
  const bounty=/\bbount(?:y|ies)\b|\$\s*\d/i.test([i.title,...i.labels].join(' '));
- const hold=i.labels.some(l=>/^(internal|needs-decision|kind\/cooldown|wontfix|blocked)$/i.test(l));
+ const hold=held(i.labels);
  const prs=ev?.prs||[],interest=ev?.interest||[];
  const status=i.state!=='open'?'Closed':i.locked?'Locked':i.assignees?'Assigned':prs.length?'PR overlap':bounty?'Verify funding':interest.length?'Interest':hold?'On hold':!ev||ev.partial?'Incomplete':'Review';
  return {...i,bounty,hold,status,prs,interest,ev};
@@ -33,9 +36,8 @@ export function parseIssue(s){
  return [m[1],Number(m[2])];
 }
 export async function inspect(value,get=async path=>{
- const r=await fetch('https://api.github.com/'+path,{credentials:'omit',signal:AbortSignal.timeout(12000),cache:'no-store'});
- if(!r.ok)throw Error('GitHub returned '+r.status+'. Check the URL or try again later.');
- return r.json();
+ try{return await getJSON('https://api.github.com/'+path)}
+ catch(e){if(e.retryAt)throw e;throw Error(e.status?'GitHub returned '+e.status+'. Check the URL or try again later.':'GitHub could not be reached. Try again later.')}
 }){
  const [repo,n]=parseIssue(value),path='repos/'+repo+'/issues/'+n;
  const raw=await get(path);
@@ -45,7 +47,7 @@ export async function inspect(value,get=async path=>{
  const [p,c]=await Promise.allSettled([get('search/issues?per_page=100&q='+encodeURIComponent(query)),get(path+'/comments?per_page=100')]);
  const matches=p.value?.items,comments=c.value;
  const ev={prs:[],interest:[],partial:!Array.isArray(matches)||!Array.isArray(comments)||!!p.value?.incomplete_results||p.value?.total_count>matches?.length||comments?.length!==i.comments,reviewed:new Date().toISOString().slice(0,10)};
- for(const pr of matches||[])if(Number.isSafeInteger(pr.number)&&references((pr.title||'')+' '+(pr.body||''),repo,n))ev.prs.push('https://github.com/'+repo+'/pull/'+pr.number);
- for(const cm of comments||[])if(Number.isSafeInteger(cm.id)&&/(?:assign (?:this to )?me|(?:i['’]d like to|can i|i (?:am|will)|i['’]m) (?:work|take|contribut)|fix is ready|opened a pr|submitted a pr)/i.test(cm.body||''))ev.interest.push(i.source_url+'#issuecomment-'+cm.id);
+ for(const pr of Array.isArray(matches)?matches:[])if(Number.isSafeInteger(pr?.number)&&references((pr.title||'')+' '+(pr.body||''),repo,n))ev.prs.push('https://github.com/'+repo+'/pull/'+pr.number);
+ for(const cm of activeClaims(Array.isArray(comments)?comments:[]))if(Number.isSafeInteger(cm.id))ev.interest.push(i.source_url+'#issuecomment-'+cm.id);
  return classify(i,ev);
 }

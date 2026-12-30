@@ -15,7 +15,7 @@ Find up to five open-source issues a day from a public GitHub username or prefer
 
 The browser queries public GitHub endpoints without a token. We sample 60 repositories and 40 authored pull requests. Search covers up to two leading languages, selected previous projects, community and project indexes, bounty leads and the Firecrawl repository. One candidate per repository enters a shortlist of up to nine. Each gets timeline and open PR checks. Ranking uses skill overlap, contribution history, freshness, starter labels, discussion, team response, recent merged PR share and reward evidence. Read [the methodology](https://patchpick.vercel.app/guide.html) for details. Search is sampled. Missing matches cannot prove an issue is available.
 
-Public API limits, search indexing and changes to third-party sources can reduce coverage. A new search may use up to six GitHub searches and several dozen API requests. Results and saved picks are stored in this browser. The browser sends the username to GitHub. The directory and Firecrawl functions only take fixed upstream queries. Daily results refresh when revisited. There is no background email. A bot listing or project team offer is evidence of a stated reward, with no guarantee of funding or payment.
+Public API limits, search indexing and changes to third-party sources can reduce coverage. A new search may use up to six GitHub searches and several dozen API requests. The client limits GitHub concurrency to three, respects rate reset times, and cancels superseded requests. It stores up to three recent searches and separate bookmarks in the browser. Same-day results can be reused, and a failed refresh can show a labeled earlier batch for that exact search for up to seven days. Clearing history leaves bookmarks intact. The browser sends the username to GitHub. The directory and Firecrawl functions only take fixed upstream queries. Daily results refresh when revisited. There is no background email. A bot listing or project team offer is evidence of a stated reward, with no guarantee of funding or payment.
 
 The directory caches links from [Good First Issue](https://goodfirstissue.dev/), [Hacker News via Algolia](https://hn.algolia.com/) and the non-security GitHub issue portion of [dailybugbounties](https://github.com/krishi-shah/dailybugbounties) for six hours. GitHub rechecks each selected external lead. Selected project guides supply repository references. The server skips failed sources and never uses user-provided URLs. The December example is a dated, sanitized search result, available separately from the live engine.
 
@@ -51,6 +51,7 @@ Open http://127.0.0.1:8080. Saved issues use local storage. CSV export reflects 
 
 | File | Purpose |
 | --- | --- |
+| requests.mjs, signals.mjs and shortlist.mjs | Request scheduling and cooldowns, claim parsing and local history validation |
 | discover.mjs and match.mjs | Public data discovery, candidate scoring, claim filtering and evidence rules |
 | api/directory.js and server/directory.mjs | Fixed public reference sources and cache policy |
 | picks.mjs and pick-card.mjs | Search controls, local results, save and recheck actions |
