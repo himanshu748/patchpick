@@ -290,8 +290,8 @@ async function change(element,action){
     status('');await refresh();
     if(client!==current)return;
     feedback(action==='Read'?'Marked as read':action==='Remove'?'Removed from tracker':'Progress saved');
-  }catch{
-    if(client===current){render();status('Couldn’t confirm the update. Check your progress after reconnecting.')}
+  }catch(err){
+    if(client===current){render();status(typeof err.data==='string'?err.data:'Couldn’t confirm the update. Check your progress after reconnecting.')}
   }finally{element.disabled=false;writing.delete(key)}
 }
 $('records').onchange=e=>change(e.target,e.target.value);

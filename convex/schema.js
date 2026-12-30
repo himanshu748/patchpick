@@ -8,7 +8,10 @@ export const observation=v.object({
 const event=v.object({at:v.number(),message:v.string(),pr:v.optional(v.number())});
 
 export default defineSchema({
-  users:defineTable({}),
+  users:defineTable({
+    publicHandle:v.optional(v.string()),github:v.optional(v.string()),verifiedEmail:v.optional(v.string()),
+    alertsSince:v.optional(v.number()),writes:v.optional(v.array(v.number()))
+  }),
   checks:defineTable({
     key:v.string(),due:v.number(),attempt:v.optional(v.number()),checked:v.optional(v.number()),
     failed:v.optional(v.boolean()),snapshot:v.optional(observation),events:v.array(event)

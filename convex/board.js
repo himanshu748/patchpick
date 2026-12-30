@@ -1,15 +1,11 @@
-import {getAuthUserId} from '@convex-dev/auth/server';
+import {owner,charge} from './account.js';
+import {anyApi} from 'convex/server';
 import {queryGeneric as query,mutationGeneric as mutation,internalMutationGeneric as internalMutation} from 'convex/server';
 import {ConvexError,v} from 'convex/values';
 import {parseIssue} from '../core.mjs';
 import {stage,observation} from './schema.js';
 
 const example='firecrawl/firecrawl#6774';
-async function owner(ctx){
-  const user=await getAuthUserId(ctx);
-  if(!user)throw new ConvexError('Sign in to open your tracker.');
-  return user;
-}
 function normalize(key){
   try {
     if(key.length>250)throw Error();
@@ -42,6 +38,7 @@ export const add=mutation({args:{key:v.string()},handler:async(ctx,args)=>{
   const list=await ctx.db.query('watches').withIndex('owner_key',q=>q.eq('owner',user)).take(12);
   if(list.length>=12)throw new ConvexError('Remove an issue before tracking another. The limit is 12.');
   const now=Date.now();
+  await charge(ctx,user);
   await ensure(ctx,key);
   await ctx.db.insert('watches',{key,owner:user,stage:'Saved',seen:now,history:[{at:now,message:'Saved'}]});
   return true;
@@ -51,6 +48,7 @@ export const change=mutation({args:{key:v.string(),action:v.union(stage,v.litera
   key=normalize(key);
   const row=await personal(ctx,user,key);
   if(!row)throw new ConvexError('This issue is no longer in your tracker.');
+  await charge(ctx,user);
   if(action==='Remove'){
     await ctx.db.delete(row._id);
     if(key!==example && !await ctx.db.query('watches').withIndex('key',q=>q.eq('key',key)).first()){
@@ -83,5 +81,9 @@ export const finish=internalMutation({args:{id:v.id('checks'),attempt:v.number()
     attempt:undefined,checked:now,failed:false,snapshot:next,due:now+(next.state==='closed'?24:3)*3600000,
     events:[...changes.map(change=>({...change,at:now})),...row.events].slice(0,24)
   });
+  const notices=changes.filter(c=>c.message==='Assignee added'||c.pr!==undefined);
+  if(next&&notices.length&&process.env.RESEND_API_KEY&&process.env.PATCHPICK_FROM){
+    await ctx.scheduler.runAfter(0,anyApi.mail.page,{key:row.key,at:now,changes:notices.slice(0,24),cursor:null});
+  }
   return true;
 }});

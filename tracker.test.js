@@ -9,7 +9,7 @@ import * as auth from './convex/auth.js';
 import {registerCore,sessionIdentity} from '@convex-dev/auth/test';
 import {registerPassword} from '@convex-dev/auth/components/password/test';
 import {registerUsername} from '@convex-dev/auth/components/username/test';
-const {createTest:instance,api,internal}=defineTestApp({schema}).defineModules({board,auth});
+const {createTest:instance,api,internal}=defineTestApp({schema}).defineModules({board,auth,account,mail});
 function createTest(){
   const t=instance();
   registerCore(t);registerPassword(t);registerUsername(t);
@@ -159,4 +159,57 @@ it('recovers from a dropped read without retrying cancellations',async()=>{
  const control=new AbortController();
  const stop=transport(async()=>{control.abort();throw new TypeError('Offline')},async()=>{throw Error('unexpected retry')});
  await expect(stop('https://example.convex.cloud/api/query',{signal:control.signal})).rejects.toThrow('Offline');
+});
+
+import * as account from './convex/account.js';
+import * as mail from './convex/mail.js';
+import {vi} from 'vitest';
+it('keeps remembered public handles private and removable, with no email by default',async()=>{
+  const t=createTest(),a=await identity(t),b=await identity(t,'guest');
+  await a.mutation(api.account.remember,{handle:'pioneer'});
+  expect((await a.query(api.account.profile,{})).publicHandle).toBe('pioneer');
+  expect((await b.query(api.account.profile,{})).publicHandle).toBeNull();
+  await expect(a.mutation(api.account.alerts,{enabled:true})).rejects.toThrow(/unavailable/);
+  await a.mutation(api.account.remember,{handle:''});
+  expect((await a.query(api.account.profile,{})).publicHandle).toBeNull();
+});
+it('enforces a per-account write window and recovers after one minute',async()=>{
+  const t=createTest(),a=await identity(t),b=await identity(t,'guest');
+  vi.useFakeTimers({toFake:['Date']});
+  try{
+    for(let i=0;i<30;i++)await a.mutation(api.account.remember,{handle:'user'+i});
+    await expect(a.mutation(api.board.add,{key})).rejects.toThrow(/paused/);
+    expect(await b.mutation(api.board.add,{key})).toBe(true);
+    vi.setSystemTime(Date.now()+61000);
+    expect(await a.mutation(api.board.add,{key})).toBe(true);
+  }finally{vi.useRealTimers()}
+});
+it('requires opt-in and a verified, unchanged address at delivery time',async()=>{
+  vi.stubEnv('RESEND_API_KEY','fixture');
+  vi.stubEnv('PATCHPICK_FROM','test@example.org');
+  try{
+    const t=createTest(),a=await identity(t);
+    const userId=(await t.run(ctx=>ctx.db.query('users').first()))._id;
+    const sync=(email,emailVerified)=>t.mutation(internal.auth.syncGithubUser,{userId,method:{name:'github',profile:{id:'22',login:'reader',email,emailVerified}}});
+    await sync('first@example.org',false);
+    await expect(a.mutation(api.account.alerts,{enabled:true})).rejects.toThrow(/unavailable/);
+    await sync('first@example.org',true);
+    await a.mutation(api.board.add,{key});
+    const watch=(await t.run(ctx=>ctx.db.query('watches').first()))._id;
+    const recipient=()=>t.query(internal.mail.recipient,{watch,key,at:Date.now()+10});
+    expect(await recipient()).toBeNull();
+    await a.mutation(api.account.alerts,{enabled:true});
+    expect(await recipient()).toBe('first@example.org');
+    const profile=await a.query(api.account.profile,{});
+    expect(JSON.stringify(profile)).not.toContain('@');
+    expect(profile.enabled).toBe(true);
+    await sync('second@example.org',true);
+    expect(await recipient()).toBeNull();
+    await a.mutation(api.account.alerts,{enabled:true});
+    await a.mutation(api.account.alerts,{enabled:false});
+    expect(await recipient()).toBeNull();
+    await a.mutation(api.account.alerts,{enabled:true});
+    await a.mutation(api.board.change,{key,action:'Remove'});
+    expect(await recipient()).toBeNull();
+  }finally{vi.unstubAllEnvs()}
 });
