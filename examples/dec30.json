@@ -1,0 +1,136 @@
+{
+  "provider": "Firecrawl Alexandria",
+  "repo": "firecrawl/firecrawl",
+  "refreshedAt": "2026-12-30T04:23:29.814Z",
+  "pullRequestsScanned": 32,
+  "issues": [
+    {
+      "key": "firecrawl/firecrawl#6815",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6758",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6673",
+      "prs": [
+        6814
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6813",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6798",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6791",
+      "prs": [
+        6810
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6804",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6761",
+      "prs": [
+        6809
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6783",
+      "prs": [
+        6807
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6772",
+      "prs": [
+        6806
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6780",
+      "prs": [
+        6803
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6800",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6801",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6794",
+      "prs": [
+        6796
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6730",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6749",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6753",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6670",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6694",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6775",
+      "prs": [
+        6779
+      ]
+    },
+    {
+      "key": "firecrawl/firecrawl#6748",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6774",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6770",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6769",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#5926",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#5930",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#4235",
+      "prs": []
+    },
+    {
+      "key": "firecrawl/firecrawl#6767",
+      "prs": []
+    }
+  ]
+}

@@ -7,6 +7,8 @@
 
 Find up to five open-source issues a day from a public GitHub username or preferred language. This independent project by Himanshu uses Firecrawl Alexandria for a daily source of candidates and GitHub to verify current work.
 
+[Interactive Firecrawl example](https://patchpick.vercel.app/#firecrawl) · [Developer walkthrough with a zero-credit replay](examples/firecrawl.md)
+
 ## Try it in a minute
 
 1. [Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo). Open the evidence behind the eight exclusions. A mention can be incidental.
@@ -78,7 +80,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 
 Open http://127.0.0.1:8080. CSV export reflects current filters. The static server uses dated fallbacks for Vercel routes. The tracker connects to the public deployment by default.
 
-To use your own backend, run `npx convex dev --once` to configure a development project and deploy its functions. Replace the public deployment URL in `tracker/client.js` with your development URL and rebuild. For production use `npx convex deploy` and build against your production URL. Keep deployment credentials outside the frontend. The tracker uses unauthenticated public GitHub endpoints on the server. The separate Vercel feed setup is below.
+To use your own backend, run `npx convex dev --once` to configure a development project and deploy its functions. Replace the public deployment URL in `tracker-url.mjs` with your development URL and rebuild. For production use `npx convex deploy` and build against your production URL. Keep deployment credentials outside the frontend. The tracker uses unauthenticated public GitHub endpoints on the server. The separate Vercel feed setup is below.
 
 ## Reproduction and limits
 

@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-30T03:33:08Z
-- **Last updated:** 2026-12-30T06:57:04Z
+- **Last updated:** 2026-12-30T07:09:03Z
 
 ## Partner evidence
 
@@ -27,6 +27,10 @@
 
 Built the issue radar, daily Firecrawl feed and profile matcher. Added file-level evidence from merged PRs and a replay of nine Firecrawl candidates. Visitors can try the shortlist without a login and inspect the original GitHub links (`server/feed.mjs`, `work-sample.mjs`, `firecrawl-example.json`, `index.html`).
 
-### 2026-12-30 - working tree
+### 2026-12-30 - bb6e00d
 
 Added an optional account for tracking public issues on multiple devices. The first successful check establishes a baseline. Later runs surface changes and retain earlier PR evidence if a search is incomplete. Added owner-scoped queries and mutations, a scheduled Node action, a public example and tests for isolation, sync and change detection (`convex/board.js`, `convex/scan.js`, `monitor.mjs`, `tracker/client.js`, `tracker.test.js`).
+
+### 2026-12-30 - working tree
+
+Added a public interactive walkthrough with eight GitHub evidence links, a separate Convex background observation and a reproducible comparison of the Alexandria sample with the broader GitHub check (`proof.mjs`, `examples/firecrawl.md`, `examples/compare.mjs`).

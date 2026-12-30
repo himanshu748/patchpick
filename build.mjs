@@ -7,5 +7,5 @@ const data=['calls.json','evidence.json','snapshot.json','daily-sample.json','pi
 const tools=['benchmark.mjs','replay.mjs','build.mjs','test.mjs','monitor.mjs'];
 for(const file of await readdir('.')){
   if(tools.includes(file)||file.endsWith('.test.mjs'))continue;
-  if(data.includes(file)||/\.(?:html|css|mjs|woff|webp|svg)$/.test(file))await copyFile(file,'public/'+file);
+  if(data.includes(file)||/\.(?:html|css|mjs|woff|webp|jpg|svg)$/.test(file))await copyFile(file,'public/'+file);
 }

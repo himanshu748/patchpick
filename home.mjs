@@ -53,3 +53,6 @@ fetch('picks-example.json').then(r=>r.json()).then(data=>{
   }
   show(0);
 }).catch(()=>{ /* the link remains usable */ });
+
+import {mountProof} from './proof.mjs';
+fetch('firecrawl-example.json').then(r=>r.json()).then(mountProof).catch(()=>{ /* Keep the static replay link. */ });

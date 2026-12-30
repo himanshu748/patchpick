@@ -3,7 +3,7 @@ import {AuthClient,defaultStorage} from '@convex-dev/auth/browser';
 import {parseIssue} from '../core.mjs';
 import {esc} from '../details.mjs';
 
-const url='https://qualified-akita-812.convex.cloud';
+import {trackerURL as url} from '../tracker-url.mjs';
 const $=id=>document.getElementById(id);
 const http=new ConvexHttpClient(url,{logger:false});
 const session=new AuthClient({

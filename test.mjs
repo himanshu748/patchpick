@@ -64,3 +64,30 @@ test('partial results show warnings alongside a positive reference',()=>{
 test('pasted URL query and fragments are excluded from the reference',()=>{
  assert.deepEqual(parseIssue(raw.html_url+'?ref=view#comment'),['org/repo',12]);
 });
+
+import {groups,lastCheck} from './proof.mjs';
+test('Firecrawl walkthrough covers nine distinct candidates with eight source links',()=>{
+ const data=json('firecrawl-example');
+ const {overlap,interest,picks}=groups(data);
+ assert.equal(overlap.length,4);assert.equal(interest.length,4);
+ assert.equal(picks[0].key,'firecrawl/firecrawl#6774');
+ assert.ok(data.exclusions.every(x=>x.topic?.length>0));
+});
+test('the example rejects mismatched comment links, partial checks and duplicate candidates',()=>{
+ const data=json('firecrawl-example');
+ data.partial=true;assert.throws(()=>groups(data));
+ data.partial=false;
+ data.exclusions[0].reference=data.exclusions[4].reference;
+ assert.throws(()=>groups(data));
+ data.exclusions[0]=data.exclusions[4];
+ assert.throws(()=>groups(data));
+});
+test('the latest check is separate from the original decision',()=>{
+ const key='firecrawl/firecrawl#6774';
+ const row={key,checked:Date.now(),snapshot:{state:'closed',assigned:true,prs:[15]}};
+ assert.match(lastCheck(row,key),/Closed · Assigned · 1 PR mention$/);
+ assert.match(lastCheck(row,'another/repo#1'),/unavailable/);
+ row.failed=true;row.snapshot.partial=true;
+ assert.match(lastCheck(row,key),/Last successful check.*PR check incomplete/);
+ assert.match(lastCheck(null,key),/unavailable/);
+});

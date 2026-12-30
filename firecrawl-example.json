@@ -4,42 +4,50 @@
     {
       "key": "firecrawl/firecrawl#4235",
       "reason": "interest",
-      "reference": "https://github.com/firecrawl/firecrawl/issues/4235#issuecomment-8162516844"
+      "reference": "https://github.com/firecrawl/firecrawl/issues/4235#issuecomment-8162516844",
+      "topic": "Usage by API key"
     },
     {
       "key": "firecrawl/firecrawl#5926",
       "reason": "overlap",
-      "reference": "https://github.com/firecrawl/firecrawl/pull/5932"
+      "reference": "https://github.com/firecrawl/firecrawl/pull/5932",
+      "topic": "CLI sitemap controls"
     },
     {
       "key": "firecrawl/firecrawl#5930",
       "reason": "overlap",
-      "reference": "https://github.com/firecrawl/firecrawl/pull/5933"
+      "reference": "https://github.com/firecrawl/firecrawl/pull/5933",
+      "topic": "PDF scan warnings"
     },
     {
       "key": "firecrawl/firecrawl#6670",
       "reason": "overlap",
-      "reference": "https://github.com/firecrawl/firecrawl/pull/6715"
+      "reference": "https://github.com/firecrawl/firecrawl/pull/6715",
+      "topic": "Grant extraction in JavaScript"
     },
     {
       "key": "firecrawl/firecrawl#6749",
       "reason": "interest",
-      "reference": "https://github.com/firecrawl/firecrawl/issues/6749#issuecomment-8156758681"
+      "reference": "https://github.com/firecrawl/firecrawl/issues/6749#issuecomment-8156758681",
+      "topic": "Batch scrape to SQLite"
     },
     {
       "key": "firecrawl/firecrawl#6758",
       "reason": "interest",
-      "reference": "https://github.com/firecrawl/firecrawl/issues/6758#issuecomment-8156854797"
+      "reference": "https://github.com/firecrawl/firecrawl/issues/6758#issuecomment-8156854797",
+      "topic": "Blog to RSS in TypeScript"
     },
     {
       "key": "firecrawl/firecrawl#6798",
       "reason": "overlap",
-      "reference": "https://github.com/firecrawl/firecrawl/pull/6821"
+      "reference": "https://github.com/firecrawl/firecrawl/pull/6821",
+      "topic": "llms.txt consistency checker"
     },
     {
       "key": "firecrawl/firecrawl#6800",
       "reason": "interest",
-      "reference": "https://github.com/firecrawl/firecrawl/issues/6800#issuecomment-8199809822"
+      "reference": "https://github.com/firecrawl/firecrawl/issues/6800#issuecomment-8199809822",
+      "topic": "Crawl to RAG in Python"
     }
   ],
   "checkedCurrent": true,

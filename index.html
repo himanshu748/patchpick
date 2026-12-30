@@ -5,7 +5,15 @@
 <meta name="description" content="Find GitHub issues that fit the code you write. Check who’s working on them and get a plan for your first commit.">
 <meta property="og:title" content="Patchpick · Find your next open-source contribution">
 <meta property="og:description" content="Find GitHub issues that fit the code you write. Check who’s working on them and get a plan for your first commit.">
-<meta property="og:image" content="https://patchpick.vercel.app/station.webp">
+<link rel="canonical" href="https://patchpick.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://patchpick.vercel.app/">
+<meta property="og:image" content="https://patchpick.vercel.app/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patchpick checks nine Firecrawl issues, leaving one to investigate after finding four PR mentions and four signs of interest.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://patchpick.vercel.app/preview.jpg">
 <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="stylesheet" href="interface.css"><link rel="icon" href="mark.svg">
 <script defer src="site.js"></script></head>
@@ -31,7 +39,7 @@
     <i class="transmit"></i>
   </div>
   <div class="launch">
-    <a href="picks.html#firecrawl-demo" class="built"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> Built with Firecrawl Alexandria <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a href="#firecrawl" class="built"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> Built with Firecrawl Alexandria <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="m9 6 6 6-6 6"/></svg></a>
     <h1 id="heroTitle">Find your next<br><em>contribution.</em></h1>
     <p>Get up to five issues matched to your GitHub history. Spot competing pull requests before you write any code.</p>
     <div class="launchTools">
@@ -47,18 +55,21 @@
         <input name="ref" aria-label="GitHub issue URL or owner/repo#123" placeholder="Paste an issue URL" maxlength="250" autocomplete="off" spellcheck="false" autocapitalize="off" disabled hidden required>
         <button class="primary"><span>Find issues</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </form>
-      <div class="underSearch"><a href="#try"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>Try an example</a><span>Search without signing in</span></div>
+      <div class="underSearch"><a href="#firecrawl"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4Z"/></svg>See 9 checks</a><span>Search without signing in</span></div>
     </div>
   </div>
 </section>
-<section class="caseStudy wrap" aria-label="Saved Firecrawl example">
+<section id="firecrawl" class="caseStudy wrap" aria-label="Saved Firecrawl example">
   <div><span class="eyelabel"><svg width="17" height="19" viewBox="0 0 16 18" aria-hidden="true"><path fill="#ff6529" d="M6 0h3v3h2v3h2V5h1v3h2v6h-2v2h-3v2H5v-2H2v-2H0V8h2V6h2v3h1V5h2V3H6Z"/><path fill="#ffcf57" d="M7 9h2v3h2v4H9v2H6v-2H5v-4h2z"/></svg> FIRECRAWL REPOSITORY</span>
   <h2>9 issues. 1 to explore.</h2>
-  <a href="picks.html#firecrawl-demo">Replay the checks <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-  <div class="trail">
-    <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p>Four issues had pull request references. Four more had volunteers in the comments. That left one worth a closer look.</p>
-    <small>Saved search · 30 Dec 2026</small>
+  <p>Firecrawl Alexandria returned 28 open issues. We checked nine on GitHub. Four had PR mentions and four others had signs of interest in the thread.</p>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <small>Saved search · 30 Dec 2026 · firecrawl/firecrawl</small>
+  <div class="proofLinks"><a href="picks.html#mode=firecrawl">Try today’s feed →</a><a href="https://github.com/himanshu748/patchpick/blob/main/examples/firecrawl.md">How we checked ↗</a></div>
+  </div>
+  <div class="proofCard">
+    <div id="signalTabs" role="group" aria-label="Explore the nine checks" hidden></div>
+    <div id="signalBody" aria-live="polite"><p>See the eight exclusions and the issue that made the shortlist.</p><a href="picks.html#firecrawl-demo">Replay the checks →</a></div>
   </div>
 </section>
 <section class="demo wrap introPicks" id="try" aria-labelledby="findTitle">

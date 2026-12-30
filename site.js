@@ -77,7 +77,7 @@ if (navigator.vibrate && matchMedia('(any-pointer:coarse)').matches) {
   reduced.addEventListener('change',paint);
   document.querySelector('.end>div')?.append(control);
   document.addEventListener('click',e=>{
-    const button=e.target.closest('[data-mode],[data-select],[data-issue],#options button,[data-view]');
+    const button=e.target.closest('[data-mode],[data-select],[data-issue],#options button,[data-view],[data-signal]');
     if(button && button.getAttribute('aria-pressed')!=='true')tap(7);
   },true);
 }

@@ -189,3 +189,40 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.02em;color:#182
 .cloudLink p{color:#dbe9ff}
 .cloudLink:hover{background:#123779}
 @media(min-width:791px) and (max-width:1100px){nav .navlinks{gap:clamp(10px,1.5vw,18px)}nav .navlinks a,.navMore summary{font-size:14px}}
+
+/* Inspect the references in the saved Firecrawl example. */
+#firecrawl{scroll-margin-top:30px;grid-template-columns: .9fr 1.12fr;gap:6%}
+#firecrawl .marks{margin:24px 0 9px;max-width:420px}
+#firecrawl .marks i{height:7px}
+#firecrawl .marks i:nth-child(-n+4){background:#4277f2}
+.proofLinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:20px}
+.proofLinks a+a{color:#304d6b}
+.proofCard{border:1px solid #d7e4f3;border-radius:22px;background:linear-gradient(165deg,#f1f7ff,#fff 56%);padding:13px;box-shadow:0 12px 38px #17375a0c;min-width:0}
+#signalTabs:not([hidden]){display:grid;grid-template-columns:1.28fr 1fr 1fr;gap:4px;background:#e6effa;border-radius:13px;padding:4px}
+#signalTabs button{padding:10px 0;border-radius:10px;background:none;border:1px solid transparent;color:#395473;font-size:14px}
+#signalTabs button:hover{color:var(--blue)}
+#signalTabs button[aria-pressed=true]{background:white;border-color:#dbe5f0;box-shadow:0 2px 5px #0d366711;color:#114ccf}
+#signalBody{padding:20px 13px 10px;min-height:276px}
+#signalBody h3{font-size:22px;letter-spacing:-.04em;line-height:1.25;margin:10px 0}
+#signalBody p{font-size:15px;line-height:1.48;margin:9px 0}
+.shortTag{color:#007657;font-size:13px;font-weight:700}
+.lastReading{font-size:13px;background:#f1f6fb;border-radius:9px;line-height:1.55;color:#334f70;padding:9px 12px;margin-top:14px}
+#signalBody .proofLinks{margin-top:15px}
+.sourceRows>div{display:flex;gap:13px;justify-content:space-between;align-items:center;border-bottom:1px solid #e0eaf6;min-height:50px;padding:6px 0}
+.sourceRows a:first-child{color:var(--ink);font-size:14px}
+.sourceRows a span{color:#536c86;font-size:12px;font-variant-numeric:tabular-nums}
+.sourceRows a:last-child{white-space:nowrap;font-size:13px}
+.sourceRows small{display:block;margin-top:13px}
+@media(prefers-reduced-motion:no-preference){#signalBody>div{animation:rise .24s var(--ease)}}
+@media(max-width:900px){#firecrawl{grid-template-columns:minmax(0,1fr);gap:24px;max-width:620px}}
+@media(max-width:520px){
+ .proofCard{padding:7px;border-radius:17px}
+ #signalTabs button{font-size:clamp(11px,3.2vw,14px);letter-spacing:-.025em}
+ #signalBody{padding:16px 9px 10px;min-height:305px}
+ #signalBody h3{font-size:20px}
+ .sourceRows a:first-child{display:block;font-size:13px}
+ .sourceRows a span{display:block}
+ .sourceRows>div{min-height:54px}
+ .sourceRows a:last-child{font-size:12px}
+ #firecrawl .proofLinks a{font-size:14px}
+}
