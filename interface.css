@@ -49,7 +49,7 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.015em;color:#18
 .built{padding:6px 10px 6px 12px;gap:8px;font-size:13px;font-weight:700;border:1px solid #bbd7ea;border-radius:30px;color:#264564;width:max-content;background:#ffffffab;box-shadow:0 2px 3px #192c4205}
 .built:hover{text-decoration:none;background:white;transform:translateY(-1px)}
 .built svg:last-child{width:15px}
-.launch h1{font-size:clamp(56px,6.25vw,91px);font-weight:765;line-height:1.055;letter-spacing:-.046em;word-spacing:.025em;margin:21px 0 20px}
+.launch h1{font-size:clamp(51px,5.68vw,85px);font-weight:765;line-height:1.055;letter-spacing:-.046em;word-spacing:.025em;margin:21px 0 20px}
 .launch em{font-style:normal;color:var(--blue)}
 .launch p{font-size:clamp(17px,1.36vw,20px);font-weight:430;letter-spacing:-.012em;line-height:1.52;color:#304d6b;width:min(43vw,525px);text-wrap:pretty}
 .launchTools{margin-top:25px;width:min(44vw,560px)}
@@ -108,7 +108,7 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.015em;color:#18
 }
 @media(max-width:790px){
  .launch{padding:95px 0 50vw;text-align:center}
- .launch h1{font-size:clamp(39px,11.65vw,67px);margin:18px 0 16px}
+ .launch h1{font-size:clamp(32px,10.4vw,64px);margin:18px 0 16px}
  .launch p{max-width:475px;width:100%;margin:auto;text-wrap:balance;font-size:17px}
  .launchTools{max-width:510px;width:100%;margin:20px auto 0}
  .built{margin:auto;font-size:12px}
@@ -235,3 +235,10 @@ nav .navlinks a,.navMore summary{font-size:15px;letter-spacing:-.015em;color:#18
 #firecrawl strong{color:var(--ink)}
 #firecrawl .proofLinks{column-gap:18px;row-gap:12px}
 @media(max-width:380px){.launch .built{font-size:11px}}
+
+.underSearch{flex-wrap:wrap}
+#firecrawl .prExample{display:flex;align-items:center;justify-content:space-between;background:#f2f6ff;border:1px solid #d5e3ff;border-radius:12px;width:100%;margin:16px 0 12px;padding:13px 16px;gap:6px 14px;flex-wrap:wrap}
+.prExample q{color:var(--ink);font:600 clamp(14px,1.18vw,17px) var(--mono)}
+.prExample span{font-size:14px}
+.prExample:hover{border-color:#88a9ec}
+@media(max-width:380px){#firecrawl .prExample{padding:11px}.prExample span{font-size:12px}}

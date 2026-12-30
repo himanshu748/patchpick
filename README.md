@@ -5,13 +5,17 @@
 ![Patchpick mountain observatory](landscape.webp)
 
 
-Find up to five open-source issues a day from a public GitHub username or preferred language. This independent project by Himanshu uses Firecrawl Alexandria for a daily source of candidates and GitHub to verify current work.
+Find a GitHub issue that fits your skills. See if someone is already working on it before you start coding.
+
+[Firecrawl issue #5926](https://github.com/firecrawl/firecrawl/issues/5926) was still open when [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932) proposed the fix. Its opening line was “Closes #5926.”
+
+Patchpick matches up to five issues to your GitHub history or preferred language. You can also paste a single issue URL to check assignments, pull requests and offers to help. Firecrawl Alexandria supplies daily issues and pull requests from the Firecrawl repository.
 
 [Interactive Firecrawl example](https://patchpick.vercel.app/#firecrawl) · [Developer walkthrough with a zero-credit replay](examples/firecrawl.md)
 
 ## Try it in a minute
 
-1. [Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo). Open the evidence behind the eight exclusions. A mention can be incidental.
+1. [Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo). Follow the PR and comment links, then see a suggested first test for #6774.
 2. [Open Tracker](https://patchpick.vercel.app/tracker.html). The public Firecrawl #6774 panel shows the last background check without requiring an account.
 3. Create a separate Patchpick account to track that issue. Mark it **Working** and sign in on a second device to see the same stage. Stages are self-reported. Save your password since there is no email recovery.
 

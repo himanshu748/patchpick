@@ -42,7 +42,7 @@ export function mountProof(data){
     if(mode==='picks'){
       const item=sets.picks[0],ref=encodeURIComponent(item.key);
       panel.innerHTML='<div class="proofPick"><span class="shortTag">Shortlisted · #'+Number(item.number)+'</span>'+
-        '<h3>'+esc(item.title.replace(/^\[Feat\] /,''))+'</h3><p>No matching PR or volunteer surfaced in the saved check. Verify the thread before starting.</p>'+
+        '<h3>'+esc(item.title.replace(/^\[Feat\] /,''))+'</h3><p>We found no matching PR or volunteer for this issue. Recheck the thread before you start.</p>'+
         '<div class="lastReading">Loading the latest background check…</div><div class="proofLinks">'+
         '<a href="check.html?ref='+ref+'">Check now →</a><a href="tracker.html?issue='+ref+'">Track changes</a></div></div>';
       const line=panel.querySelector('.lastReading');
@@ -64,7 +64,7 @@ export function mountProof(data){
       const n=row.key.split('#')[1];
       return '<div><a href="https://github.com/firecrawl/firecrawl/issues/'+n+'" target="_blank" rel="noopener"><span>#'+n+'</span>'+esc(row.topic)+'</a>'+
         '<a href="'+esc(row.reference)+'" target="_blank" rel="noopener" aria-label="Read '+(overlap?'PR':'comment')+' for issue '+n+'">'+(overlap?'PR #'+esc(row.reference.split('/').pop()):'Comment')+' ↗</a></div>';
-    }).join('')+'<small>'+(overlap?'A PR may cover only part of an issue. Read the diff before deciding.':'A comment can signal interest. Only maintainers can confirm an assignment.')+'</small></div>';
+    }).join('')+'<small>'+(overlap?'A mention can be incidental. Read the diff to see what the PR covers.':'An offer to help is a reason to ask who’s working on the issue.')+'</small></div>';
   }
   for(const [mode,label] of Object.entries(labels)){
     const el=document.createElement('button');
@@ -75,5 +75,5 @@ export function mountProof(data){
     tabs.append(el);
   }
   tabs.hidden=false;
-  paint('picks');
+  paint('overlap');
 }

@@ -7,9 +7,16 @@ const modes=document.querySelector('.modes');
 const fields=form.elements;
 for(const language of languages)fields.language.add(new Option(language,language));
 const action=form.querySelector('button span');
+const hint=document.getElementById('modeHint');
+const hints={
+  user:hint.textContent,
+  language:'Pick a language you know. Find open issues and see which ones already have a pull request or a volunteer.',
+  ref:'Paste a GitHub issue link. Check who’s assigned, which pull requests mention it and who’s offered to help.'
+};
 let mode='user';
 function switchMode(next){
   mode=next;
+  hint.textContent=hints[mode];
   for(const tab of modes.querySelectorAll('button')){
     const active=tab.dataset.mode===mode;
     tab.setAttribute('aria-pressed',String(active));

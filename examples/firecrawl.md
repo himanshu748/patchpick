@@ -2,7 +2,7 @@
 
 [Issue #5926](https://github.com/firecrawl/firecrawl/issues/5926) proposed a sitemap switch for the CLI. Our sample of recent open pull requests returned no match. A wider GitHub search found [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932). Before writing code, I’d read that diff and ask which behavior still needs work.
 
-[Explore all nine checks](https://patchpick.vercel.app/#firecrawl) · [See the latest daily sample](https://patchpick.vercel.app/daily.html)
+[Explore the Firecrawl example](https://patchpick.vercel.app/#firecrawl) · [See the latest daily sample](https://patchpick.vercel.app/daily.html)
 
 ## Reproduce the comparison without a key
 
