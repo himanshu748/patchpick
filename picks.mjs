@@ -9,7 +9,7 @@ for(const language of languages)fields.language.add(new Option(language,language
 const last='patchpick-search-v2', bookmarks='patchpick-saved-v2';
 const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 function write(key,data){
-  try{localStorage.setItem(key,JSON.stringify(data))}
+  try{localStorage.setItem(key,JSON.stringify(data));return true}
   catch{status.textContent='Your browser blocked storage. These changes will only last on this page.'}
 }
 let selected=0;
@@ -68,7 +68,7 @@ function render(){
     return;
   }
   if(!batch){
-    results.innerHTML='<div class="notice"><h2>Choose where to start</h2><p>Enter a username to use your repositories and pull request history, or select just a language. We’ll look for unassigned issues across projects and check for existing work.</p><a href="#demo">Preview a real search →</a></div>';
+    results.innerHTML='<div class="notice"><h2>Choose where to start</h2><p>Use your GitHub history for personal matches, or pick a language to explore. We’ll check for open pull requests and signs someone has started work.</p><a href="#demo">Preview a real search →</a></div>';
     return;
   }
   const {person:p,counts:c,picks,notes,scanned:s}=batch;
@@ -85,9 +85,9 @@ function render(){
     '<details><summary>What did we check?</summary><p>Excluded during detailed checks · '+c.overlap+' open PR matches, '+c.interest+' signs of interest, '+c.withdrawn+' withdrawn offers, '+(c.changed||0)+' changed issues, '+(c.unsubstantiated||0)+' unsupported rewards and '+c.incomplete+' inconclusive results. Up to five picks appear here. Only Firecrawl mode allows multiple issues from one repository.</p>'+
     '<p>Source pools available alongside GitHub search · '+s.firecrawl+' Firecrawl issues, '+s.projects+' project listings, '+s.rewards+' bounty leads and '+s.community+' discussion links. Only a subset is checked for your profile. Shared language searches used · '+(s.indexed||0)+'.</p>'+
     (!example&&Number.isSafeInteger(batch.metrics?.githubCalls)&&Number.isFinite(batch.metrics?.elapsedMs)?'<p>Search finished in '+(batch.metrics.elapsedMs/1000).toFixed(1)+' s · '+batch.metrics.githubCalls+' GitHub requests attempted, including any stopped by rate limits.</p>':'')+'</details>'+
-    (example?(batch.mode==='firecrawl'?'<div class="searchActions"><a class="primary btn" href="#mode=firecrawl">Run live checks →</a></div>':'<p>These results are dated. Start your own search above for current matches.</p>'):'<div class="searchActions"><button data-refresh>Refresh now</button><button data-clear>Clear search</button><span>Updates on your next visit each UTC day.</span></div>')+'</div>'+
+    (example?(batch.mode==='firecrawl'?'<div class="searchActions"><a class="primary btn" href="#mode=firecrawl">Run live checks →</a></div>':'<p>This is a saved example. Run a search above for current matches.</p>'):'<div class="searchActions"><button data-refresh>Refresh now</button><button data-clear>Clear search</button><span>Updates on your next visit each UTC day.</span></div>')+'</div>'+
     (notes.length?'<div class="notice">'+esc(notes.join(' '))+'</div>':'')+
-    (picks.length?menu:'<div class="notice"><h2>No picks cleared the checks</h2><p>Try another language or Best matches. We leave out known overlaps, likely claims and failed checks.</p><a href="daily.html">Browse the daily feed →</a></div>'+skipped);
+    (picks.length?menu:'<div class="notice"><h2>No matches this time</h2><p>Try another language or Best matches. We leave out known overlaps, likely claims and failed checks.</p><a href="daily.html">Browse the daily feed →</a></div>'+skipped);
 }
 function selectedCard(){
   const o=batch.picks[selected];
@@ -128,7 +128,7 @@ results.onclick=e=>{
     if(!item)return;
     const value=copyText(item);
     (async()=>{
-      try{await navigator.clipboard.writeText(value);output.textContent='Plan copied'}
+      try{await navigator.clipboard.writeText(value);output.textContent='Plan copied';document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:'Plan copied to clipboard'}))}
       catch{
         const area=document.createElement('textarea');
         area.readOnly=true;area.value=value;area.setAttribute('aria-label','Copy this plan');
@@ -148,7 +148,9 @@ results.onclick=e=>{
   const removing=saved.some(x=>x.key===key);
   if(removing)saved=saved.filter(x=>x.key!==key);
   else if(item)saved.push({...item,example,checkedAt:batch.at});
-  write(bookmarks,saved);
+  const persisted=write(bookmarks,saved);
+  const feedback=removing?'Removed from saved issues':persisted?'Saved in this browser':'Saved for this page only';
+  document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:feedback}));
   if(shelf)render();
   else{
     b.textContent=removing?'+ Save':'✓ Saved';b.setAttribute('aria-pressed',String(!removing));savedButton.textContent='Saved ('+saved.length+')';

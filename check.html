@@ -7,29 +7,32 @@
 <meta property="og:description" content="Look for overlapping work on a public GitHub issue. Compare the latest evidence to the saved sample.">
 <meta property="og:image" content="https://patchpick.vercel.app/landscape.webp">
 <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="stylesheet" href="interface.css"><link rel="icon" href="mark.svg">
 <script defer src="site.js"></script></head>
 <body class="check"><header><nav>
 <a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Patchpick</a>
 <div class="navlinks" id="navlinks">
-<a href="today.html">Today</a>
 <a href="picks.html">Find issues</a>
 <a aria-current="page" href="check.html">Check issue</a>
-<a href="daily.html">Daily feed</a>
+<a href="today.html">Today</a>
+<details class="navMore"><summary>Explore</summary><div>
+<a href="daily.html">Firecrawl feed</a>
 <a href="radar.html">Issue radar</a>
+<a href="report.html">Field report</a>
 <a href="guide.html">How it works</a>
+</div></details>
 </div><div class="navright"><a class="git" href="https://github.com/himanshu748/patchpick" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> GitHub</a><button class="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
 </nav></header>
 <main class="narrow"><div class="checkHead">
-<span class="eyelabel"><i></i> LIVE GITHUB CHECK</span><h1>Check an issue</h1>
-<p>Enter a public issue URL or a reference like owner/repo#123.</p>
+<span class="eyelabel"><i></i> LIVE GITHUB CHECK</span><h1>Is someone on it?</h1>
+<p>Check assignments, open pull requests and offers to help on a public GitHub issue.</p>
 <form class="checker" action="check.html" method="get">
   <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.02 0 0 .96-.3 3.14 1.17a10.87 10.87 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.73.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.21 5.63.41.35.77 1.05.77 2.12v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
-  <input name="ref" aria-label="GitHub issue URL or owner/repository#number" placeholder="Paste a GitHub issue URL" maxlength="250" required autocomplete="off" spellcheck="false">
+  <input name="ref" aria-label="GitHub issue URL or owner/repository#number" placeholder="Issue URL or owner/repo#123" maxlength="250" required autocomplete="off" spellcheck="false">
   <button class="primary"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.1" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Check issue</button>
 </form>
 <div class="examples"><span>Try an example</span><a href="check.html?ref=kestra-io%2Fkestra%2324029">Kestra #24029</a><a href="check.html?ref=firecrawl%2Ffirecrawl%236791">Firecrawl #6791</a></div></div>
 <section id="output" aria-live="polite"></section>
 <p class="fine">Checks use the public GitHub API. GitHub may limit requests. A missing match is no guarantee that an issue is available. <a href="guide.html#limits">See limitations</a></p>
 </main><script type="module" src="check.mjs"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>
-<div><a href="picks.html">Find issues</a><a href="check.html">Check an issue</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>
+<div><a href="today.html">Today</a><a href="picks.html">Find issues</a><a href="check.html">Check an issue</a><a href="radar.html">Issue radar</a><a href="guide.html">How it works</a><a href="report.html">Field report</a><a href="https://github.com/himanshu748/patchpick">Source</a></div></footer></body></html>

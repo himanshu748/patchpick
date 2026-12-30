@@ -143,7 +143,10 @@ async function toggle(raw,adding){
   watch=next;stored=null;
   write(keys.watch,{repos:watch,data:null});
   $('repository').value='';hint();paintWatch();render();
+  const ticket=watch;
   if(watch.length)await updateWatch(true,adding?previous:null);
+  if(watch===ticket && isWatched(name)===adding)
+    document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:(adding?'Watching ':'Stopped watching ')+name}));
   render();
 }
 $('filters').onclick=e=>{const name=e.target.dataset.view;if(name)choose(name)};

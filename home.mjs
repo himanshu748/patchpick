@@ -1,12 +1,44 @@
-import {username} from './match.mjs';
+import {parseIssue} from './core.mjs';
+import {searchKey} from './shortlist.mjs';
+import {languages} from './match.mjs';
 import {card} from './pick-card.mjs';
 const form=document.querySelector('.finder');
-const field=form.elements.user;
-field.addEventListener('input',()=>field.setCustomValidity(''));
+const modes=document.querySelector('.modes');
+const fields=form.elements;
+for(const language of languages)fields.language.add(new Option(language,language));
+const action=form.querySelector('button span');
+let mode='user';
+function switchMode(next){
+  mode=next;
+  for(const tab of modes.querySelectorAll('button')){
+    const active=tab.dataset.mode===mode;
+    tab.setAttribute('aria-pressed',String(active));
+    const input=fields[tab.dataset.mode];
+    input.hidden=input.disabled=!active;
+  }
+  action.textContent=mode==='ref'?'Check issue':'Find issues';
+  form.action=mode==='ref'?'check.html':'picks.html';
+}
+modes.addEventListener('click',event=>{
+  const next=event.target.closest('button')?.dataset.mode;
+  if(!next||next===mode)return;
+  switchMode(next);
+  fields[mode].focus();
+});
+modes.hidden=false;
+form.addEventListener('input',event=>event.target.setCustomValidity(''));
 form.addEventListener('submit',event=>{
   event.preventDefault();
-  try{location.assign('picks.html#user='+encodeURIComponent(username(field.value)))}
-  catch(error){field.setCustomValidity(error.message);field.reportValidity()}
+  const field=fields[mode];
+  try{
+    if(mode==='ref'){
+      const [repo,number]=parseIssue(field.value);
+      location.assign('check.html?ref='+encodeURIComponent(repo+'#'+number));
+    }else{
+      const query=mode==='language'?{language:field.value}:{login:field.value};
+      location.assign('picks.html#'+searchKey(query));
+    }
+  }catch(error){field.setCustomValidity(error.message);field.reportValidity()}
 });
 fetch('picks-example.json').then(r=>r.json()).then(data=>{
   const options=document.querySelector('#options');

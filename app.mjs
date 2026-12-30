@@ -51,7 +51,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el)return;const d=el.dataset;
  if(d.key)pick(d.key);
  if(d.filter!==undefined){reset();$('status').value=d.filter;render();$('rows').scrollTop=0}
- if(d.save){saved.has(d.save)?saved.delete(d.save):saved.add(d.save);try{localStorage.setItem('patchpick-v1',JSON.stringify([...saved]))}catch{}if(modal.open)modal.close();render()}
+ if(d.save){saved.has(d.save)?saved.delete(d.save):saved.add(d.save);try{localStorage.setItem('patchpick-v1',JSON.stringify([...saved]))}catch{}if(modal.open)modal.close();render();document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:saved.has(d.save)?'Added to radar shortlist':'Removed from radar shortlist'}))}
  if(d.run)location.href='check.html?ref='+encodeURIComponent(d.run);
  if(d.copy)navigator.clipboard.writeText(new URL('?issue='+encodeURIComponent(d.copy),location.href).href).then(()=>el.textContent='Copied').catch(()=>el.textContent='Use permalink');
  if(el.id==='reset')reset();
