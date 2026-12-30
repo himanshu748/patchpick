@@ -1,7 +1,7 @@
 import {validPick,validBatch,searchKey,parseKey,historyEntries,sameKey,remember} from './shortlist.mjs';
 import {languages} from './match.mjs';
 import {discover,dayKey,json} from './discover.mjs';
-import {card,comparison,copyText} from './pick-card.mjs';
+import {card,comparison,copyChecklist} from './pick-card.mjs';
 import {esc} from './details.mjs';
 const $=id=>document.getElementById(id);
 const form=$('searchPicks'),fields=form.elements,results=$('results'),status=$('progress'),savedButton=$('savedPicks');
@@ -126,15 +126,7 @@ results.onclick=e=>{
     const item=(shelf?saved:batch.picks).find(x=>x.key===b.dataset.copy);
     const output=b.closest('.gamePlan').querySelector('[role=status]');
     if(!item)return;
-    const value=copyText(item);
-    (async()=>{
-      try{await navigator.clipboard.writeText(value);output.textContent='Plan copied';document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:'Plan copied to clipboard'}))}
-      catch{
-        const area=document.createElement('textarea');
-        area.readOnly=true;area.value=value;area.setAttribute('aria-label','Copy this plan');
-        output.replaceChildren(area);area.select();
-      }
-    })();
+    void copyChecklist(item,output);
     return;
   }
   if(b.hasAttribute('data-clear')){

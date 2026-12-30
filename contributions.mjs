@@ -72,6 +72,13 @@ export function brief(row){
     ?['Reproduce the reported failure on the default branch.','Add a regression case, apply the smallest fix and rerun the failing case.']
     :['Confirm one testable acceptance criterion with the maintainer.','Find the closest existing behavior and add one focused test for the change.']);
   const plan=[...hints];
+  if(/\b(?:mobile|responsive|small screens?|narrow screens?)\b/i.test(words)&&kind==='Feature'){
+    const text=visibleText(row.body);
+    const criteria=text.split(/^#{1,5}\s+(?:acceptance criteria|test plan|how to test)\s*$/im)[1]?.split(/^#/m)[0]||text;
+    const widths=[...new Set(Array.from(criteria.matchAll(/\b(\d{3,4})\s*px\b/gi),m=>Number(m[1])).filter(w=>w>=280&&w<=1024))].slice(0,2);
+    const sizes=widths.length?widths.map(w=>w+'px').join(' and '):'a narrow phone width';
+    plan.splice(0,2,'Reproduce the issue at '+sizes+'.','Verify that the content is readable without horizontal scrolling.','Check keyboard and touch controls, then compare with desktop.');
+  }
   if(paths.length)plan[0]='Check '+paths.join(' and ')+' from the issue. '+plan[0];
   const fc=row.repo.toLowerCase()==='firecrawl/firecrawl';
   if(fc)plan.push(names.includes('SDK')?'Check the matching SDK under apps/ and use its package scripts.':

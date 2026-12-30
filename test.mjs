@@ -91,3 +91,29 @@ test('the latest check is separate from the original decision',()=>{
  assert.match(lastCheck(row,key),/Last successful check.*PR check incomplete/);
  assert.match(lastCheck(null,key),/unavailable/);
 });
+
+import {issueChecklist,checklistBlock,copyText} from './pick-card.mjs';
+const mockIssue=(i,comments=[])=>async path=>path.startsWith('search')?{items:[],total_count:0}:path.includes('/comments')?comments:{...raw,...i,comments:comments.length};
+test('checklist follows issue file paths and requested phone widths',async()=>{
+ const get=mockIssue({title:'Show details on mobile',body:'Style in ui/app.html at 480px.\n## Acceptance criteria\n- Verify at 320px and 390px.'});
+ const data=await inspect(row.key,get,{includeContext:true});
+ const item=issueChecklist(data),md=copyText(item);
+ assert.match(md,/ui\/app.html/);assert.match(md,/320px and 390px/);assert.doesNotMatch(md,/480px/);
+ assert.ok(md.includes(raw.html_url));assert.match(md,/- \[ \] Include the test results/);
+ assert.match(checklistBlock(item),/Copy checklist/);
+});
+test('skip checklists when a review is incomplete or someone may be working on it',()=>{
+ for(const status of ['Assigned','PR overlap','Interest','Incomplete','Closed','Locked','On hold','Verify funding']){
+  assert.equal(issueChecklist({...row,status,ev:{partial:false}}),null);
+ }
+ assert.equal(issueChecklist({...row,status:'Review',ev:{partial:true}}),null);
+});
+test('replays do not retain text from issues or comments',async()=>{
+ const result=await inspect(row.key,mockIssue({body:'example'}));
+ assert.equal(result.body,undefined);assert.equal(result.teamComments,undefined);
+});
+test('checklist includes instructions from maintainers and ignores unrelated commenters',async()=>{
+ const get=mockIssue({},[{author_association:'OWNER',user:{type:'User'},body:'Please wait for assignment.'},{author_association:'NONE',user:{type:'User'},body:'Comment here first.'}]);
+ const item=issueChecklist(await inspect(row.key,get,{includeContext:true}));
+ assert.equal(item.rules.length,1);assert.match(copyText(item),/wait for confirmation/);
+});

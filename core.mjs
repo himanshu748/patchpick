@@ -38,7 +38,7 @@ export function parseIssue(s){
 export async function inspect(value,get=async path=>{
  try{return await getJSON('https://api.github.com/'+path)}
  catch(e){if(e.retryAt)throw e;throw Error(e.status?'GitHub returned '+e.status+'. Check the URL or try again later.':'GitHub could not be reached. Try again later.')}
-}){
+},{includeContext=false}={}){
  const [repo,n]=parseIssue(value),path='repos/'+repo+'/issues/'+n;
  const raw=await get(path);
  if(raw.pull_request||raw.number!==n||raw.html_url?.toLowerCase()!==('https://github.com/'+repo+'/issues/'+n).toLowerCase())throw Error('Enter a current issue link, not a pull request or moved issue.');
@@ -49,5 +49,11 @@ export async function inspect(value,get=async path=>{
  const ev={prs:[],interest:[],partial:!Array.isArray(matches)||!Array.isArray(comments)||!!p.value?.incomplete_results||p.value?.total_count>matches?.length||comments?.length!==i.comments,reviewed:new Date().toISOString().slice(0,10)};
  for(const pr of Array.isArray(matches)?matches:[])if(Number.isSafeInteger(pr?.number)&&references((pr.title||'')+' '+(pr.body||''),repo,n))ev.prs.push('https://github.com/'+repo+'/pull/'+pr.number);
  for(const cm of activeClaims([raw,...(Array.isArray(comments)?comments:[])]))if(cm===raw)ev.interest.push(i.source_url);else if(Number.isSafeInteger(cm.id))ev.interest.push(i.source_url+'#issuecomment-'+cm.id);
- return classify(i,ev);
+ const result=classify(i,ev);
+ // The browser needs context to suggest first steps. Keep saved replays metadata-only.
+ if(includeContext && result.status==='Review'){
+   result.body=String(raw.body||'');
+   result.teamComments=comments.filter(c=>c&&['OWNER','MEMBER','COLLABORATOR'].includes(c.author_association)&&c.user?.type==='User');
+ }
+ return result;
 }

@@ -11,7 +11,7 @@ const hint=document.getElementById('modeHint');
 const hints={
   user:hint.textContent,
   language:'Pick a language you know. Find open issues and see which ones already have a pull request or a volunteer.',
-  ref:'Paste a GitHub issue link. Check who’s assigned, which pull requests mention it and who’s offered to help.'
+  ref:'Paste any public GitHub issue. Check for work in progress or get a checklist for your first change.'
 };
 let mode='user';
 function switchMode(next){

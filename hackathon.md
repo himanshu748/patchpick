@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-30T03:33:08Z
-- **Last updated:** 2026-12-30T07:14:23Z
+- **Last updated:** 2026-12-30T14:43:00Z
 
 ## Partner evidence
 
@@ -34,3 +34,7 @@ Added an optional account for tracking public issues on multiple devices. The fi
 ### 2026-12-30 - 21f6be6
 
 Added a public interactive walkthrough with eight GitHub evidence links, a separate Convex background observation and a reproducible comparison of the Alexandria sample with the broader GitHub check (`proof.mjs`, `examples/firecrawl.md`, `examples/compare.mjs`). The landing page now links directly to the daily Alexandria feed and separates the 28 issues and 32 PRs in the initial sample from the nine later checks on GitHub (`index.html`, `daily.html`).
+
+### 2026-12-30 - d343fbc
+
+Linked the two open pull requests we found for Firecrawl #5926 and added a live recheck next to the saved example. One issue may have several proposed fixes. The shortlist counts issues and preserves one example link per issue. See index.html and examples/firecrawl.md.

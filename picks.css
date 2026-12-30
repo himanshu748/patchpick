@@ -223,3 +223,15 @@ button:disabled{cursor:progress;opacity:.58}
 .excluded{scroll-margin-top:20px}
 @media(min-width:791px) and (max-width:990px){.navlinks{gap:10px}}
 .summaryBox .workline{margin-top:6px;font-size:13px;color:#16539b}
+.gamePlan .planTitle,.check .examples,.realExamples,.listActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.gamePlan .listIntro,.liveList p{font-size:14px;line-height:1.55;margin:8px 0;color:#435876}
+.liveList{padding:22px;margin-top:22px;overflow-wrap:anywhere}
+.liveList .planTitle strong{font-size:21px;letter-spacing:-.04em;color:#10274a}
+.liveList .listKey{font-family:var(--mono);font-size:13px;color:#2350ba;margin:4px 0 15px}
+.liveList li{font-size:15px;line-height:1.55;margin:10px 0}
+.listActions{margin-top:20px}
+.liveList .listActions button{background:#154eff;color:white;font-size:14px;border:none;border-radius:10px;font-weight:650;padding:11px 15px;cursor:pointer}
+.listActions [role=status]{font-size:13px}
+.gamePlan textarea{max-width:100%;min-height:75px}
+.realExamples{margin-top:16px;font-size:14px}
+@media(max-width:510px){.liveList{padding:16px}.gamePlan .planTitle{align-items:flex-start}}

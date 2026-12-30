@@ -30,11 +30,35 @@ function prep(o){
 export function copyText(o){
   const {rules,note}=prep(o);
   return [o.repo+'#'+o.number+' — '+o.title,'https://github.com/'+o.repo+'/issues/'+o.number,'',
-    'Before starting, recheck the discussion and contribution rules.',
+    '- [ ] Recheck the discussion and contribution rules before starting.',
     ...rules.map(r=>'- [ ] '+r.rule),
     ...(note?[note.summary,note.url]:[]),
     ...planFor(o).plan.map(x=>'- [ ] '+x),
     '- [ ] Include the test results in the PR.',o.reward?'Confirm the reward and eligibility directly with maintainers.':''].filter(Boolean).join('\n');
+}
+export function issueChecklist(issue){
+  if(issue.status!=='Review'||!issue.ev||issue.ev.partial)return null;
+  const {rules}=rulesFor(issue,issue.teamComments);
+  return {...issue,brief:brief(issue),rules};
+}
+export function checklistBlock(item){
+  const lines=[...item.rules.map(x=>x.rule),...item.brief.plan];
+  return '<div class="gamePlan liveList"><div class="planTitle"><strong>Contribution checklist</strong></div>'+
+    '<p class="listKey">'+esc(item.key)+'</p><p>Suggested steps based on the issue. Confirm the scope with the maintainer first.</p>'+
+    '<ol>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+
+    '<div class="listActions"><button type="button" data-copy="'+esc(item.key)+'">Copy checklist</button><span role="status">Markdown · Includes issue link</span></div></div>';
+}
+export async function copyChecklist(item,output){
+  const value=copyText(item);
+  try{
+    await navigator.clipboard.writeText(value);
+    output.textContent='Checklist copied';
+    document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:'Checklist copied to clipboard'}));
+  }catch{
+    const area=document.createElement('textarea');
+    area.readOnly=true;area.value=value;area.setAttribute('aria-label','Copy this checklist');
+    output.replaceChildren(area);area.select();
+  }
 }
 export function card(o,rank,{mini=false,saved=false,example=false,historical=false}={}){
   if(!repoPattern.test(o.repo)||!Number.isSafeInteger(o.number)||o.number<1)return '';
@@ -61,8 +85,8 @@ export function card(o,rank,{mini=false,saved=false,example=false,historical=fal
     '<h3>'+esc(o.title)+'</h3><div class="badges">'+(o.lang?badge(o.lang,'lang'):'')+badge(historical?'Unassigned when checked':'Unassigned')+badge(historical?'No PR match at the time':'No PR match found',historical?'':'clear')+(o.starter?badge('Good first issue','lang'):'')+'</div>'+
     '<p class="reason"><b>'+(feedOnly?'Why it passed':example?'Example fit':'Why it fits')+' · </b>'+(feedOnly?'No matching PR among '+o.prsChecked+' open PRs checked. '+(o.discussion?'No claim detected in the description or comments.':'No claim in the description and no comments when checked.'):esc(o.reasons.slice(0,o.proof?1:2).join(' ')))+' '+proofLink(o.proof)+'</p>'+
     (o.reward?'<p class="reward"><b>'+esc(o.reward.label)+' '+esc(o.reward.amount||'')+'</b> · '+link(evidence,'Read evidence')+' · '+note+'</p>':'')+
-    guidance+'<div class="gamePlan"><div class="planTitle"><strong>'+(mini?'First step':'Suggested plan')+'</strong>'+
-    (mini?badge(task.kind,'lang'):'<button data-copy="'+esc(o.key)+'">Copy plan</button>')+'</div><ol>'+
+    guidance+'<div class="gamePlan"><div class="planTitle"><strong>'+(mini?'First step':'Contribution checklist')+'</strong>'+
+    (mini?badge(task.kind,'lang'):'<button data-copy="'+esc(o.key)+'">Copy checklist</button>')+'</div>'+(mini?'':'<p class="listIntro">What to try first and how to test it. Copy the steps and issue link as Markdown.</p>')+'<ol>'+
     task.plan.slice(0,mini?1:3).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+
     (liveGuides.length?guideLinks:reading)+(references?'<div class="reading">'+references+' · Links in the issue or team discussion</div>':'')+(mini?'':'<div class="guideLine">'+guide+'<span role="status"></span></div>')+'</div>'+
     (mini?'<a class="watch" href="picks.html#demo">Compare all example picks →</a>':

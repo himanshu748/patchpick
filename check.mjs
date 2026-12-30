@@ -1,4 +1,5 @@
 import {inspect, unique, classify, parseIssue} from './core.mjs';
+import {issueChecklist,checklistBlock,copyChecklist} from './pick-card.mjs';
 import {detail, esc} from './details.mjs';
 const box = document.querySelector('#output');
 const input = document.querySelector('[name=ref]');
@@ -30,13 +31,17 @@ if (ref) {
   try {
     const [repo,n] = parseIssue(ref);
     old = snapshot(repo+'#'+n);
-    const live = await inspect(ref);
-    box.innerHTML = detail(live,true)+comparison(await old,live);
+    const live = await inspect(ref,undefined,{includeContext:true});
+    const item=issueChecklist(live);
+    box.innerHTML = detail(live,true)+(item?checklistBlock(item):'')+comparison(await old,live);
+    if(item)box.querySelector('.liveList button').addEventListener('click',()=>{
+      void copyChecklist(item,box.querySelector('.liveList [role=status]'));
+    });
   } catch (err) {
     box.innerHTML = '<h2>Check unavailable</h2><p>'+esc(err.message)+'</p>'+comparison(await old,null);
   }
 } else {
-  box.innerHTML='<div class="diff"><h2>Try the Kestra example</h2><p>Issue #24029 had no assignee when we checked it in December. Two open pull requests mentioned it. Compare that record with GitHub today.</p><a href="radar.html?issue=kestra-io%2Fkestra%2324029">Open the saved example</a></div>';
+  box.innerHTML='<div class="diff"><h2>Try two real issues</h2><p>When we checked, OmniDev #50 had no assignee, yet PR #57 already proposed a fix. DevSwarm #130 had no matching PR, so we could start with a checklist.</p><a href="check.html?ref=himanshu748%2Fdevswarm%23130">Check DevSwarm #130</a></div>';
 }
 
 // This shared server-side sample never accepts a user-supplied repo or issue number.
