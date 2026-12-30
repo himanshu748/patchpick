@@ -5,7 +5,7 @@
 <meta name="description" content="Track public GitHub issues across devices and see when a pull request mentions your issue.">
 <meta property="og:title" content="Patchpick · Issue tracker">
 <meta property="og:description" content="Track public GitHub issues across devices and see when a pull request mentions your issue.">
-<meta property="og:image" content="https://patchpick.vercel.app/landscape.webp">
+<meta property="og:image" content="https://patchpick.himanshu748.com/landscape.webp">
 <link rel="preload" href="plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="tracker.css"><link rel="stylesheet" href="interface.css"><link rel="icon" href="mark.svg">
@@ -29,13 +29,14 @@
 <section class="trackHero">
   <div class="eyelabel"><i></i> ISSUE TRACKER</div>
   <h1>See what changed<br>while you were away.</h1>
-  <p>Save an issue once. Come back on any device to see new PR mentions, assignments and closures.</p>
+  <p>Track a fix from first look to merge. Sign in to see your progress and catch new assignments and PRs while you’re away.</p>
 </section>
 <div class="trackGrid">
   <section class="private" aria-labelledby="trackTitle">
     <div class="between"><h2 id="trackTitle">Your shortlist</h2><button id="signout" hidden>Sign out</button></div>
     <p id="feedback" role="status">Connecting to Convex…</p>
     <p class="warning" id="storageNote" hidden>Browser storage is blocked. Sign-in lasts only until you leave this page.</p>
+    <div id="social" hidden><button type="button" id="githubLogin">Continue with GitHub</button><small>Uses your profile and verified email. Your password account stays separate.</small></div>
     <form id="entry" hidden method="post">
       <p>Sign in to sync up to 12 public issues. Your local saves stay on this device until you choose to track them.</p>
       <label>Patchpick username<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="100" placeholder="Separate from GitHub"></label>
@@ -44,10 +45,12 @@
       <div class="actionLine"><button class="primary">Sign in</button><button class="swap" type="button">Create account</button></div>
     </form>
     <div id="signed" hidden>
+      <div class="overview"><div class="eyelabel">YOUR PROGRESS</div><div id="progress"></div></div>
       <form id="trackForm"><label for="issue">Track a public GitHub issue</label><div class="inputLine"><input id="issue" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Issue URL or owner/repo#123" maxlength="250" required><button class="primary">Track issue</button></div></form>
       <div id="local"></div>
       <div class="between stats"><b id="count"></b><button id="unread" aria-pressed="false">Unread only</button></div>
       <div id="records"></div>
+      <div id="mailPreferences" hidden><label><input type="checkbox" id="mailToggle"> Email me about assignments and PR mentions</label><small id="mailNote" role="status"></small></div>
       <details class="credentials"><summary>Change password</summary>
         <form id="change" method="post">
           <label>Current password<input type="password" name="currentPassword" autocomplete="current-password" required></label>
@@ -58,6 +61,13 @@
     </div>
   </section>
   <section class="railTrack">
+    <article id="activityCard" hidden>
+      <div class="eyelabel">CONTRIBUTION HISTORY</div>
+      <h3 id="profileLabel">Recent pull requests</h3>
+      <form id="publicProfile"><label for="profileName">Public GitHub username</label><div class="inputLine"><input id="profileName" maxlength="40" required autocomplete="off" placeholder="@username"><button class="primary">Show PRs</button></div></form>
+      <div id="rememberBox" hidden><button id="rememberPR" type="button">Remember this profile</button><small id="rememberNote" role="status">Save the public username to refresh its PRs each time you sign in.</small></div>
+      <p id="prStatus" role="status"></p><ul id="activityFeed"></ul><button id="prRefresh" hidden>Refresh PRs</button>
+    </article>
     <article class="exampleTrack">
       <div class="eyelabel"><i></i> PUBLIC EXAMPLE</div>
       <h2>Firecrawl #6774</h2>

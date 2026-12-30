@@ -1,3 +1,5 @@
+import {dashboard} from './activity.js';
+import {provider} from './provider.js';
 import {ConvexHttpClient} from 'convex/browser';
 import {AuthClient,defaultStorage} from '@convex-dev/auth/browser';
 import {transport,needsCheck,verifyNow,latest} from './recovery.js';
@@ -133,6 +135,7 @@ function choices(){
   $('sampleButton').hidden=!authenticated||rows.some(row=>row.key===sample);
 }
 function render(){
+  activity.show(rows);
   choices();
   const count=rows.reduce((n,row)=>n+row.alerts.filter(e=>e.at>row.seen).length,0);
   $('count').textContent=rows.length+' of 12 tracked · '+count+' unread';
@@ -184,6 +187,7 @@ async function refresh(){
       }catch{}
       if(id!==sequence)return;
       $('signed').hidden=true;
+      activity.reset();$('activityCard').hidden=true;
       status('Couldn’t verify this session. Sign out and sign in again.');
     }else{
       retrying=true;
@@ -202,11 +206,15 @@ function sync(){
   $('signed').hidden=true;$('signout').hidden=!authenticated;
   $('sampleButton').hidden=true;$('records').replaceChildren();$('local').replaceChildren();
   $('change').reset();$('change').querySelector('p').textContent='';
+  activity.reset();
+  $('activityCard').hidden=!authenticated;
+  providerUI.reset(authenticated);
   entry.hidden=authenticated;
   if(!authenticated){accountMode();return}
   status('Connecting to your tracker…');
   client=connect();
   client.setAuth(state.token);
+  void providerUI.profile(client);
   refresh();
 }
 function visibleRefresh(e){
@@ -292,5 +300,7 @@ $('records').onclick=e=>{
   else if(e.target.hasAttribute('data-remove'))change(e.target,'Remove');
   else if(e.target.dataset.action)change(e.target,e.target.dataset.action);
 };
+const activity=dashboard();
+const providerUI=provider({http,session,activity,status,current:()=>client});
 session.subscribe(sync);
-session.init().then(sync).catch(()=>status('Allow browser storage and reload to sync your tracker.'));
+session.init().then(async()=>{sync();await providerUI.ready()}).catch(()=>status('Allow browser storage and reload to sync your tracker.'));

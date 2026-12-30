@@ -138,3 +138,24 @@ test('the same four Python issues rerank when prior work changes',()=>{
     assert.ok(ordered[0].score>ordered[1].score);
   }
 });
+
+import {sharedDirectory} from './shared.mjs';
+import {profileName,pullHistory,progress} from '../tracker/activity.js';
+test('public directory coalesces bursts, serves bounded stale data and expires',async()=>{
+  let now=0,calls=0;
+  const read=sharedDirectory(async()=>({projects:++calls===1?[{repo:'a/b'}]:[]}),()=>now);
+  const results=await Promise.all(Array.from({length:100},()=>read()));
+  assert.equal(calls,1);assert.ok(results.every(r=>r.projects.length===1));
+  now=16*60000;assert.equal((await read()).projects.length,1);assert.equal(calls,2);
+  await read();assert.equal(calls,2);
+  now=7*3600000;assert.equal((await read()).projects.length,0);
+});
+test('progress totals and public PR history keep stage and author distinct',()=>{
+  assert.deepEqual(progress([{stage:'Merged'},{stage:'Saved'}]).map(x=>x.count),[1,0,0,1]);
+  assert.equal(profileName('@himanshu748'),'himanshu748');
+  assert.equal(profileName('abc repo:test'),'');
+  const pr={title:'Improve setup',user:{login:'test'},html_url:'https://github.com/a/b/pull/27',pull_request:{merged_at:'2026-12-20'}};
+  const data={items:[pr,{...pr,user:{login:'other'}},{...pr,html_url:'https://example.com'}]};
+  const history=pullHistory(data,'Test');assert.equal(history.length,1);assert.equal(history[0].state,'Merged');
+  assert.throws(()=>pullHistory({...data,incomplete_results:true},'Test'));
+});

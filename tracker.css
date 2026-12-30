@@ -53,3 +53,27 @@
 .tracker .record details{margin-bottom:16px}
 .tracker .inputLine input{min-width:0;flex:1}
 .tracker .private input{width:100%;box-sizing:border-box}
+
+.tracker .overview{margin:14px 0 25px}
+#progress{background:#f1f6ff;border:1px solid #d7e6ff;border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 0;margin-top:10px;padding:17px 0}
+#progress div{display:flex;flex-direction:column;text-align:center;border-left:1px solid #d3e0f4}
+#progress div:first-child{border:0}
+#progress b{font-size:26px;color:#124dfa;letter-spacing:-.055em;line-height:1.2}
+#progress span,#activityFeed span{font-size:12px;font-weight:600;color:#405878}
+#progress span{margin-top:4px}
+#activityCard h3{margin:10px 0 16px}
+#activityCard input{box-sizing:border-box;max-width:100%;width:100%}
+#activityFeed{list-style:none;margin:0;padding:0}
+#activityFeed li{display:grid;gap:5px;overflow-wrap:anywhere;border-top:1px solid #dfebfc;padding:14px 0}
+#activityFeed a{line-height:1.5}
+#prRefresh{color:#124dfa;border:0;padding:10px 0;font-weight:650}
+#githubLogin{width:100%;background:#0b2043;color:white;padding:14px 12px;border-radius:12px;font-weight:700}
+#social{margin:15px 0;padding-bottom:16px;border-bottom:1px solid #dbe6f2}
+#social small{display:block;margin:8px 0 0}
+#mailPreferences{border-top:1px solid #dfebfc;margin:14px 0}
+.tracker #mailToggle{width:auto;min-height:0;accent-color:#124dfa}
+@media(max-width:470px){#progress{grid-template-columns:repeat(2,1fr)}#progress div:nth-child(3){border:0}}
+#rememberBox{margin:12px 0 18px}
+#rememberPR{color:#1646ba;max-width:100%;white-space:normal;overflow-wrap:anywhere;border:1px solid #c9dcff;background:#f1f6ff;padding:10px 12px;margin-bottom:6px}
+#publicProfile .inputLine input{min-width:0}
+.tracker #mailToggle{display:inline;vertical-align:middle;margin:0 6px 0 0}

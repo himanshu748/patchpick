@@ -5,7 +5,7 @@
 <meta name="description" content="Watch a short walkthrough of Patchpick and learn to interpret GitHub issue activity.">
 <meta property="og:title" content="Patchpick · How it works">
 <meta property="og:description" content="Watch a short walkthrough of Patchpick and learn to interpret GitHub issue activity.">
-<meta property="og:image" content="https://patchpick.vercel.app/landscape.webp">
+<meta property="og:image" content="https://patchpick.himanshu748.com/landscape.webp">
 <link rel="preload" href="plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="picks.css"><link rel="stylesheet" href="interface.css"><link rel="icon" href="mark.svg">
@@ -69,6 +69,7 @@
 <p>The <a href="radar.html">issue radar</a> uses a saved Firecrawl Alexandria sample. Live checks use GitHub directly. No account or API key is required. </p>
 <a href="check.html" class="btn primary">Check an issue</a></div><section class="articleText"><h2 id="tracking">What does the tracker sync?</h2>
 <p>Your <a href="tracker.html">private tracker</a> keeps up to 12 public issue references, your progress stages and the last 24 stage changes per issue in Convex. Local saves stay on this device until you choose to track them. Your Patchpick username is separate from GitHub. You can change your password while signed in. There’s no email recovery.</p>
+<p>Sign in to see your issue counts by stage. Enter a public GitHub username to see its five most recently updated pull requests. Your browser asks GitHub directly and refreshes the list every 15 minutes while the tracker is visible. This lookup doesn’t link accounts or change your issue stages.</p>
 <p>Every 15 minutes a worker takes up to four due issues from a shared queue. After a successful check, open issues are due again in three hours and closed ones in 24 hours. Failed checks retry after an hour. Queue delays and GitHub limits can increase those times. Mastra compares the new result with the previous one. A partial search keeps the previous PR references. Alerts cover newly spotted open PR references, closure, reopening and changes between assigned and unassigned. Only same-repository references in open PR titles or bodies are checked. You can see up to 24 recent events per issue in the tracker. There are no outbound messages.</p>
 <p>Removing an item deletes your progress for it. Shared public issue evidence stays while another user follows the issue or it’s the public example. The public example shows the latest available result for one Firecrawl issue from the dated replay.</p>
 <p><strong>Refresh from GitHub</strong> checks the issue and open PR references in this tab. The public example also tries this automatically if its background result is delayed or incomplete. Each result shows its source and time. A browser refresh leaves your stage and alert history alone. Choose <strong>Full issue check</strong> to review the discussion too.</p></section></main><script type="module" src="player.mjs"></script><footer class="end"><div><a class="brand" href="./"><img src="mark.svg" width="26" alt="">Patchpick</a><span>Built by <a href="https://github.com/himanshu748">Himanshu Kumar</a></span></div>

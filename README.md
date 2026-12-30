@@ -1,24 +1,26 @@
 # Patchpick
 
-[Product tour](https://patchpick.vercel.app/#tour) · [Today](https://patchpick.vercel.app/today.html) · [Find issues](https://patchpick.vercel.app/) · [Example picks](https://patchpick.vercel.app/picks.html#demo) · [Check an issue](https://patchpick.vercel.app/check.html) · [Watch the walkthrough](https://patchpick.vercel.app/guide.html) · [Open the radar](https://patchpick.vercel.app/radar.html) · [Read the field report](https://patchpick.vercel.app/report.html)
+[Product tour](https://patchpick.himanshu748.com/#tour) · [Today](https://patchpick.himanshu748.com/today.html) · [Find issues](https://patchpick.himanshu748.com/) · [Example picks](https://patchpick.himanshu748.com/picks.html#demo) · [Check an issue](https://patchpick.himanshu748.com/check.html) · [Watch the walkthrough](https://patchpick.himanshu748.com/guide.html) · [Open the radar](https://patchpick.himanshu748.com/radar.html) · [Read the field report](https://patchpick.himanshu748.com/report.html)
 
 ![Patchpick mountain observatory](landscape.webp)
 
 
 Find issues that fit your GitHub history. Compare projects, check for work in progress, copy a contribution checklist and track your progress from a saved issue to a merged PR.
 
-[Take the six-step tour](https://patchpick.vercel.app/#tour) without an account. A merged [documentation PR](https://github.com/AnkushSinghGandhi/lenscheck-semantic-reviewer/pull/106/files) helped match a contributor to [a setup guide issue](https://github.com/Yagnik-Trivedi/sitetailor/issues/7). The saved shortlist showed it as unassigned. A later check on December 30 found an assignee. The tour also lets you copy a DevSwarm checklist, preview progress updates and explore the daily feed and CSV export. The preview never changes your account or GitHub.
+[Your tracker](https://patchpick.himanshu748.com/tracker.html) groups your issues by stage. Enter a GitHub username to see the five most recently updated public pull requests for that profile. The list refreshes while the tracker is open. Sign out to clear the lookup.
 
-[Firecrawl #5926](https://github.com/firecrawl/firecrawl/issues/5926) was open and unassigned when we checked it. [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932) opened with “Closes #5926.” [PR #5992](https://github.com/firecrawl/firecrawl/pull/5992) opened with “Fixes #5926.” [Recheck the issue](https://patchpick.vercel.app/check.html?ref=firecrawl%2Ffirecrawl%235926) before writing a third fix.
+[Take the six-step tour](https://patchpick.himanshu748.com/#tour) without an account. A merged [documentation PR](https://github.com/AnkushSinghGandhi/lenscheck-semantic-reviewer/pull/106/files) helped match a contributor to [a setup guide issue](https://github.com/Yagnik-Trivedi/sitetailor/issues/7). The saved shortlist showed it as unassigned. A later check on December 30 found an assignee. The tour also lets you copy a DevSwarm checklist, preview progress updates and explore the daily feed and CSV export. The preview never changes your account or GitHub.
+
+[Firecrawl #5926](https://github.com/firecrawl/firecrawl/issues/5926) was open and unassigned when we checked it. [PR #5932](https://github.com/firecrawl/firecrawl/pull/5932) opened with “Closes #5926.” [PR #5992](https://github.com/firecrawl/firecrawl/pull/5992) opened with “Fixes #5926.” [Recheck the issue](https://patchpick.himanshu748.com/check.html?ref=firecrawl%2Ffirecrawl%235926) before writing a third fix.
 
 Patchpick matches up to five issues to your GitHub history or preferred language. You can also paste a single issue URL to check assignments, pull requests and offers to help. Firecrawl Alexandria supplies daily issues and pull requests from the Firecrawl repository.
 
-[Interactive Firecrawl example](https://patchpick.vercel.app/#firecrawl) · [Developer walkthrough with a zero-credit replay](examples/firecrawl.md)
+[Interactive Firecrawl example](https://patchpick.himanshu748.com/#firecrawl) · [Developer walkthrough with a zero-credit replay](examples/firecrawl.md)
 
 ## Try it in a minute
 
-1. [Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo). Follow the PR and comment links, then see a suggested first test for #6774.
-2. [Open Tracker](https://patchpick.vercel.app/tracker.html). The public Firecrawl #6774 panel shows the last background check without requiring an account.
+1. [Replay the Firecrawl shortlist](https://patchpick.himanshu748.com/picks.html#firecrawl-demo). Follow the PR and comment links, then see a suggested first test for #6774.
+2. [Open Tracker](https://patchpick.himanshu748.com/tracker.html). The public Firecrawl #6774 panel shows the last background check without requiring an account.
 3. Create a separate Patchpick account to track that issue. Mark it **Working** and sign in on a second device to see the same stage. Stages are self-reported. Save your password since there is no email recovery.
 
 Ordinary saves stay in the browser. Explicitly tracked issues sync through Convex Auth and a private, per-user list capped at 12 issues. Removing one deletes its personal history. Checks of the same public issue are shared. A Convex cron takes up to four due issues every 15 minutes. The Mastra workflow compares GitHub state, assignment and open PR references. After the initial baseline, changes appear in Tracker, with up to 24 recent alerts and 24 progress entries per issue. The visible page refreshes every 25 seconds. Background checks target three hours for open issues and one day for closed issues. Failed checks retry after an hour. Queue delays, GitHub limits and incomplete searches can hide or delay changes. Use **Refresh from GitHub** to update assignment, state and PR references in this tab. **Full issue check** also checks the discussion and provides a checklist when the evidence supports one.
@@ -29,13 +31,13 @@ The public example refreshes when the tab reconnects. A delayed, incomplete or m
 
 ## A reproducible example
 
-[Replay the Firecrawl shortlist](https://patchpick.vercel.app/picks.html#firecrawl-demo) opens a dated example with no live API calls. On December 30, 2026, a Firecrawl Alexandria sample contained 28 issues. Of nine candidates checked against GitHub, four had PR references and four had comments indicating interest. One remained for further review. A comment is not an assignment. Every exclusion in this example links to the relevant public evidence.
+[Replay the Firecrawl shortlist](https://patchpick.himanshu748.com/picks.html#firecrawl-demo) opens a dated example with no live API calls. On December 30, 2026, a Firecrawl Alexandria sample contained 28 issues. Of nine candidates checked against GitHub, four had PR references and four had comments indicating interest. One remained for further review. A comment is not an assignment. Every exclusion in this example links to the relevant public evidence.
 
-[Run a current check](https://patchpick.vercel.app/picks.html#mode=firecrawl) uses only that day's Firecrawl candidates. The mode allows multiple issues in a repository. Results change over time. No public search can prove that nobody else is working on an issue.
+[Run a current check](https://patchpick.himanshu748.com/picks.html#mode=firecrawl) uses only that day's Firecrawl candidates. The mode allows multiple issues in a repository. Results change over time. No public search can prove that nobody else is working on an issue.
 
 ## Monitoring and evidence
 
-[Today](https://patchpick.vercel.app/today.html) combines the daily language index and Firecrawl sample without requiring GitHub requests from a first-time visitor. These leads still need verification. Mark the list as seen to compare later samples. Follow up to six public repositories in the browser. A single GitHub search returns up to 40 recently updated issues across watched projects. The 15-minute poll is optional and only runs while the page is visible. When you return, a stale watchlist is refreshed. Watchlist names go directly to GitHub.
+[Today](https://patchpick.himanshu748.com/today.html) combines the daily language index and Firecrawl sample without requiring GitHub requests from a first-time visitor. These leads still need verification. Mark the list as seen to compare later samples. Follow up to six public repositories in the browser. A single GitHub search returns up to 40 recently updated issues across watched projects. The 15-minute poll is optional and only runs while the page is visible. When you return, a stale watchlist is refreshed. Watchlist names go directly to GitHub.
 
 A profile search checks at most three merged pull requests across distinct outside repositories. The browser inspects the first 30 files per PR, discards raw patches and links matches to the changed files. File extensions, test paths and selected added imports are evidence of overlap. This cannot establish proficiency. The results explain the match and show search time and attempted GitHub calls.
 
@@ -50,7 +52,7 @@ Run `npm test` and `npm run benchmark` with Node 24. Both run offline. The synth
 ## What changed
 
 - A comparison view pairs a selected issue with its evidence. A matching project or external PR links back to the GitHub history behind a recommendation. Keyword overlap and merged PRs are signals, not an assessment of skill.
-- The Markdown checklist uses issue paths and task templates. Try [OmniDev #50](https://patchpick.vercel.app/check.html?ref=himanshu748%2Fomnidev%2350) for PR overlap and [DevSwarm #130](https://patchpick.vercel.app/check.html?ref=himanshu748%2Fdevswarm%23130) for a mobile regression checklist. These links check current activity, so results can change. Rules come from the issue and visible team comments. Three contribution guides were read with Firecrawl on December 30, 2026. The guide notes in contributions.mjs are dated summaries with source links. They do not refresh daily.
+- The Markdown checklist uses issue paths and task templates. Try [OmniDev #50](https://patchpick.himanshu748.com/check.html?ref=himanshu748%2Fomnidev%2350) for PR overlap and [DevSwarm #130](https://patchpick.himanshu748.com/check.html?ref=himanshu748%2Fdevswarm%23130) for a mobile regression checklist. These links check current activity, so results can change. Rules come from the issue and visible team comments. Three contribution guides were read with Firecrawl on December 30, 2026. The guide notes in contributions.mjs are dated summaries with source links. They do not refresh daily.
 - The daily index in server/board.mjs fetches four fixed public language searches and samples project activity for up to two repositories per language. It stores only compact metadata and aggregate statistics in a separate private Blob. The browser uses the CDN endpoint /api/board and falls back to GitHub on a missing or expired shard. The shared index never receives a username. Each refresh still checks issue state, timeline and, for candidates that pass, open PRs.
 - The existing UTC cron refreshes the public index, guide and Firecrawl data with separate storage reservations. It keeps Firecrawl usage at a single reserved daily query. Newly refreshed Firecrawl samples include topic tags and changes from the previous page when available.
 
@@ -60,7 +62,7 @@ Run `npm test` and `npm run benchmark` with Node 24. Both run offline. The synth
 2. Compare the reasons, recent merge samples and visible team participation. Open Evidence for source links and the limits of each check.
 3. Save issues locally. Use Recheck before claiming work. Open the same search on a new UTC day for a fresh batch.
 
-The browser queries public GitHub endpoints without a token. We sample 60 repositories and 40 authored pull requests. Search covers up to two leading languages, selected previous projects, community and project indexes, bounty leads and the Firecrawl repository. Outside Firecrawl mode, one candidate per repository enters a shortlist of up to nine. Each gets timeline and open PR checks. Ranking uses skill overlap, contribution history, freshness, starter labels, discussion, team response, recent merged PR share and reward evidence. Read [the methodology](https://patchpick.vercel.app/guide.html) for details. Search is sampled. Missing matches cannot prove an issue is available.
+The browser queries public GitHub endpoints without a token. We sample 60 repositories and 40 authored pull requests. Search covers up to two leading languages, selected previous projects, community and project indexes, bounty leads and the Firecrawl repository. Outside Firecrawl mode, one candidate per repository enters a shortlist of up to nine. Each gets timeline and open PR checks. Ranking uses skill overlap, contribution history, freshness, starter labels, discussion, team response, recent merged PR share and reward evidence. Read [the methodology](https://patchpick.himanshu748.com/guide.html) for details. Search is sampled. Missing matches cannot prove an issue is available.
 
 Public API limits, search indexing and changes to third-party sources can reduce coverage. A new search may use up to six GitHub searches and several dozen API requests. The client limits GitHub concurrency to three, respects rate reset times, and cancels superseded requests. It stores up to three recent searches and separate bookmarks in the browser. Same-day results can be reused, and a failed refresh can show a labeled earlier batch for that exact search for up to seven days. Clearing history leaves bookmarks intact. The browser sends the username to GitHub. The directory and Firecrawl functions only take fixed upstream queries. Daily results refresh when revisited. There is no background email. A bot listing or project team offer is evidence of a stated reward, with no guarantee of funding or payment.
 
@@ -117,7 +119,7 @@ The saved study needs no server functions or paid service. The site bundles vari
 
 ## Daily production feed
 
-[Daily feed](https://patchpick.vercel.app/daily.html) consumes /api/radar. The Vercel server calls Firecrawl Alexandria with a fixed github-com / repositories/issues query for up to 60 recent open items in firecrawl/firecrawl, including pull requests. PR matching uses this single page. Results can differ from the wider GitHub search on the checker. Historical counts in the field report remain frozen.
+[Daily feed](https://patchpick.himanshu748.com/daily.html) consumes /api/radar. The Vercel server calls Firecrawl Alexandria with a fixed github-com / repositories/issues query for up to 60 recent open items in firecrawl/firecrawl, including pull requests. PR matching uses this single page. Results can differ from the wider GitHub search on the checker. Historical counts in the field report remain frozen.
 
 - Configure a dedicated, credit-limited FIRECRAWL_API_KEY, a random CRON_SECRET of at least 16 characters, and a private Vercel Blob store providing BLOB_READ_WRITE_TOKEN. Keep these server-side. Redeploy after changing credentials.
 - The first read can initialize an empty store. After initialization, only an authorized daily Vercel cron job can refresh it. The schedule targets the 01:00 UTC hour. Private storage uses an ETag reservation before the call. Network failures keep the previous data and consume that day's slot.
