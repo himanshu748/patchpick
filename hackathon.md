@@ -13,7 +13,7 @@
 - **Auth:** Convex Auth
 - **AI models:** none
 - **Started:** 2026-12-30T03:33:08Z
-- **Last updated:** 2026-12-30T07:14:23Z
+- **Last updated:** 2026-12-30T07:34:40Z
 
 ## Partner evidence
 
@@ -34,3 +34,5 @@ Added an optional account for tracking public issues on multiple devices. The fi
 ### 2026-12-30 - 21f6be6
 
 Added a public interactive walkthrough with eight GitHub evidence links, a separate Convex background observation and a reproducible comparison of the Alexandria sample with the broader GitHub check (`proof.mjs`, `examples/firecrawl.md`, `examples/compare.mjs`). The landing page now links directly to the daily Alexandria feed and separates the 28 issues and 32 PRs in the initial sample from the nine later checks on GitHub (`index.html`, `daily.html`).
+
+Added a configuration-gated WorkOS AuthKit sign-in option. Convex Auth remains the default. Tests cover owner separation and the hosted provider configuration. Live provider activation is separate from this code change (`convex/auth.config.js`, `convex/workos.js`, `tracker/client.js`, `tracker.test.js`).

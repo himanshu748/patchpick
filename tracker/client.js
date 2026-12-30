@@ -3,7 +3,13 @@ import {AuthClient,defaultStorage} from '@convex-dev/auth/browser';
 import {parseIssue} from '../core.mjs';
 import {esc} from '../details.mjs';
 
-import {trackerURL as url} from '../tracker-url.mjs';
+import {createClient} from '@workos-inc/authkit-js';
+const {url,clientId,apiHostname,staging}=PATCHPICK_AUTH;
+let kit=null,workToken=null,initializing=true,signingOut=false;
+const redirectUri=location.origin+'/tracker.html';
+const callback=new URLSearchParams(location.search);
+const isCallback=callback.has('code')||callback.has('error');
+
 const $=id=>document.getElementById(id);
 const http=new ConvexHttpClient(url,{logger:false});
 const session=new AuthClient({
@@ -106,7 +112,8 @@ async function refresh(){
       try{
         if(!retrying){
           retrying=true;
-          await session.fetchAccessToken({forceRefreshToken:true});
+          if(workToken)await kit.getAccessToken({forceRefresh:true});
+          else await session.fetchAccessToken({forceRefreshToken:true});
           if(id!==sequence)return;
         }
       }catch{}
@@ -121,9 +128,13 @@ async function refresh(){
 }
 function sync(){
   const state=session.getSnapshot();
-  if(state.isLoading||activeToken===state.token)return;
-  activeToken=state.token;
-  authenticated=state.isAuthenticated;
+  const token=workToken??state.token;
+  if(initializing||state.isLoading||activeToken===token)return;
+  activeToken=token;
+  authenticated=Boolean(token);
+  $('social').hidden=authenticated||!kit;
+  document.querySelector('.credentials').hidden=Boolean(workToken);
+  $('trackTitle').textContent=workToken?'Your WorkOS shortlist':'Your shortlist';
   sequence++;client=null;
   rows=[];onlyUnread=false;
   $('signed').hidden=true;$('signout').hidden=!authenticated;
@@ -133,7 +144,7 @@ function sync(){
   if(!authenticated){accountMode();return}
   status('Connecting to your tracker…');
   client=new ConvexHttpClient(url,{logger:false});
-  client.setAuth(state.token);
+  client.setAuth(token);
   refresh();
 }
 function visibleRefresh(){if(!document.hidden)refresh()}
@@ -152,7 +163,21 @@ entry.onsubmit=async event=>{
   }catch{status('Couldn’t connect. Check your connection and try again.')}
   finally{for(const b of entry.querySelectorAll('button'))b.disabled=false}
 };
-$('signout').onclick=async()=>{await session.signOut();location.replace('tracker.html')};
+$('signout').onclick=async()=>{
+  if(signingOut)return;
+  signingOut=true;
+  const work=Boolean(workToken);
+  sequence++;client=null;rows=[];workToken=null;
+  $('signed').hidden=true;$('records').replaceChildren();$('local').replaceChildren();$('sampleButton').hidden=true;
+  status('Signing out…');
+  try{
+    if(work){kit.signOut({returnTo:redirectUri});return}
+    await session.signOut();
+    location.replace('tracker.html');
+  }catch{
+    signingOut=false;status('Couldn’t finish signing out. Reload and try again.');
+  }
+};
 $('change').onsubmit=async e=>{
   e.preventDefault();
   const form=e.target,msg=form.querySelector('p');
@@ -191,5 +216,56 @@ $('records').onclick=e=>{
   if(e.target.hasAttribute('data-remove'))change(e.target,'Remove');
   else if(e.target.dataset.action)change(e.target,e.target.dataset.action);
 };
-session.subscribe(sync);
-session.init().then(sync).catch(()=>status('Allow browser storage and reload to sync your tracker.'));
+$('authkit').onclick=async()=>{
+  if(!kit||authenticated)return;
+  const button=$('authkit');
+  button.disabled=true;
+  try{
+    // Keep issue references out of the provider URL. The SDK handles PKCE.
+    sessionStorage.setItem('pp:pending',issue.value);
+    status('Opening WorkOS…');
+    await kit.signIn();
+  }catch{button.disabled=false;status('Couldn’t start sign-in. Allow site storage and try again.')}
+};
+async function start(){
+  if(staging){
+    const banner=document.createElement('p');
+    banner.id='staging';
+    banner.textContent='Sign-in preview · Test accounts only. This shortlist is separate from the live site.';
+    document.querySelector('.trackHero').after(banner);
+  }
+  await session.init();
+  session.subscribe(sync);
+  let notice='';
+  if(clientId&&!session.getSnapshot().isAuthenticated){
+    try{
+      kit=await createClient(clientId,{
+        redirectUri,apiHostname,devMode:staging,
+        onRefresh:({accessToken})=>{
+          if(signingOut||session.getSnapshot().isAuthenticated)return;
+          workToken=accessToken;
+          sync();
+        },
+        onRefreshFailure:()=>{
+          if(!workToken||signingOut)return;
+          workToken=null;
+          sync();
+          status('Your WorkOS session ended. Sign in again.');
+        }
+      });
+      if(isCallback){
+        const pendingIssue=sessionStorage.getItem('pp:pending');
+        sessionStorage.removeItem('pp:pending');
+        if(pendingIssue)try{issue.value=parse(pendingIssue)}catch{}
+        if(!workToken)notice='WorkOS sign-in didn’t finish. Try again or use your Patchpick password.';
+      }
+    }catch{
+      kit=null;workToken=null;
+      notice='WorkOS is unavailable. Try again or use your Patchpick password.';
+    }
+  }
+  if(isCallback)history.replaceState(null,'','tracker.html');
+  initializing=false;sync();
+  if(notice)status(notice);
+}
+start().catch(()=>status('Allow browser storage and reload to sync your tracker.'));

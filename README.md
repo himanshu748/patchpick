@@ -82,6 +82,15 @@ Open http://127.0.0.1:8080. CSV export reflects current filters. The static serv
 
 To use your own backend, run `npx convex dev --once` to configure a development project and deploy its functions. Replace the public deployment URL in `tracker-url.mjs` with your development URL and rebuild. For production use `npx convex deploy` and build against your production URL. Keep deployment credentials outside the frontend. The tracker uses unauthenticated public GitHub endpoints on the server. The separate Vercel feed setup is below.
 
+## Optional WorkOS AuthKit sign-in
+
+Password accounts continue to use Convex Auth. The tracker only offers hosted WorkOS sign-in when the frontend has a public client ID. A WorkOS identity has its own shortlist, keyed by the verified issuer’s client ID and user ID. It never takes ownership of a password account by matching its name or email.
+
+1. In a dedicated WorkOS project, allow the exact tracker URL ending in `/tracker.html` for sign-in callbacks and sign-out. Configure the app origin under CORS. Enable GitHub and Google on the hosted AuthKit screen. Use the [WorkOS provider setup](https://workos.com/docs/authkit/social-login) for each production OAuth app.
+2. Convex requires every auth configuration variable to be set. For password-only deployments, run `npx convex env set PATCHPICK_AUTHKIT_CLIENT disabled` before pushing and omit the frontend client ID. To enable AuthKit, put its public client ID in `PATCHPICK_AUTHKIT_CLIENT` on the matching Convex deployment and in `WORKOS_CLIENT_ID` on the frontend when building. Convex verifies the signed session against WorkOS. The browser SDK handles the authorization code with PKCE. Keep provider secrets in WorkOS.
+3. For a test deployment, set `WORKOS_STAGING=true` and `PATCHPICK_DEV_CONVEX_URL` to a separate Convex development deployment for the build. The preview is labeled and cannot use Patchpick’s default backend. Staging credentials must stay in test environments.
+4. For a production build, omit both test variables and set `WORKOS_API_HOSTNAME` to the configured first-party WorkOS API hostname without the scheme. Confirm that the custom domain, callback, CORS and both provider logins work before rollout. An unconfigured build retains the password sign-in screen.
+
 ## Reproduction and limits
 
 - calls.json records eight [Alexandria](https://docs.firecrawl.dev/features/scrape) queries grouped into two batches when collected. The provider is github-com and the capability is repositories/issues. The recent and good-first-issue samples have different sizes. Two filtered queries returned no issues. Logged timestamps are provider observation times.

@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Issue tracker · Patchpick</title>
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="Track public GitHub issues across devices and see when a pull request mentions your issue.">
 <meta property="og:title" content="Patchpick · Issue tracker">
 <meta property="og:description" content="Track public GitHub issues across devices and see when a pull request mentions your issue.">
@@ -34,6 +35,11 @@
   <section class="private" aria-labelledby="trackTitle">
     <div class="between"><h2 id="trackTitle">Your shortlist</h2><button id="signout" hidden>Sign out</button></div>
     <p id="feedback" role="status">Connecting to Convex…</p>
+    <div id="social" hidden>
+      <button type="button" id="authkit">Continue with WorkOS <span aria-hidden="true">→</span></button>
+      <small id="socialNote">WorkOS uses a separate shortlist. Use your original sign-in method to access saved issues.</small>
+      <div class="splitLogin">or use a Patchpick password</div>
+    </div>
     <form id="entry" hidden method="post">
       <p>Sign in to sync up to 12 public issues. Your local saves stay on this device until you choose to track them.</p>
       <label>Patchpick username<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="100" placeholder="Separate from GitHub"></label>

@@ -1,3 +1,4 @@
+import {authKitOwner} from './workos.js';
 import {getAuthUserId} from '@convex-dev/auth/server';
 import {queryGeneric as query,mutationGeneric as mutation,internalMutationGeneric as internalMutation} from 'convex/server';
 import {ConvexError,v} from 'convex/values';
@@ -6,7 +7,7 @@ import {stage,observation} from './schema.js';
 
 const example='firecrawl/firecrawl#6774';
 async function owner(ctx){
-  const user=await getAuthUserId(ctx);
+  const user=authKitOwner(await ctx.auth.getUserIdentity(),process.env.PATCHPICK_AUTHKIT_CLIENT)??await getAuthUserId(ctx);
   if(!user)throw new ConvexError('Sign in to open your tracker.');
   return user;
 }

@@ -97,3 +97,37 @@ it('partial searches keep earlier evidence without inventing alerts',async()=>{
   expect(result.next.partial).toBe(true);
   expect(result.next.prs).toEqual([11]);
 });
+
+import {authKitProviders,authKitOwner} from './convex/workos.js';
+import {vi} from 'vitest';
+it('requires a public AuthKit client ID and scopes verification to the configured issuer',()=>{
+ const id='client_01TEST';
+ expect(authKitProviders(undefined)).toEqual([]);
+ expect(authKitProviders('disabled')).toEqual([]);
+ expect(()=>authKitProviders('not-an-id')).toThrow();
+ const [app,user]=authKitProviders(id);
+ expect(app.applicationID).toBe(id);
+ expect(app.jwks).toBe('https://api.workos.com/sso/jwks/'+id);
+ expect(user.issuer).toBe('https://api.workos.com/user_management/'+id);
+ expect(authKitOwner({issuer:app.issuer,subject:'user_1'},id)).toBe('workos:'+id+':user_1');
+ expect(authKitOwner({issuer:user.issuer,subject:'user_1'},'client_02OTHER')).toBeNull();
+ expect(()=>authKitOwner({issuer:user.issuer,subject:'other'},id)).toThrow();
+});
+it('separates AuthKit shortlists from password accounts and from each other',async()=>{
+ const id='client_01TEST';
+ vi.stubEnv('PATCHPICK_AUTHKIT_CLIENT',id);
+ try{
+  const t=createTest(),local=await identity(t);
+  const login=subject=>t.withIdentity({issuer:'https://api.workos.com/user_management/'+id,subject,name:'reader'});
+  const a=login('user_1'),b=login('user_2');
+  await a.mutation(api.board.add,{key});
+  await a.mutation(api.board.change,{key,action:'Working'});
+  expect((await login('user_1').query(api.board.mine,{}))[0].stage).toBe('Working');
+  expect(await b.query(api.board.mine,{})).toEqual([]);
+  expect(await local.query(api.board.mine,{})).toEqual([]);
+  await expect(b.mutation(api.board.change,{key,action:'Remove'})).rejects.toThrow(/no longer/);
+  await local.mutation(api.board.add,{key});
+  await a.mutation(api.board.change,{key,action:'Remove'});
+  expect((await local.query(api.board.mine,{}))[0].stage).toBe('Saved');
+ }finally{vi.unstubAllEnvs()}
+});
