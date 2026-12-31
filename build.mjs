@@ -11,7 +11,7 @@ await build({
   banner:{js:await readFile('site.js','utf8')}
 });
 const data=['calls.json','evidence.json','snapshot.json','daily-sample.json','picks-example.json','firecrawl-example.json','OFL-Geist.txt','OFL-Plus-Jakarta-Sans.txt','tracker.bundle.js'];
-const tools=['benchmark.mjs','replay.mjs','build.mjs','test.mjs','monitor.mjs'];
+const tools=['benchmark.mjs','build.mjs','test.mjs','monitor.mjs'];
 for(const file of await readdir('.')){
   if(tools.includes(file)||file.endsWith('.test.mjs'))continue;
   if (file.endsWith('.html')) {
