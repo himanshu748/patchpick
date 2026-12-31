@@ -1,3 +1,4 @@
+import {countAction} from './usage.mjs';
 import {guideMatches,guideTopics,resources} from './source-signals.mjs';
 import {esc} from './details.mjs';
 import {repoPattern} from './core.mjs';
@@ -54,6 +55,7 @@ export function copyChecklist(item,output){
 export async function copyMarkdown(value,output){
   try{
     await navigator.clipboard.writeText(value);
+    countAction('checklist-copy');
     output.textContent='Checklist copied';
     document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:'Checklist copied to clipboard'}));
   }catch{

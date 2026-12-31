@@ -1,3 +1,4 @@
+import {countAction} from '../usage.mjs';
 import {dashboard} from './activity.js';
 import {provider} from './provider.js';
 import {ConvexHttpClient} from 'convex/browser';
@@ -235,6 +236,7 @@ entry.onsubmit=async event=>{
     const result=await http.mutation('auth:'+name,Object.fromEntries(new FormData(entry)));
     if(result.status!=='complete'){status(authError(result.userError));return}
     entry.reset();await session.setSession(result.tokens);
+    countAction('sign-in');
   }catch{status('Couldn’t connect. Check your connection and try again.')}
   finally{for(const b of entry.querySelectorAll('button'))b.disabled=false}
 };
@@ -262,6 +264,7 @@ async function add(value){
   writing.add(id);status('Adding '+key+'…');
   try{
     const success=await current.mutation('board:add',{key});
+    if(success) countAction('tracker-add');
     if(client!==current)return;
     onlyUnread=false;status('');await refresh();
     if(client!==current)return;

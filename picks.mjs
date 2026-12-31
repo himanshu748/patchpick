@@ -1,3 +1,4 @@
+import {countAction} from './usage.mjs';
 import {validPick,validBatch,searchKey,parseKey,historyEntries,sameKey,remember} from './shortlist.mjs';
 import {languages} from './match.mjs';
 import {discover,dayKey,json} from './discover.mjs';
@@ -141,6 +142,7 @@ results.onclick=e=>{
   if(removing)saved=saved.filter(x=>x.key!==key);
   else if(item)saved.push({...item,example,checkedAt:batch.at});
   const persisted=write(bookmarks,saved);
+  if (persisted && item && !removing) countAction('issue-save');
   const feedback=removing?'Removed from saved issues':persisted?'Saved in this browser':'Saved for this page only';
   document.dispatchEvent(new CustomEvent('patchpick:feedback',{detail:feedback}));
   if(shelf)render();
@@ -180,6 +182,7 @@ async function route(force=false){
     status.textContent='';batch=value;
     if(hash==='firecrawl-demo')fields.mode.value='firecrawl';
     if(!example){
+      if (!value.partial) countAction('search');
       // Never replace a complete cached batch with an interrupted run.
       if(!value.partial||!previous){
         historyList=value.picks.length?remember(historyList,args.hash,value):historyList.filter(r=>!sameKey(r.hash,args.hash));

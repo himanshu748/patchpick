@@ -143,3 +143,38 @@ test('PR totals and repository identity must agree before recommending work',asy
   assert.deepEqual(result.prs,[]);
  }
 });
+
+import {enabled, pageOnly, countAction, actions} from './usage.mjs';
+test('analytics runs only on production and respects browser privacy preferences',()=>{
+ const home='patchpick.himanshu748.com';
+ assert.equal(enabled(home,{}),true);
+ assert.equal(enabled('patchpick.vercel.app',{}),true);
+ assert.equal(enabled('preview.vercel.app',{}),false);
+ assert.equal(enabled(home,{doNotTrack:'1'}),false);
+ assert.equal(enabled(home,{globalPrivacyControl:true}),false);
+});
+test('analytics omits query strings and hashes, and never reports actions as pageviews',()=>{
+ const origin='https://patchpick.himanshu748.com';
+ globalThis.location={origin};
+ try{
+   const page=pageOnly({type:'pageview',url:origin+'/tracker.html?convexAuthCode=private&issue=org/repo#user'});
+   assert.equal(page.url,origin+'/tracker.html');
+   assert.equal(pageOnly({type:'event',url:origin}),null);
+ }finally{delete globalThis.location}
+});
+test('only fixed action routes can be requested, without credentials or referrer',async t=>{
+ const requests=[];
+ globalThis.window={location:{hostname:'patchpick.vercel.app'}};
+ t.mock.method(globalThis,'fetch',async (url,opts)=>{requests.push([url,opts]);throw Error('offline')});
+ try{
+   countAction('invalid?name=private');
+   for(const action of actions) countAction(action);
+   assert.equal(requests.length,6);
+   for(const [url,opts] of requests){
+     assert.match(url,/^\/usage\/[a-z-]+\.txt$/);
+     assert.equal(opts.credentials,'omit');
+     assert.equal(opts.referrerPolicy,'no-referrer');
+     assert.equal(opts.body,undefined);
+   }
+ }finally{delete globalThis.window}
+});

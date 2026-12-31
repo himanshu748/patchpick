@@ -1,3 +1,4 @@
+import {countAction} from './usage.mjs';
 import {esc,meta,order,label,detail} from './details.mjs';
 import {classify,unique} from './core.mjs';
 const $=id=>document.getElementById(id);
@@ -54,7 +55,10 @@ document.addEventListener('click',e=>{
  if(d.save){
    saved.has(d.save)?saved.delete(d.save):saved.add(d.save);
    let message=saved.has(d.save)?'Added to radar shortlist':'Removed from radar shortlist';
-   try{localStorage.setItem('patchpick-v1',JSON.stringify([...saved]))}
+   try{
+     localStorage.setItem('patchpick-v1',JSON.stringify([...saved]));
+     if(saved.has(d.save)) countAction('issue-save');
+   }
    catch{message='Storage blocked. This change lasts only on this page.'}
    if(modal.open)modal.close();
    render();

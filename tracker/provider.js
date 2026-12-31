@@ -1,3 +1,4 @@
+import {countAction} from '../usage.mjs';
 // The Convex GitHub component handles PKCE, provider identity and ticket redemption.
 export function provider({http,session,activity,status,current}){
   const backendReady=typeof __ACCOUNT_V2__!=='undefined'&&__ACCOUNT_V2__;
@@ -26,6 +27,7 @@ export function provider({http,session,activity,status,current}){
         const res=await http.mutation('auth:completeSignInWithGithub',{code,state});
         if(res.status!=='complete')throw Error();
         await session.setSession(res.tokens);
+        countAction('sign-in');
       }catch{status('GitHub sign-in wasn’t completed. Try again in this tab.')}
     }
     try{

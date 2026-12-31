@@ -126,3 +126,20 @@ The saved study needs no server functions or paid service. The site bundles vari
 - One Firecrawl call per UTC day at most. Missing or unexpected cost receipts above five credits pause later updates. This check happens after the provider call. Use the provider's key-level quota for an absolute credit ceiling. No automatic purchase or retry is implemented. The separate local replay --refresh option uses its own credentials and does not use this quota.
 - The CDN caches the public response for 15 minutes. Older data is marked stale after 26 hours. The public API returns selected issue metadata only. Browser searches, saves and filters never choose what the server fetches.
 - Test with npm test. For a static local preview with no functions, the daily feed displays a dated, clearly marked fallback from the same Alexandria query. The fallback is never returned by the runtime API. The original study, walkthrough and direct GitHub checks still work.
+
+## Traffic reporting
+
+Vercel Web Analytics on Hobby reports visitors, page views and referral sources. The production build uses the shared site script on every page. Page URLs exclude query parameters and fragments. Do Not Track and Global Privacy Control opt out of both page views and action counts.
+
+For recent action counts, open **Vercel → Observability → CDN Requests → Routes** in Production and filter for `/usage/`. The build generates six small static files. The browser requests one after a successful action, with no event payload, cookies or referrer. No database, paid custom events or extra page views are involved.
+
+| Route suffix | Counted action |
+| --- | --- |
+| search.txt | Completed live search, excluding examples, partial results and cached replays |
+| issue-check.txt | Completed individual issue check |
+| checklist-copy.txt | Successful clipboard write, including example checklists |
+| sign-in.txt | Successful password or GitHub session creation, including sign-up, excluding refreshes |
+| issue-save.txt | New browser bookmark on Picks or Radar |
+| tracker-add.txt | New issue added to a synced tracker |
+
+These short-lived CDN request totals are approximate. They can include automated traffic and miss blocked requests. They do not identify people or connect an action to an individual visit.

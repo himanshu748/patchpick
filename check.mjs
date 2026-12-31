@@ -1,3 +1,4 @@
+import {countAction} from './usage.mjs';
 import {inspect, unique, classify, parseIssue} from './core.mjs';
 import {issueChecklist,checklistBlock,copyChecklist} from './pick-card.mjs';
 import {detail, esc} from './details.mjs';
@@ -33,6 +34,7 @@ if (ref) {
     source='https://github.com/'+repo+'/issues/'+n;
     old = snapshot(repo+'#'+n);
     const live = await inspect(ref,undefined,{includeContext:true});
+    if(!live.ev.partial) countAction('issue-check');
     const item=issueChecklist(live);
     box.innerHTML = detail(live,true)+(item?checklistBlock(item):'');
     if(live.ev.partial)box.insertAdjacentHTML('beforeend','<a class="outline" href="">Retry the check</a>');

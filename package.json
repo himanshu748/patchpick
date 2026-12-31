@@ -14,6 +14,7 @@
   "dependencies": {
     "@convex-dev/auth": "2.1.0",
     "@mastra/core": "1.91.0",
+    "@vercel/analytics": "2.0.1",
     "@vercel/blob": "2.6.1",
     "convex": "1.52.0",
     "zod": "4.6.7"
