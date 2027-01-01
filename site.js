@@ -1,4 +1,8 @@
 const more = document.querySelector('.navMore');
+const discoverLink = document.createElement('a');
+discoverLink.href='discover.html';
+discoverLink.textContent='Discover repositories';
+more.querySelector('div')?.prepend(discoverLink);
 const mobile = matchMedia('(max-width:790px)');
 function syncNavigation() {
   more.open=mobile.matches;
